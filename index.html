@@ -6,7 +6,9 @@
   <title>Клёв</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+    input, textarea, [contenteditable] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
     html, body { height: 100%; }
     html { background: #0E1526; }
     body { max-width: 480px; margin: 0 auto; box-shadow: 0 0 40px rgba(0,0,0,0.5); }
@@ -2655,6 +2657,16 @@ action.addEventListener('pointerup', onUp);
 action.addEventListener('pointercancel', onUp);
 action.addEventListener('pointerleave', (e) => { if (state === 'reel') onUp(e); });
 action.addEventListener('contextmenu', (e) => e.preventDefault());
+// iOS: долгое нажатие (подсечка, подмотка) не должно вызывать лупу и выделение текста
+action.addEventListener('touchstart', (e) => { if (e.cancelable) e.preventDefault(); }, { passive: false });
+document.addEventListener('selectstart', (e) => {
+  const t = e.target && (e.target.nodeType === 1 ? e.target : e.target.parentElement);
+  if (!t || !t.closest('input, textarea, [contenteditable]')) e.preventDefault();
+});
+document.addEventListener('contextmenu', (e) => {
+  const t = e.target && (e.target.nodeType === 1 ? e.target : e.target.parentElement);
+  if (!t || !t.closest('input, textarea, [contenteditable]')) e.preventDefault();
+});
 
 $('cAgain').addEventListener('click', () => { $('catchModal').classList.remove('show'); flushAch(); showLevelUp(); });
 $('luOk').addEventListener('click', closeCele);
