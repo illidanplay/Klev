@@ -2874,7 +2874,7 @@ function openAlbum() {
   });
   const n = FISH.filter(f => save.caught[f.id]).length;
   const tr = FISH.filter(f => save.caught[f.id] && save.caught[f.id].best >= f.trophy).length;
-  $('albumInfo').textContent = curLoc().name + ': трофеев ' + tr + ' из ' + FISH.length + ' · собрано видов ' + n + ' из ' + FISH.length;
+  $('albumInfo').textContent = curLoc().name + ': собрано ' + n + ' из ' + FISH.length + ' · Трофеев ' + tr + ' из ' + FISH.length;
   $('albumModal').classList.add('show');
 }
 $('albumBtn').addEventListener('click', openAlbum);
