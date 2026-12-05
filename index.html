@@ -48,6 +48,16 @@
       #albumBtn { font-size: 12px; }
     }
     @media (max-width: 345px) { #albumCount { display: none; } .plus { display: none; } }
+    /* в верхнем ряду 4 кнопки-значка (настройки, рюкзак, магазин, коллекция) — на телефонах ужимаем отступы */
+    @media (max-width: 440px) {
+      .toprow { gap: 3px; }
+      .toprow .chip { padding-left: 6px; padding-right: 6px; }
+      .chip.ic { padding: 3px 3px !important; }
+      .chip.ic .ico { width: 24px; height: 24px; }
+      .toprow .chip:not(.ic) { padding-left: 5px; padding-right: 6px; font-size: 13.5px; gap: 4px; }
+      #albumBtn .ico { width: 21px; height: 21px; }
+    }
+    @media (max-width: 370px) { .chip.ic .ico { width: 22px; height: 22px; } .toprow .chip { padding-left: 5px; padding-right: 5px; } .chip.ic { padding: 3px 3px !important; } .toprow .chip:not(.ic) { font-size: 12.5px; padding-left: 5px; padding-right: 5px; } }
     .lvlbox { flex: 1; display: flex; align-items: center; gap: 8px; background: #243150; border-radius: 20px; padding: 4px 10px 4px 4px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06); }
     .lvl { min-width: 30px; height: 30px; border-radius: 15px; background: #2F7BD9; color: #FFF; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 14px; padding: 0 6px; }
     .xpwrap { flex: 1; }
@@ -251,6 +261,12 @@
     .dawnbtn.off svg { filter: grayscale(1) brightness(0.85); opacity: 0.75; }
     .dawnbtn.on svg { animation: dawnGlow 1.8s ease-in-out infinite; }
     @keyframes dawnGlow { 0%,100% { filter: drop-shadow(0 0 3px rgba(255,214,90,.6)); transform: scale(1); } 50% { filter: drop-shadow(0 0 12px rgba(255,214,90,1)); transform: scale(1.06); } }
+    .sndbtn { position: absolute; left: 14px; top: 92px; z-index: 3; width: 44px; height: 44px; padding: 8px; border-radius: 50%; border: 3px solid #3A2510; background: linear-gradient(180deg, #2B3A60, #1C2740); box-shadow: 0 3px 0 #3A2510; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .sndbtn svg { width: 100%; height: 100%; display: block; }
+    .sndbtn:active { transform: translateY(2px); box-shadow: 0 1px 0 #3A2510; }
+    .tgl { min-width: 74px; }
+    .langs .main { margin-top: 0; }
+    .langs .main.ghost { background: #2B3A60; box-shadow: 0 4px 0 #1C2740; color: #C9D3E6; }
     .dawnbtn .dl { position: absolute; left: -2px; top: 56px; min-width: 62px; box-sizing: border-box; text-align: center; white-space: nowrap; font-size: 11px; font-weight: 800; color: #fff; background: rgba(28,39,64,.85); border: 2px solid #3A2510; border-radius: 9px; padding: 1px 7px; }
     .dawnbtn.on .dl { background: #E8483C; }
     .tabs.two { grid-template-columns: 1fr 1fr; }
@@ -371,19 +387,70 @@
     .cell .b { font-size: 12px; color: #7A8A95; }
     .cell .t { margin-top: 5px; font-size: 12px; font-weight: 700; color: #7A8A95; background: #E6EEF2; border-radius: 8px; padding: 3px 4px; }
     .cell .t.done { color: #FFFFFF; background: #3FA34D; }
+    /* ---------- аватар и паспорт рыбака ---------- */
+    .lvlbox { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .lvlbox:active { transform: scale(0.97); }
+    .avw { position: relative; width: 32px; height: 32px; flex: none; margin-right: 4px; }
+    .ava { width: 100%; height: 100%; border-radius: 50%; box-sizing: border-box; border: 2.5px solid #5A6A8A; background: #E4EEF5; overflow: hidden; }
+    .ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ava.fr-bronze { border-color: #C98547; } .ava.fr-silver { border-color: #D5DDE8; } .ava.fr-gold { border-color: #F2B51C; }
+    .ava.fr-legend { border-color: #B07AF0; box-shadow: 0 0 0 2px rgba(176,122,240,0.35), 0 0 10px rgba(176,122,240,0.7); }
+    .avw .lvl { position: absolute; right: -9px; bottom: -6px; min-width: 18px; height: 17px; padding: 0 4px; font-size: 10.5px; border-radius: 9px; border: 2px solid #243150; box-sizing: content-box; }
+    .card.pass { background: #F3E6C4; border: 3px solid #3A2510; color: #3A2510; text-align: left; padding: 14px 14px 16px; max-height: 90vh; display: flex; flex-direction: column; }
+    .pass .pbody { overflow-y: auto; margin: 0 -4px; padding: 0 4px; position: relative; }
+    .pass .ptitle { text-align: center; font-size: 13px; font-weight: 900; letter-spacing: 3px; border-bottom: 2px solid #3A2510; padding-bottom: 6px; margin-bottom: 10px; }
+    .pass .phead { display: flex; gap: 12px; align-items: flex-start; }
+    .pass .pphoto { all: unset; position: relative; width: 96px; height: 116px; flex: none; border: 3px solid #3A2510; border-radius: 8px; background: #D8E6EE; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .pass .pphoto .ava { width: 86px; height: 86px; border-width: 4px; }
+    .pass .pphoto .ava.fr-none { border-color: #9AA3B5; }
+    .pass .pedit { position: absolute; right: -8px; bottom: -8px; width: 28px; height: 28px; border-radius: 50%; background: #2F7BD9; border: 2.5px solid #3A2510; display: flex; align-items: center; justify-content: center; }
+    .pass .pedit svg { width: 15px; height: 15px; }
+    .pass .pf { display: flex; flex-direction: column; font-size: 12px; min-width: 0; flex: 1; padding-right: 58px; }
+    .pass .pf span { color: #7A6540; margin-top: 3px; }
+    .pass .pf b { font-size: 15px; font-weight: 900; line-height: 1.15; overflow-wrap: anywhere; }
+    .pass .pstamp { position: absolute; right: 0; top: 28px; width: 72px; height: 72px; border-radius: 50%; border: 3px solid #C8402F; color: #C8402F; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 9px; font-weight: 900; line-height: 1.1; transform: rotate(14deg); opacity: 0.9; overflow: hidden; }
+    .pass .pstamp b { font-size: 10.5px; }
+    .pass .pframe { margin-top: 12px; font-size: 12.5px; font-weight: 700; color: #5A4A2A; }
+    .pass .pframe i.fr { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 3px solid; vertical-align: -2px; margin-right: 4px; box-sizing: border-box; }
+    .pass .psec { font-size: 13px; font-weight: 900; margin: 12px 0 8px; }
+    .pass .pstamps { display: flex; justify-content: space-around; }
+    .pass .lst { width: 70px; height: 70px; border-radius: 50%; border: 3px solid; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 10.5px; font-weight: 900; line-height: 1.2; }
+    .pass .lst.off { border-style: dashed; border-color: #B9A57A; color: #8A7752; font-weight: 700; }
+    .pass .pstats { display: flex; flex-direction: column; gap: 7px; margin-top: 14px; }
+    .pass .dr { display: flex; align-items: baseline; gap: 6px; font-size: 14px; }
+    .pass .dr i { flex: 1; border-bottom: 2px dotted #B9A57A; }
+    .pass .dr b { font-weight: 900; }
+    .pass .pfoot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; border-top: 2px solid #3A2510; padding-top: 6px; font-size: 12px; color: #7A6540; }
+    .pass .psign { font-family: "Segoe Script", "Bradley Hand", "Comic Sans MS", cursive; font-style: italic; font-size: 18px; color: #3A2510; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pass .pbtns { display: flex; gap: 8px; margin-top: 12px; }
+    .pass .pbtns button.main { margin-top: 0; padding: 13px 6px; font-size: 16px; flex: 1; }
+    .pass button.main.ghost2 { background: #3FA34D; box-shadow: 0 4px 0 #2B7A36; }
+    .avgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .avopt { all: unset; box-sizing: border-box; background: #243150; border: 3px solid #2B3A60; border-radius: 14px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; font-size: 12px; font-weight: 700; color: #EEF2FA; text-align: center; }
+    .avopt.on { border-color: #F2B51C; background: #2E3A5C; }
+    .avopt .ava { width: 64px; height: 64px; }
+    .avopt .up { width: 64px; height: 64px; border-radius: 50%; border: 3px dashed #7FC4F5; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+    .avopt .up svg { width: 30px; height: 30px; }
+    .frrow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .frc { background: #243150; border-radius: 12px; padding: 7px 2px; text-align: center; font-size: 11.5px; font-weight: 700; color: #C8D2E6; border: 2px solid transparent; }
+    .frc i { display: block; width: 24px; height: 24px; margin: 0 auto 3px; border-radius: 50%; border: 4px solid; box-sizing: border-box; }
+    .frc small { display: block; color: #9AA8C2; font-weight: 500; font-size: 10.5px; }
+    .frc.on { border-color: #FFFFFF; color: #FFFFFF; }
+    .frc.lock { opacity: 0.5; }
   </style>
 </head>
 <body>
 
   <div class="top">
     <div class="toprow">
-      <div class="lvlbox"><div class="lvl" id="lvl">1</div><div class="xpwrap"><div class="xpbar"><div id="xpFill"></div></div><div id="xpText">0/10</div></div></div>
+      <div class="lvlbox" id="profBtn" role="button" tabindex="0" aria-label="Профиль"><div class="avw"><div class="ava" id="topAva"></div><div class="lvl" id="lvl">1</div></div><div class="xpwrap"><div class="xpbar"><div id="xpFill"></div></div><div id="xpText">0/10</div></div></div>
       <div class="chip en full" id="energyChip"><span><i class="e e-energy"></i> <span id="energy">25/25</span></span><small id="energyTimer"></small></div>
     </div>
     <div class="toprow">
       <div class="chip"><div class="coin"></div><span id="coins">0</span></div>
       <div class="chip"><button id="pearlBtn"><span class="pearl"></span><span id="pearls">0</span><b class="plus">+</b></button></div>
       <div class="sp"></div>
+      <div class="chip ic"><button class="ib" id="setBtn" aria-label="Настройки"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24.00,8.50 L26.30,8.67 L27.90,4.38 L35.11,7.37 L33.21,11.53 L34.96,13.04 L36.47,14.79 L40.63,12.89 L43.62,20.10 L39.33,21.70 L39.50,24.00 L39.33,26.30 L43.62,27.90 L40.63,35.11 L36.47,33.21 L34.96,34.96 L33.21,36.47 L35.11,40.63 L27.90,43.62 L26.30,39.33 L24.00,39.50 L21.70,39.33 L20.10,43.62 L12.89,40.63 L14.79,36.47 L13.04,34.96 L11.53,33.21 L7.37,35.11 L4.38,27.90 L8.67,26.30 L8.50,24.00 L8.67,21.70 L4.38,20.10 L7.37,12.89 L11.53,14.79 L13.04,13.04 L14.79,11.53 L12.89,7.37 L20.10,4.38 L21.70,8.67Z" fill="#C7D2DC" stroke="#3A2510" stroke-width="2.6" stroke-linejoin="round"/><circle cx="24" cy="24" r="9" fill="#2B3A60" stroke="#3A2510" stroke-width="2.6"/><path d="M17.5 24c2-3 5-4 7.5-3.5 1.6.3 2.8 1.3 3.6 2.3l2.6-2.4v7.2l-2.6-2.4c-.8 1-2 2-3.6 2.3-2.5.5-5.5-.5-7.5-3.5z" fill="#F2B51C" stroke="#3A2510" stroke-width="1.3"/><circle cx="20.5" cy="23.4" r="0.9" fill="#3A2510"/></svg></button></div>
       <div class="chip ic"><button class="ib" id="bagBtn" aria-label="Рюкзак"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 12c0-5 3-8 7-8s7 3 7 8" fill="none" stroke="#3A2510" stroke-width="3.2" stroke-linecap="round"/><rect x="8" y="12" width="32" height="31" rx="9" fill="#B07A3E" stroke="#3A2510" stroke-width="3"/><path d="M8 22c0-6 4-10 9-10h14c5 0 9 4 9 10v2H8z" fill="#8C5A28" stroke="#3A2510" stroke-width="3" stroke-linejoin="round"/><rect x="21" y="20" width="6" height="8" rx="2" fill="#F6C343" stroke="#3A2510" stroke-width="2.4"/><rect x="14" y="30" width="20" height="9" rx="3.5" fill="#9A6630" stroke="#3A2510" stroke-width="2.6"/><path d="M12 15c2-1.5 4-2 6-2" stroke="#E7B77A" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button></div>
       <div class="chip ic"><button class="ib" id="shopBtn" aria-label="Магазин"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="22" width="30" height="20" rx="3" fill="#C98B4A" stroke="#3A2510" stroke-width="3"/><rect x="19" y="29" width="10" height="13" rx="2" fill="#7A4A1E" stroke="#3A2510" stroke-width="2.4"/><path d="M5 14l4-8h30l4 8z" fill="#FFF3DC" stroke="#3A2510" stroke-width="3" stroke-linejoin="round"/><path d="M15 6l-2 8M24 6v8M33 6l2 8" stroke="#E5463B" stroke-width="5"/><path d="M5 14c0 4 3 6 5.5 6S16 18 16 14c0 4 3 6 5.5 6S27 18 27 14c0 4 3 6 5.5 6S38 18 38 14h5c0 4-2.5 6-5 6" fill="#E5463B" stroke="#3A2510" stroke-width="3" stroke-linejoin="round"/><circle cx="34" cy="30" r="3" fill="#F6C343" stroke="#3A2510" stroke-width="2"/></svg></button></div>
       <div class="chip ic"><button id="albumBtn" aria-label="Коллекция"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8h24a5 5 0 0 1 5 5v27H14a4 4 0 0 1-4-4z" fill="#FFF6E2" stroke="#3A2510" stroke-width="3" stroke-linejoin="round"/><path d="M8 7h24a4 4 0 0 1 4 4v26H12a4 4 0 0 0-4 4z" fill="#2F7BD9" stroke="#3A2510" stroke-width="3" stroke-linejoin="round"/><path d="M14 22c3-4 8-4 11 0-3 4-8 4-11 0z" fill="#F6C343" stroke="#3A2510" stroke-width="2.2" stroke-linejoin="round"/><path d="M25 22l4-3v6z" fill="#F6C343" stroke="#3A2510" stroke-width="2.2" stroke-linejoin="round"/><circle cx="17" cy="21.5" r="1.2" fill="#3A2510"/><path d="M28 7v10l2.5-2 2.5 2V7" fill="#E5463B" stroke="#3A2510" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 11c1-1 2-1.5 3.5-1.5" stroke="#9CC4F2" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg> <span id="albumCount">0/15</span></button></div>
@@ -404,6 +471,7 @@
     </defs><rect width="400" height="240" fill="url(#skyb)"/><circle cx="300" cy="205" r="41.6" fill="#FFE3A0" opacity="0.25"/><circle cx="300" cy="205" r="26" fill="#FFE3A0"/><g fill="#FFFFFF" opacity="0.7"><ellipse cx="90" cy="100" rx="36.0" ry="10.8"/><ellipse cx="109.8" cy="92.8" rx="21.6" ry="11.700000000000001"/></g><path d="M0,215 Q40,170 90,190 Q140,160 200,184 Q260,158 310,186 Q360,166 400,190 L400,240 L0,240 Z" fill="#6E8C6A"/><path d="M0,240 L0,214 Q100,200 200,210 Q300,198 400,212 L400,240 Z" fill="#86A276"/><ellipse cx="50" cy="184.56" rx="13.440000000000001" ry="17.28" fill="#6E9A4A"/><ellipse cx="52.88" cy="180.72" rx="10.56" ry="13.440000000000001" fill="#86AE5A"/><rect x="48.32" y="193.2" width="3.3600000000000003" height="28.799999999999997" fill="#F4F1E8" stroke="#8A877E" stroke-width="0.6"/><rect x="48.32" y="213.5" width="1.9" height="2" fill="#2E2E2E"/><rect x="48.32" y="209.7" width="1.9" height="2" fill="#2E2E2E"/><rect x="48.32" y="203.3" width="1.9" height="2" fill="#2E2E2E"/><rect x="48.32" y="198.4" width="1.9" height="2" fill="#2E2E2E"/><ellipse cx="265" cy="181.44" rx="14.560000000000002" ry="18.72" fill="#6E9A4A"/><ellipse cx="268.12" cy="177.28" rx="11.44" ry="14.560000000000002" fill="#86AE5A"/><rect x="263.18" y="190.8" width="3.6400000000000006" height="31.2" fill="#F4F1E8" stroke="#8A877E" stroke-width="0.6"/><rect x="263.18" y="215.8" width="2.1" height="2" fill="#2E2E2E"/><rect x="263.18" y="208.3" width="2.1" height="2" fill="#2E2E2E"/><rect x="263.18" y="200.7" width="2.1" height="2" fill="#2E2E2E"/><rect x="263.18" y="196.1" width="2.1" height="2" fill="#2E2E2E"/><path d="M345,168 L359.0,198.8 L351.72,198.8 L362.92,224 L327.08,224 L338.28,198.8 L331.0,198.8 Z" fill="#3E6A44"/><rect x="70" y="198.72" width="44" height="27.28" fill="#9A6634" stroke="#4A2E14" stroke-width="1.2"/><line x1="70" y1="204.2" x2="114" y2="204.2" stroke="#7A4E26" stroke-width="1"/><line x1="70" y1="209.6" x2="114" y2="209.6" stroke="#7A4E26" stroke-width="1"/><line x1="70" y1="215.1" x2="114" y2="215.1" stroke="#7A4E26" stroke-width="1"/><line x1="70" y1="220.5" x2="114" y2="220.5" stroke="#7A4E26" stroke-width="1"/><rect x="100.8" y="183.012" width="3.96" height="9.24" fill="#8A4B3A" stroke="#4A2E14" stroke-width="1"/><g fill="#FFFFFF" opacity="0.6"><circle cx="104.78" cy="177.088" r="2.2"/><circle cx="109.78" cy="170.088" r="2.8600000000000003"/><circle cx="116.78" cy="162.088" r="3.52"/></g><path d="M66.48,198.72 L92.0,180.24 L117.52000000000001,198.72 Z" fill="#5E5E66" stroke="#3E3E44" stroke-width="1.4" stroke-linejoin="round"/><circle cx="92.0" cy="191.6976" r="2.6399999999999997" fill="#FFD36B" stroke="#FFFFFF" stroke-width="1.2"/><rect x="79.68" y="206.3584" width="7.04" height="9.8208" fill="#FFD36B" stroke="#FFFFFF" stroke-width="1.6"/><path d="M77.68,206.3584 L83.2,202.92112 L88.72000000000001,206.3584" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/><line x1="83.2" y1="206.3584" x2="83.2" y2="216.17919999999998" stroke="#FFFFFF" stroke-width="1"/><rect x="77.68" y="216.17919999999998" width="11.04" height="2.5" fill="#FFFFFF"/><rect x="97.28" y="206.3584" width="7.04" height="9.8208" fill="#FFD36B" stroke="#FFFFFF" stroke-width="1.6"/><path d="M95.28,206.3584 L100.8,202.92112 L106.32000000000001,206.3584" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/><line x1="100.8" y1="206.3584" x2="100.8" y2="216.17919999999998" stroke="#FFFFFF" stroke-width="1"/><rect x="95.28" y="216.17919999999998" width="11.04" height="2.5" fill="#FFFFFF"/><rect x="140" y="193.0" width="50" height="31.0" fill="#9A6634" stroke="#4A2E14" stroke-width="1.2"/><line x1="140" y1="199.2" x2="190" y2="199.2" stroke="#7A4E26" stroke-width="1"/><line x1="140" y1="205.4" x2="190" y2="205.4" stroke="#7A4E26" stroke-width="1"/><line x1="140" y1="211.6" x2="190" y2="211.6" stroke="#7A4E26" stroke-width="1"/><line x1="140" y1="217.8" x2="190" y2="217.8" stroke="#7A4E26" stroke-width="1"/><rect x="175.0" y="175.15" width="4.5" height="10.5" fill="#8A4B3A" stroke="#4A2E14" stroke-width="1"/><g fill="#FFFFFF" opacity="0.6"><circle cx="179.25" cy="169.1" r="2.5"/><circle cx="184.25" cy="162.1" r="3.25"/><circle cx="191.25" cy="154.1" r="4.0"/></g><path d="M136.0,193.0 L165.0,172.0 L194.0,193.0 Z" fill="#5E5E66" stroke="#3E3E44" stroke-width="1.4" stroke-linejoin="round"/><circle cx="165.0" cy="185.02" r="3.0" fill="#FFD36B" stroke="#FFFFFF" stroke-width="1.2"/><rect x="151.0" y="201.68" width="8.0" height="11.16" fill="#FFD36B" stroke="#FFFFFF" stroke-width="1.6"/><path d="M149.0,201.68 L155.0,197.774 L161.0,201.68" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/><line x1="155.0" y1="201.68" x2="155.0" y2="212.84" stroke="#FFFFFF" stroke-width="1"/><rect x="149.0" y="212.84" width="12.0" height="2.5" fill="#FFFFFF"/><rect x="171.0" y="201.68" width="8.0" height="11.16" fill="#FFD36B" stroke="#FFFFFF" stroke-width="1.6"/><path d="M169.0,201.68 L175.0,197.774 L181.0,201.68" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/><line x1="175.0" y1="201.68" x2="175.0" y2="212.84" stroke="#FFFFFF" stroke-width="1"/><rect x="169.0" y="212.84" width="12.0" height="2.5" fill="#FFFFFF"/><rect x="215" y="199.96" width="42" height="26.04" fill="#9A6634" stroke="#4A2E14" stroke-width="1.2"/><line x1="215" y1="205.2" x2="257" y2="205.2" stroke="#7A4E26" stroke-width="1"/><line x1="215" y1="210.4" x2="257" y2="210.4" stroke="#7A4E26" stroke-width="1"/><line x1="215" y1="215.6" x2="257" y2="215.6" stroke="#7A4E26" stroke-width="1"/><line x1="215" y1="220.8" x2="257" y2="220.8" stroke="#7A4E26" stroke-width="1"/><rect x="244.4" y="184.966" width="3.78" height="8.82" fill="#8A4B3A" stroke="#4A2E14" stroke-width="1"/><g fill="#FFFFFF" opacity="0.6"><circle cx="248.29" cy="179.084" r="2.1"/><circle cx="253.29" cy="172.084" r="2.73"/><circle cx="260.28999999999996" cy="164.084" r="3.36"/></g><path d="M211.64,199.96 L236.0,182.32 L260.36,199.96 Z" fill="#7A3A2E" stroke="#3E3E44" stroke-width="1.4" stroke-linejoin="round"/><circle cx="236.0" cy="193.2568" r="2.52" fill="#FFD36B" stroke="#FFFFFF" stroke-width="1.2"/><rect x="224.24" y="207.2512" width="6.72" height="9.3744" fill="#FFD36B" stroke="#FFFFFF" stroke-width="1.6"/><path d="M222.24,207.2512 L227.60000000000002,203.97016000000002 L232.96,207.2512" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/><line x1="227.60000000000002" y1="207.2512" x2="227.60000000000002" y2="216.62560000000002" stroke="#FFFFFF" stroke-width="1"/><rect x="222.24" y="216.62560000000002" width="10.719999999999999" height="2.5" fill="#FFFFFF"/><rect x="241.04" y="207.2512" width="6.72" height="9.3744" fill="#FFD36B" stroke="#FFFFFF" stroke-width="1.6"/><path d="M239.04,207.2512 L244.4,203.97016000000002 L249.76,207.2512" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/><line x1="244.4" y1="207.2512" x2="244.4" y2="216.62560000000002" stroke="#FFFFFF" stroke-width="1"/><rect x="239.04" y="216.62560000000002" width="10.719999999999999" height="2.5" fill="#FFFFFF"/><line x1="60" y1="224" x2="260" y2="224" stroke="#8C6A42" stroke-width="1.5"/><line x1="60" y1="227.5" x2="260" y2="227.5" stroke="#8C6A42" stroke-width="1.5"/><path d="M60,230 L60,221 L61.2,219 L62.4,221 L62.4,230 Z" fill="#8C6A42"/><path d="M66,230 L66,221 L67.2,219 L68.4,221 L68.4,230 Z" fill="#8C6A42"/><path d="M72,230 L72,221 L73.2,219 L74.4,221 L74.4,230 Z" fill="#8C6A42"/><path d="M78,230 L78,221 L79.2,219 L80.4,221 L80.4,230 Z" fill="#8C6A42"/><path d="M84,230 L84,221 L85.2,219 L86.4,221 L86.4,230 Z" fill="#8C6A42"/><path d="M90,230 L90,221 L91.2,219 L92.4,221 L92.4,230 Z" fill="#8C6A42"/><path d="M96,230 L96,221 L97.2,219 L98.4,221 L98.4,230 Z" fill="#8C6A42"/><path d="M102,230 L102,221 L103.2,219 L104.4,221 L104.4,230 Z" fill="#8C6A42"/><path d="M108,230 L108,221 L109.2,219 L110.4,221 L110.4,230 Z" fill="#8C6A42"/><path d="M114,230 L114,221 L115.2,219 L116.4,221 L116.4,230 Z" fill="#8C6A42"/><path d="M120,230 L120,221 L121.2,219 L122.4,221 L122.4,230 Z" fill="#8C6A42"/><path d="M126,230 L126,221 L127.2,219 L128.4,221 L128.4,230 Z" fill="#8C6A42"/><path d="M132,230 L132,221 L133.2,219 L134.4,221 L134.4,230 Z" fill="#8C6A42"/><path d="M138,230 L138,221 L139.2,219 L140.4,221 L140.4,230 Z" fill="#8C6A42"/><path d="M144,230 L144,221 L145.2,219 L146.4,221 L146.4,230 Z" fill="#8C6A42"/><path d="M150,230 L150,221 L151.2,219 L152.4,221 L152.4,230 Z" fill="#8C6A42"/><path d="M156,230 L156,221 L157.2,219 L158.4,221 L158.4,230 Z" fill="#8C6A42"/><path d="M162,230 L162,221 L163.2,219 L164.4,221 L164.4,230 Z" fill="#8C6A42"/><path d="M168,230 L168,221 L169.2,219 L170.4,221 L170.4,230 Z" fill="#8C6A42"/><path d="M174,230 L174,221 L175.2,219 L176.4,221 L176.4,230 Z" fill="#8C6A42"/><path d="M180,230 L180,221 L181.2,219 L182.4,221 L182.4,230 Z" fill="#8C6A42"/><path d="M186,230 L186,221 L187.2,219 L188.4,221 L188.4,230 Z" fill="#8C6A42"/><path d="M192,230 L192,221 L193.2,219 L194.4,221 L194.4,230 Z" fill="#8C6A42"/><path d="M198,230 L198,221 L199.2,219 L200.4,221 L200.4,230 Z" fill="#8C6A42"/><path d="M204,230 L204,221 L205.2,219 L206.4,221 L206.4,230 Z" fill="#8C6A42"/><path d="M210,230 L210,221 L211.2,219 L212.4,221 L212.4,230 Z" fill="#8C6A42"/><path d="M216,230 L216,221 L217.2,219 L218.4,221 L218.4,230 Z" fill="#8C6A42"/><path d="M222,230 L222,221 L223.2,219 L224.4,221 L224.4,230 Z" fill="#8C6A42"/><path d="M228,230 L228,221 L229.2,219 L230.4,221 L230.4,230 Z" fill="#8C6A42"/><path d="M234,230 L234,221 L235.2,219 L236.4,221 L236.4,230 Z" fill="#8C6A42"/><path d="M240,230 L240,221 L241.2,219 L242.4,221 L242.4,230 Z" fill="#8C6A42"/><path d="M246,230 L246,221 L247.2,219 L248.4,221 L248.4,230 Z" fill="#8C6A42"/><path d="M252,230 L252,221 L253.2,219 L254.4,221 L254.4,230 Z" fill="#8C6A42"/><path d="M258,230 L258,221 L259.2,219 L260.4,221 L260.4,230 Z" fill="#8C6A42"/><rect x="0" y="226" width="400" height="374" fill="#86A276"/><path d="M0,226 L400,226 L400,600 L0,600 Z" fill="#6E8C6A" opacity="0.25"/><path d="M200,234 C282,232 332,240 352,262 C378,292 386,350 386,410 C386,482 342,536 262,547 C222,552 178,552 138,547 C58,536 14,482 14,410 C14,350 22,292 48,262 C68,240 118,232 200,234 Z" fill="#D9C49C" transform="translate(200 390) scale(1.035 1.04) translate(-200 -390)"/><path d="M200,234 C282,232 332,240 352,262 C378,292 386,350 386,410 C386,482 342,536 262,547 C222,552 178,552 138,547 C58,536 14,482 14,410 C14,350 22,292 48,262 C68,240 118,232 200,234 Z" fill="url(#watb)"/><path d="M200,234 C282,232 332,240 352,262 C378,292 386,350 386,410 C386,482 342,536 262,547 C222,552 178,552 138,547 C58,536 14,482 14,410 C14,350 22,292 48,262 C68,240 118,232 200,234 Z" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.35"/><g fill="#6A4A2A" opacity="0.14"><rect x="72" y="238" width="40" height="3" rx="1.5"/><rect x="76" y="245" width="32" height="3" rx="1.5"/><rect x="80" y="252" width="24" height="2.5" rx="1.2"/></g><g fill="#6A4A2A" opacity="0.14"><rect x="142" y="238" width="46" height="3" rx="1.5"/><rect x="146" y="245" width="38" height="3" rx="1.5"/><rect x="150" y="252" width="30" height="2.5" rx="1.2"/></g><g fill="#6A4A2A" opacity="0.14"><rect x="217" y="238" width="38" height="3" rx="1.5"/><rect x="221" y="245" width="30" height="3" rx="1.5"/><rect x="225" y="252" width="22" height="2.5" rx="1.2"/></g><g fill="#FFE3A0" opacity="0.45"><rect x="260" y="252" width="80" height="4" rx="2"/><rect x="272" y="266" width="56" height="4" rx="2"/><rect x="284" y="280" width="32" height="3" rx="1.5"/></g><g stroke="#FFFFFF" stroke-width="2" opacity="0.22" stroke-linecap="round"><line x1="120" y1="300" x2="180" y2="300"/><line x1="230" y1="340" x2="290" y2="340"/><line x1="150" y1="420" x2="220" y2="420"/><line x1="200" y1="500" x2="270" y2="500"/></g><g fill="#FFFFFF" opacity="0.35"><ellipse cx="120" cy="240" rx="150" ry="14"/><ellipse cx="300" cy="250" rx="160" ry="12"/><ellipse cx="200" cy="268" rx="190" ry="10" opacity="0.6"/></g><g fill="#6E8C6A"><ellipse cx="0" cy="290" rx="34" ry="30"/><ellipse cx="400" cy="300" rx="30" ry="34"/><ellipse cx="60" cy="560" rx="70" ry="30"/><ellipse cx="350" cy="565" rx="80" ry="30"/></g><path d="M24.951858508367565,470 Q24.17158950765604,437.61940907131213 22.350961839329152,416.03234845218685" stroke="#4A7A44" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M33.41568015438478,470 Q30.80885330982366,436.32859038292844 24.726257339181043,413.8809839715474" stroke="#4A7A44" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="23.095199620701415" y="411.8809839715474" width="5" height="16" rx="2.5" fill="#7A5230"/><path d="M38.0526719662195,470 Q36.60879605218754,432.97448973959206 33.23975225277965,408.29081623265347" stroke="#4A7A44" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M45.937323844186785,470 Q45.75890488932147,430.46898580551425 45.34259399463575,404.1149763425238" stroke="#4A7A44" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M55.345845805097554,470 Q56.18025464836253,438.6945651742025 58.12720861598079,417.82427529033754" stroke="#4A7A44" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="55.34907233489247" y="415.82427529033754" width="5" height="16" rx="2.5" fill="#7A5230"/><path d="M59.60246569609409,470 Q61.81073753895387,436.1838071727626 66.96337183896003,413.639678621271" stroke="#4A7A44" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M378.4916067795588,470 Q380.262768172953,437.7182673546455 384.39547809087276,416.1971122577425" stroke="#4A7A44" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M372.7698011351082,470 Q375.3037511151007,437.745460523745 381.21630106841656,416.2424342062417" stroke="#4A7A44" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="377.8716510750857" y="414.2424342062417" width="5" height="16" rx="2.5" fill="#7A5230"/><path d="M362.11602091313443,470 Q364.7761612151243,441.69503377695526 370.98315525310073,422.8250562949255" stroke="#4A7A44" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M357.5958982125477,470 Q355.27513400046655,435.42703291879104 349.8600175056106,412.37838819798503" stroke="#4A7A44" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M349.8762761911287,470 Q350.13884134654427,444.84935121027445 350.7514933758473,428.08225201712406" stroke="#4A7A44" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="348.16397165737544" y="426.08225201712406" width="5" height="16" rx="2.5" fill="#7A5230"/><path d="M47.295331059332646,284 Q48.20093789757177,270.5290707407761 50.31402052012972,261.5484512346268" stroke="#4A7A44" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M53.28974514667017,284 Q52.483878648145684,267.3872028448574 50.60352348492188,256.312004741429" stroke="#4A7A44" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M60.231995699098825,284 Q57.45696964975073,267.6193244171743 50.98190886793852,256.6988740286239" stroke="#4A7A44" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M68.73458273464955,284 Q66.27886081471274,271.1899797436311 60.54884300152685,262.6499662393852" stroke="#4A7A44" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M351.85202943126006,284 Q349.6832659063468,268.71377463981645 344.6228176815492,258.52295773302745" stroke="#4A7A44" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M346.46624739994536,284 Q346.4829398802586,271.70748995869803 346.5218890009895,263.5124832644967" stroke="#4A7A44" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M339.59319188012773,284 Q339.91881468919746,271.10055247898674 340.67860124369344,262.5009207983112" stroke="#4A7A44" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M331.46660017073447,284 Q330.7407177971071,271.4262905536439 329.0469922586432,263.04381758940656" stroke="#4A7A44" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M149.8095182140393,552 Q152.35478171818167,535.1922573295832 158.2937298945139,523.9870955493053" stroke="#4A7A44" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M156.8626002803991,552 Q157.3869092534985,535.6160152118118 158.61029685739703,524.6933586863531" stroke="#4A7A44" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="155.93552719969725" y="522.6933586863531" width="5" height="16" rx="2.5" fill="#7A5230"/><path d="M162.73864137541952,552 Q163.51793769672034,535.5828255054189 165.33629577975555,524.6380425090315" stroke="#4A7A44" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M172.1719074900798,552 Q170.99231506582694,538.9919525971695 168.23993274257032,530.3199209952826" stroke="#4A7A44" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M176.36268214996736,552 Q177.5233130452148,533.1533005995639 180.23145180079214,520.5888343326064" stroke="#4A7A44" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="177.34457483570966" y="518.5888343326064" width="5" height="16" rx="2.5" fill="#7A5230"/><path d="M426.7,557.8 L301.6,89.6 L298.4,90.4 L409.3,562.2 Z" fill="#D9B86A" stroke="#6B4E1E" stroke-width="1.5" stroke-linejoin="round"/><line x1="418.7" y1="549.8" x2="302.9" y2="99.3" stroke="#FFF3C8" stroke-width="2" opacity="0.6"/><line x1="390.0" y1="417.2" x2="375.2" y2="420.8" stroke="#8A6A2E" stroke-width="2.2" stroke-linecap="round"/><line x1="388.7" y1="414.5" x2="375.1" y2="417.9" stroke="#F3DFA6" stroke-width="1" opacity="0.8"/><line x1="364.9" y1="323.5" x2="353.1" y2="326.5" stroke="#8A6A2E" stroke-width="2.2" stroke-linecap="round"/><line x1="363.6" y1="320.8" x2="353.0" y2="323.5" stroke="#F3DFA6" stroke-width="1" opacity="0.8"/><line x1="342.4" y1="239.2" x2="333.1" y2="241.6" stroke="#8A6A2E" stroke-width="2.2" stroke-linecap="round"/><line x1="341.1" y1="236.6" x2="333.0" y2="238.6" stroke="#F3DFA6" stroke-width="1" opacity="0.8"/><line x1="322.4" y1="164.3" x2="315.4" y2="166.1" stroke="#8A6A2E" stroke-width="2.2" stroke-linecap="round"/><line x1="321.1" y1="161.7" x2="315.3" y2="163.1" stroke="#F3DFA6" stroke-width="1" opacity="0.8"/><path d="M428.2,557.4 L409.3,482.2 L388.9,487.4 L407.8,562.6 Z" fill="#B98A5A" stroke="#5A3A1A" stroke-width="1.5"/><path d="M407.6,482.7 L400.7,456.9 L384.6,461.0 L390.7,486.9 Z" fill="#8A1A10" stroke="#3A0A06" stroke-width="0.8"/><line x1="407.3" y1="481.5" x2="390.4" y2="485.7" stroke="#000000" stroke-width="0.5" opacity="0.35"/><line x1="406.9" y1="480.3" x2="390.1" y2="484.6" stroke="#000000" stroke-width="0.5" opacity="0.35"/><line x1="406.6" y1="479.2" x2="389.8" y2="483.4" stroke="#000000" stroke-width="0.5" opacity="0.35"/><line x1="406.3" y1="478.0" x2="389.6" y2="482.2" stroke="#000000" stroke-width="0.5" opacity="0.35"/><line x1="406.0" y1="476.8" x2="389.3" y2="481.0" stroke="#000000" stroke-width="0.5" opacity="0.35"/><line x1="405.7" y1="475.7" x2="389.0" y2="479.8" stroke="#000000" stroke-width="0.5" opacity="0.35"/><line x1="405.4" y1="474.5" x2="388.7" y2="478.7" stroke="#000000" stroke-width="0.5" opacity="0.35"/><line x1="405.1" y1="473.3" x2="388.4" y2="477.5" stroke="#000000" stroke-width="0.5" opacity="0.35"/><line x1="404.8" y1="472.1" x2="388.2" y2="476.3" stroke="#000000" stroke-width="0.5" opacity="0.35"/><line x1="404.4" y1="471.0" x2="387.9" y2="475.1" stroke="#000000" stroke-width="0.5" opacity="0.35"/><line x1="404.1" y1="469.8" x2="387.6" y2="473.9" stroke="#000000" stroke-width="0.5" opacity="0.35"/><line x1="403.8" y1="468.6" x2="387.3" y2="472.8" stroke="#000000" stroke-width="0.5" opacity="0.35"/><line x1="403.5" y1="467.5" x2="387.1" y2="471.6" stroke="#000000" stroke-width="0.5" opacity="0.35"/><line x1="403.2" y1="466.3" x2="386.8" y2="470.4" stroke="#000000" stroke-width="0.5" opacity="0.35"/><line x1="402.9" y1="465.1" x2="386.5" y2="469.2" stroke="#000000" stroke-width="0.5" opacity="0.35"/><line x1="402.6" y1="463.9" x2="386.2" y2="468.1" stroke="#000000" stroke-width="0.5" opacity="0.35"/><line x1="402.3" y1="462.8" x2="386.0" y2="466.9" stroke="#000000" stroke-width="0.5" opacity="0.35"/><line x1="401.9" y1="461.6" x2="385.7" y2="465.7" stroke="#000000" stroke-width="0.5" opacity="0.35"/><line x1="401.6" y1="460.4" x2="385.4" y2="464.5" stroke="#000000" stroke-width="0.5" opacity="0.35"/><line x1="401.3" y1="459.3" x2="385.1" y2="463.3" stroke="#000000" stroke-width="0.5" opacity="0.35"/><line x1="401.0" y1="458.1" x2="384.8" y2="462.2" stroke="#000000" stroke-width="0.5" opacity="0.35"/><path d="M368.7,337.6 L366.2,328.2 L354.2,331.2 L356.4,340.6 Z" fill="#8A1A10" stroke="#3A0A06" stroke-width="0.6"/><circle cx="300.6" cy="92.4" r="2.2" fill="none" stroke="#555" stroke-width="1.2"/></svg>
 
     <svg id="line" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+      <g id="rodDyn"></g>
       <path id="linePath" d="" stroke="#FFFFFF" stroke-width="1.6" fill="none" opacity="0.9"/>
     </svg>
 
@@ -479,6 +547,38 @@
       <div class="note">Новые водоёмы открываются с уровнем. На каждом своя рыба, свои достижения и свой мусор.</div>
       <div class="list" id="locList"></div>
       <button class="xbtn" id="locClose" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+
+  <!-- звук -->
+  <!-- профиль: паспорт рыбака -->
+  <div class="modal" id="profModal">
+    <div class="card pass">
+      <div class="ptitle">ПАСПОРТ РЫБАКА</div>
+      <div class="pbody" id="profBody"></div>
+      <div class="pbtns"><button class="main" id="profAva">Сменить фото</button><button class="main ghost2" id="profShare">Поделиться</button></div>
+      <button class="xbtn" id="profClose" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+
+  <!-- выбор аватара -->
+  <div class="modal" id="avaModal">
+    <div class="card shop">
+      <h2>Выбор аватара</h2>
+      <div class="avgrid" id="avaGrid"></div>
+      <div class="sec">Рамка ставится сама по уровню</div>
+      <div class="frrow" id="avaFrames"></div>
+      <div class="note" style="margin-top:10px">Своё фото обрезается по кругу и сжимается. Сохраняется вместе с игрой, в облаке Telegram.</div>
+      <input type="file" id="avaFile" accept="image/*" style="display:none">
+      <button class="xbtn" id="avaClose" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+
+  <div class="modal" id="sndModal">
+    <div class="card shop">
+      <h2>Настройки</h2>
+      <div class="list" id="sndList"></div>
+      <button class="xbtn" id="sndClose" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg></button>
     </div>
   </div>
 
@@ -625,8 +725,8 @@ const JUNK_LAKE = [
 // Водоёмы: открытие — уровень + монеты (вкладки «Речушка» и «Горное озеро»), xp — множитель опыта за рыбу
 const LOCS = [
   { id: 'pond',  name: 'Пруд у деревни', short: 'Пруд',      icon: '🏡', lvl: 1,  cost: 0,    xp: 1,   junk: 0.05, fish: FISH_POND,  junkList: JUNK_POND,  desc: 'Караси, лещи, щуки' },
-  { id: 'river', name: 'Речушка',        short: 'Речушка',   icon: '🌿', lvl: 8,  cost: 1000, xp: 1.4, junk: 0.05, fish: FISH_RIVER, junkList: JUNK_RIVER, desc: 'Голавль, жерех, стерлядь · опыт ×1,4' },
-  { id: 'lake',  name: 'Горное озеро',   short: 'Озеро',     icon: '🌙', lvl: 13, cost: 5000, xp: 1.8, junk: 0.03, fish: FISH_LAKE,  junkList: JUNK_LAKE,  desc: 'Хариус, таймень, форель · опыт ×1,8' },
+  { id: 'river', name: 'Речушка',        short: 'Речушка',   icon: '🌿', lvl: 10, cost: 1000, xp: 1.4, junk: 0.05, fish: FISH_RIVER, junkList: JUNK_RIVER, desc: 'Голавль, жерех, стерлядь · опыт ×1,4' },
+  { id: 'lake',  name: 'Горное озеро',   short: 'Озеро',     icon: '🌙', lvl: 15, cost: 5000, xp: 1.8, junk: 0.03, fish: FISH_LAKE,  junkList: JUNK_LAKE,  desc: 'Хариус, таймень, форель · опыт ×1,8' },
 ];
 const ALL_FISH = FISH_POND.concat(FISH_RIVER, FISH_LAKE);
 // текущий водоём: эти массивы меняются при переходе
@@ -722,7 +822,9 @@ function load(done) {
     const chosen = newerSave(local, cloudSave);
     applyLoaded(chosen);
     initTz();
+    initLang();
     saveReady = true;
+    try { avaLoad(); refreshAva(); } catch (e) {}
     if (chosen && (chosen !== cloudSave || !cloud.slot)) cloud.dirty = true;   // в облаке старая копия или старый формат — перезапишем свежей
     done();
     if (cloudOn() && cloud.dirty) cloudWrite();
@@ -756,7 +858,7 @@ const bobber = $('bobber'), ripple = $('ripple'), bigtext = $('bigtext');
 
 function haptic(kind) {
   try {
-    if (!tg || !tg.HapticFeedback) return;
+    if (!tg || !tg.HapticFeedback || (save && save.vibro === false)) return;
     if (kind === 'success' || kind === 'error' || kind === 'warning') tg.HapticFeedback.notificationOccurred(kind);
     else tg.HapticFeedback.impactOccurred(kind);
   } catch (e) {}
@@ -772,23 +874,250 @@ function refreshTop() {
   $('albumCount').textContent = n + '/' + FISH.length;
 }
 
-/* ================= Удочка: гнётся и пружинит =================
-   Удочка поворачивается вокруг комля (418,560). При вываживании кончик клонится к рыбе:
-   держишь — сильнее, рыба рвётся в сторону — уводит туда, при рывке рыбы — дёргается.
-   Движение пружинное (с инерцией и затуханием), после вываживания удочка плавно выпрямляется. */
-const ROD_PIV = [418, 560], ROD_TIP = [300, 90];
-const rod = { a: 0, v: 0, kick: 0, raf: 0, last: 0 };
-function wrapRod() {
-  const bg = $('sceneBg'); if (!bg || bg.querySelector('#rodG')) return;
-  const first = [...bg.children].find(el => el.tagName === 'path' && (el.getAttribute('d') || '').startsWith('M426.7,557.8'));
-  if (!first) return;
-  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.id = 'rodG';
-  bg.insertBefore(g, first);
-  let el = first; while (el) { const nx = el.nextSibling; g.appendChild(el); el = nx; }
+/* ================= Язык =================
+   Игра написана по-русски. Для английского каждый текст на экране переводится на лету по словарю:
+   сначала целые фразы, потом части фраз (самые длинные — первыми). Числа подставляются как есть.
+   Язык по умолчанию — как в Telegram (русский для ru/uk/be/kk, иначе английский), потом — как выбрал игрок. */
+const I18N_EN = {"Поделиться": "Share", "ПАСПОРТ РЫБАКА": "ANGLER'S PASSPORT", "Профиль": "Profile", "Имя": "Name", "Звание": "Rank", "Дней на рыбалке": "Days fishing", "Новичок": "Novice", "Любитель": "Amateur", "Бывалый": "Seasoned", "Легенда": "Legend", "Отметки о водоёмах": "Fishing spot stamps", "ПРУД": "POND", "РЕЧУШКА": "CREEK", "ОЗЕРО": "LAKE", "РЕКОРД": "RECORD", "Поймано рыб": "Fish caught", "Забросов": "Casts", "Видов рыб": "Species", "Точных забросов": "Perfect casts", "Лучшая серия": "Best streak", "Заработано монет": "Coins earned", "Выловлено мусора": "Junk pulled out", "Сменить фото": "Change photo", "Выбор аватара": "Choose avatar", "Фото из Telegram": "Telegram photo", "Загрузить своё": "Upload your own", "Дед Михалыч": "Grandpa Mikhalych", "Рыбачка Аня": "Anya the Angler", "Петька": "Petka", "Бородач": "Bearded Guy", "Кот Рыбак": "Fisher Cat", "Рамка:": "Frame:", "Без рамки": "No frame", "Бронза": "Bronze", "Серебро": "Silver", "Золото": "Gold", "· следующая:": "· next:", "Рамка ставится сама по уровню": "The frame is set automatically by level", "Своё фото обрезается по кругу и сжимается. Сохраняется вместе с игрой, в облаке Telegram.": "Your photo is cropped to a circle and compressed. It's saved with the game in Telegram's cloud.", "Новая рамка профиля:": "New profile frame:", "Аватар обновлён": "Avatar updated", "Фото не загрузилось": "Couldn't load the photo", "Рыбак": "Angler", "Мусор": "Junk", "Обычная": "Common", "Необычная": "Uncommon", "Редкая": "Rare", "Эпическая": "Epic", "Легендарная": "Legendary", "обычная": "common", "необычная": "uncommon", "редкая": "rare", "эпическая": "epic", "легендарная": "legendary", "Карась серебряный": "Silver Crucian", "Плотва": "Roach", "Окунь": "Perch", "Ёрш": "Ruffe", "Уклейка": "Bleak", "Карась золотой": "Golden Crucian", "Линь": "Tench", "Лещ": "Bream", "Карп": "Carp", "Щука": "Pike", "Судак": "Zander", "Сом": "Catfish", "Зеркальный карп": "Mirror Carp", "Царь-щука": "King Pike", "Золотая рыбка": "Goldfish", "Старый сапог": "Old Boot", "Консервная банка": "Tin Can", "Коряга": "Snag", "Пескарь": "Gudgeon", "Елец": "Dace", "Густера": "Silver Bream", "Краснопёрка": "Rudd", "Голавль": "Chub", "Язь": "Ide", "Чехонь": "Sabre Carp", "Жерех": "Asp", "Сазан": "Wild Carp", "Стерлядь": "Sterlet", "Старый осётр": "Old Sturgeon", "Серебряный язь": "Silver Ide", "Дырявое ведро": "Leaky Bucket", "Старое весло": "Old Oar", "Гольян": "Minnow", "Бычок-подкаменщик": "Bullhead", "Ряпушка": "Vendace", "Хариус": "Grayling", "Сиг": "Whitefish", "Форель ручьевая": "Brook Trout", "Голец": "Char", "Ленок": "Lenok", "Кумжа": "Sea Trout", "Таймень": "Taimen", "Лунная форель": "Moon Trout", "Хозяин глубин": "Lord of the Deep", "Потерянная кружка": "Lost Mug", "Обрывок сети": "Torn Net", "Камень со мхом": "Mossy Stone", "Карась": "Crucian", "Пруд у деревни": "Village Pond", "Пруд": "Pond", "Караси, лещи, щуки": "Crucians, bream, pike", "Речушка": "Creek", "Голавль, жерех, стерлядь · опыт ×1,4": "Chub, asp, sterlet · XP ×1.4", "Горное озеро": "Mountain Lake", "Озеро": "Lake", "Хариус, таймень, форель · опыт ×1,8": "Grayling, taimen, trout · XP ×1.8", "[klev] облако не записалось:": "[klev] cloud save failed:", "отказ": "refused", "кг": "kg", "Звуки": "Sounds", "Заброс, поклёвка, улов, монеты, кнопки": "Casting, bites, catches, coins, buttons", "Фон природы": "Nature sounds", "Птицы и лягушки, журчание, ночные сверчки": "Birds and frogs, running water, night crickets", "Музыка": "Music", "Спокойная гитара": "Calm guitar", "Готов к забросу": "Ready to cast", "Нажми, чтобы начать заброс": "Tap to start casting", "Забросить": "Cast", "Сила заброса…": "Cast power…", "Нажми ещё раз, когда шкала в зелёной зоне": "Tap again when the bar is in the green zone", "Стоп!": "Stop!", "Отличный заброс!": "Great cast!", "Слабоват заброс": "A bit weak", "Неплохо!": "Not bad!", "Шанс на редкую рыбу выше. Ждём клёва…": "Better odds for a rare fish. Waiting for a bite…", "Ждём клёва… Не подсекай раньше времени": "Waiting for a bite… Don't strike too early", "Ждём…": "Waiting…", "КЛЮЁТ!": "BITE!", "Клюёт! Подсекай!": "A bite! Strike!", "ПОДСЕЧЬ!": "STRIKE!", "Не успел подсечь…": "Too slow to strike…", "Тащи!": "Reel it in!", "Держи кнопку — зона вправо, отпусти — влево. Держи рыбу в зелёной зоне": "Hold the button to move the zone right, release to move it left. Keep the fish in the green zone", "Держи": "Hold", "Рыба сорвалась!": "The fish got away!", "Бывает. Попробуй ещё!": "It happens. Try again!", "монета": "coin", "монеты": "coins", "монет": "coins", "ТРОФЕЙ ЗАКРЫТ!": "TROPHY UNLOCKED!", "ТРОФЕЙ!": "TROPHY!", "Новый личный рекорд!": "New personal best!", "Ну хоть не пусто 🙂": "Well, better than nothing 🙂", "Утренняя зорька": "Morning bite", "Вечерняя зорька": "Evening bite", "Наживка «Мотыль» ×30": "Bloodworm bait ×30", "Можно открыть Речушку": "Creek can be unlocked", "Можно открыть Горное озеро": "Mountain Lake can be unlocked", "Поплавок «Гусиное перо» (скоро)": "Goose Quill float (soon)", "Прикормка «Дедова фирменная»": "Grandpa's Special groundbait", "Удочка «Тёмный бамбук» (скоро)": "Dark Bamboo rod (soon)", "Прикормка «Хлебная»": "Bread groundbait", "Прикормки": "Groundbait", "15 минут: поклёвка через 1,8–7 с вместо 2–15 с. Плотва, уклейка, красноперка, елец, караси, гольян, ряпушка клюют чаще своих «соседей» по редкости": "15 minutes: bites in 1.8–7 s instead of 2–15 s. Roach, bleak, rudd, dace, crucians, minnow and vendace bite more often than others of their rarity", "Прикормка «Каша с анисом»": "Anise Porridge groundbait", "30 минут: поклёвка через 1,8–7 с. Лещ, густера, караси, линь, язь, сиг клюют чаще": "30 minutes: bites in 1.8–7 s. Bream, silver bream, crucians, tench, ide and whitefish bite more often", "Прикормка «Мотыль с глиной»": "Bloodworm & Clay groundbait", "30 минут: поклёвка через 1,8–7 с. Окунь, ёрш, пескарь, бычок, хариус, сиг, стерлядь клюют чаще, а через 5 минут за мелочью подходит хищник": "30 minutes: bites in 1.8–7 s. Perch, ruffe, gudgeon, bullhead, grayling, whitefish and sterlet bite more often, and after 5 minutes predators come for the small fish", "Прикормка «Карповая»": "Carp groundbait", "45 минут: поклёвка через 1,8–7 с. Карп, зеркальный карп, сазан, лещ, линь, караси клюют чаще": "45 minutes: bites in 1.8–7 s. Carp, mirror carp, wild carp, bream, tench and crucians bite more often", "60 минут: поклёвка через 1,5–5 с, редкие виды и выше +20% к шансу клёва": "60 minutes: bites in 1.5–5 s, rare and better fish +20% bite chance", "Наживка «Хлебный мякиш»": "Bread bait", "Наживки": "Bait", "10 забросов. Клюёт только мирная рыба, что берёт хлеб: караси, плотва, уклейка, лещ, карп, сазан, Золотая рыбка": "10 casts. Only peaceful fish that take bread bite: crucians, roach, bleak, bream, carp, wild carp, Goldfish", "Наживка «Опарыш»": "Maggot bait", "10 забросов. Клюёт только белая рыба: плотва, уклейка, караси, лещ, линь, язь, хариус, сиг": "10 casts. Only whitefish-type fish bite: roach, bleak, crucians, bream, tench, ide, grayling, whitefish", "Наживка «Мотыль»": "Bloodworm bait", "10 забросов. Клюют мелочь и донная рыба: окунь, ёрш, пескарь, бычок, караси, плотва, стерлядь": "10 casts. Small and bottom fish bite: perch, ruffe, gudgeon, bullhead, crucians, roach, sterlet", "Наживка «Кукуруза»": "Sweetcorn bait", "10 забросов. Клюют только карповые: караси, линь, лещ, карп, сазан, язь, Золотая рыбка. В Горном озере не работает": "10 casts. Only carp-family fish bite: crucians, tench, bream, carp, wild carp, ide, Goldfish. Doesn't work at Mountain Lake", "Наживка «Кузнечик»": "Grasshopper bait", "10 забросов. Клюёт только верховая рыба: плотва, уклейка, елец, голавль, язь, хариус, форель": "10 casts. Only surface feeders bite: roach, bleak, dace, chub, ide, grayling, trout", "Наживка «Выползок»": "Nightcrawler bait", "10 забросов. Клюёт только крупная донная рыба: линь, лещ, карп, сом, сазан, осетровые, голец, налим": "10 casts. Only big bottom fish bite: tench, bream, carp, catfish, wild carp, sturgeon, char, burbot", "Наживка «Мушка»": "Fly bait", "10 забросов. Клюют только лососёвые и верховая рыба: елец, голавль, жерех, хариус, форель, Лунная форель. В пруду не работает": "10 casts. Only salmonids and surface feeders bite: dace, chub, asp, grayling, trout, Moon Trout. Doesn't work at the Pond", "Наживка «Живец»": "Live Bait", "10 забросов. Клюют только хищники: окунь, щука, судак, сом, жерех, таймень, голец. Хищники попадаются крупнее": "10 casts. Only predators bite: perch, pike, zander, catfish, asp, taimen, char. Predators come out bigger", "Леска «Крепкая»": "Strong Line", "Снасти": "Tackle", "Навсегда, пока надета: когда рыба вне зелёной зоны, шкала улова убывает на 20% медленнее. Не действует в турнирах": "Permanent while equipped: when the fish is outside the green zone, the catch bar drops 20% slower. Not active in tournaments", "Крючок «Острый»": "Sharp Hook", "Навсегда, пока надет: на подсечку на 0,3 с больше. Не действует в турнирах": "Permanent while equipped: +0.3 s to strike. Not active in tournaments", "Полная энергия": "Full Energy", "Энергия": "Energy", "Добавляет к текущей энергии столько, сколько её максимум на твоём уровне. Можно купить 3 раза в сутки": "Adds your level's maximum energy to your current energy. Can be bought 3 times a day", "Рыбацкий пропуск, 7 дней": "Fishing Pass, 7 days", "Рыбацкий пропуск, 14 дней": "Fishing Pass, 14 days", "Рыбацкий пропуск, 30 дней": "Fishing Pass, 30 days", "7 дней: каждый день +30 энергии, по пачке хлеба, опарыша и мотыля и 1 прикормка «Хлебная» в рюкзак, монеты за улов ×1,2. Продлевает текущий пропуск": "7 days: every day +30 energy, a pack each of bread, maggots and bloodworms and 1 Bread groundbait in your bag, catch coins ×1.2. Extends your current pass", "14 дней: каждый день +30 энергии, по пачке хлеба, опарыша и мотыля и 1 прикормка «Хлебная» в рюкзак, монеты за улов ×1,2. Продлевает текущий пропуск": "14 days: every day +30 energy, a pack each of bread, maggots and bloodworms and 1 Bread groundbait in your bag, catch coins ×1.2. Extends your current pass", "30 дней: каждый день +30 энергии, по пачке хлеба, опарыша и мотыля и 1 прикормка «Хлебная» в рюкзак, монеты за улов ×1,2. Продлевает текущий пропуск": "30 days: every day +30 energy, a pack each of bread, maggots and bloodworms and 1 Bread groundbait in your bag, catch coins ×1.2. Extends your current pass", "Поплавок «Гусиное перо»": "Goose Quill float", "Внешний вид": "Looks", "Другой поплавок на воде. Скоро": "A different float on the water. Soon", "Поплавок «Пробковый»": "Cork float", "Поплавок «Светящийся»": "Glowing float", "Удочка «Тёмный бамбук»": "Dark Bamboo rod", "Другая удочка на экране. Скоро": "A different rod on screen. Soon", "Удочка «Клеёная»": "Glued Cane rod", "Удочка «Дедовская»": "Grandpa's rod", "Другая удочка на экране, с медными кольцами. Скоро": "A different rod on screen, with copper rings. Soon", "Горсть": "Handful", "Кошель": "Pouch", "Сундук": "Chest", "Клад": "Treasure", "ч": "h", "мин": "min", "ещё": "", "через": "in", "до": "until", ":00 · опыт за рыбу ×": ":00 · fish XP ×", "Сверяем время с сервером…": "Checking the time with the server…", "с": "s", ":00 до": ":00 to", ":00 — через": ":00 — in", ". Опыт за рыбу ×": ". Fish XP ×", "дн.": "d", "Уровень": "Level", "энергии": "energy", "дней подряд!": "days in a row!", "Ты рыбачишь каждый день": "You fish every day", "+10 жемчуга": "+10 pearls", "Пропуск: +": "Pass: +", "энергии, наживки и «Хлебная» в рюкзаке": "energy, bait and Bread groundbait in your bag", "Подарок пропуска": "Pass gift", "Хлеб, опарыш, мотыль — по пачке": "Bread, maggots, bloodworms — one pack each", "Прикормка «Хлебная» ×1": "Bread groundbait ×1", "Пропуск: осталось": "Pass: left", "+1 через": "+1 in", "Пропуск:": "Pass:", "Жемчуг": "Pearls", "Оплата Stars подключится позже. Сейчас пакеты выдаются бесплатно, чтобы попробовать магазин.": "Stars payments are coming later. For now packs are free so you can try the shop.", "жемчуга ·": "pearls ·", "Получить (тест)": "Get (test)", "Скоро": "Soon", "Есть ✓": "Owned ✓", "Завтра": "Tomorrow", "· в рюкзаке:": "· in bag:", "Твой пропуск активен до": "Your pass is active until", "(осталось": "(left", "Добавляет к текущей энергии +": "Adds +", "— столько, сколько максимум на твоём": "to your energy — the maximum for your", "уровне. Можно купить": "level. Can be bought", "раза в сутки, сегодня осталось": "times a day, left today:", "(новые сутки — в 0:00 по твоему времени)": "(new day starts at 0:00 your time)", "Энергию можно купить": "Energy can be bought", "раза в сутки — приходи завтра": "times a day — come back tomorrow", "Не хватает монет": "Not enough coins", "Не хватает жемчуга": "Not enough pearls", "— теперь твоя": "— it's yours now", "Пропуск активен до": "Pass active until", "— в рюкзаке": "— in your bag", "Пропуск": "Pass", "Рыбацкий пропуск": "Fishing Pass", "Каждый день +30 энергии, по пачке хлеба, опарыша и мотыля и 1 прикормка «Хлебная», монеты за улов ×1,2": "Every day +30 energy, a pack each of bread, maggots and bloodworms and 1 Bread groundbait, catch coins ×1.2", "Активен до": "Active until", "· осталось": "· left", "Нет прикормки. Купи в магазине": "No groundbait. Buy some in the shop", "Действует ещё": "Active for", "Продлить": "Extend", "Снять": "Remove", "Снята, осталось": "Removed, left", "Высыпать": "Throw in", "На крючке · бесконечно": "On the hook · unlimited", "Бесконечно": "Unlimited", "Насадить": "Use", "На крючке · хватит на": "On the hook · enough for", "забросов": "casts", "Снята, хватит на": "Removed, enough for", "Пока простая снасть. Леска и крючок есть в магазине": "Basic tackle for now. Line and hook are in the shop", "Надета": "Equipped", "Снята": "Removed", "Надеть": "Equip", "минут": "minutes", "— снова действует": "— active again", "— клюёт быстрее!": "— bites come faster!", "Прикормка снята, оставшееся время сохранено": "Groundbait removed, remaining time saved", "Сменить наживку можно, когда удочка не в воде": "You can change bait when the line is out of the water", "Наживка снята, остаток забросов сохранён": "Bait removed, remaining casts saved", "На": "At", "на эту наживку не клюёт": "nothing bites on this bait", "на крючке": "on the hook", "— надета": "— equipped", "— снята": "— removed", "Наживка «Червь»": "Worm bait", "Стартовая наживка: всегда с собой, бесконечная. На червя клюёт любая рыба, но чаще цепляется мусор": "Starter bait: always with you, unlimited. Any fish bites on a worm, but junk gets hooked more often", "Наживка": "Bait", "Червь": "Worm", "осталось": "left", "бесконечно": "unlimited", "Хватит на": "Enough for", "заброс": "cast", "заброса": "casts", "На крючке ✓": "On the hook ✓", "Здесь не клюёт": "No bites here", "Другой наживки пока нет — купи в магазине": "No other bait yet — buy some in the shop", "здесь не работает — на крючке червь": "doesn't work here — a worm is on the hook", "можно открыть!": "can be unlocked!", "сменить": "change", "Вы здесь ✓": "You're here ✓", "Сейчас рыбачишь здесь": "You're fishing here now", "Перейти": "Go", "Открыто": "Unlocked", "ур.": "lvl", "Нужен": "Need level", "уровень, чтобы перейти": "to travel here", "· открытие": "· unlock", "Не хватает": "Short by", "Уровень подходит — открой за": "Your level is enough — unlock for", "Сменить водоём можно, когда удочка не в воде": "You can change spots when the line is out of the water", "уровень": "level", "Не хватает монет: нужно": "Not enough coins: you need", "Новый водоём!": "New fishing spot!", "открыт": "unlocked", "Прикормка": "Groundbait", "в рюкзаке:": "in bag:", "нет": "none", "В рюкзаке:": "In bag:", "шт.": "pcs", "· в рюкзаке": "· in bag", "На паузе, осталось": "Paused, left", "Прикормки пока нет — купи в магазине": "No groundbait yet — buy some in the shop", "На крючке червь": "A worm is on the hook", "закончилась": "ran out", "опыта": "XP", "(зорька ×": "(dawn ×", "(водоём ×": "(spot ×", "за новый вид": "for a new species", "за трофей": "for a trophy", "+5 жемчуга за первый трофей": "+5 pearls for the first trophy", "Трофей закрыт!": "Trophy unlocked!", "+5 жемчуга": "+5 pearls", "Сделай 10 забросов": "Make 10 casts", "Сделай 20 забросов": "Make 20 casts", "Сделай 30 забросов": "Make 30 casts", "Поймай 5 рыб": "Catch 5 fish", "Поймай 10 рыб": "Catch 10 fish", "Поймай 15 рыб": "Catch 15 fish", "Поймай 8 обычных рыб": "Catch 8 common fish", "Поймай 3 необычные рыбы": "Catch 3 uncommon fish", "Поймай 5 необычных рыб": "Catch 5 uncommon fish", "Поймай 1 редкую рыбу": "Catch 1 rare fish", "Поймай 2 редкие рыбы": "Catch 2 rare fish", "Поймай 3 карася": "Catch 3 crucians", "Поймай 3 плотвы": "Catch 3 roach", "Поймай 3 окуня": "Catch 3 perch", "Поймай 3 ерша": "Catch 3 ruffe", "Поймай 3 уклейки": "Catch 3 bleak", "Поймай 2 линя": "Catch 2 tench", "Поймай 2 леща": "Catch 2 bream", "Поймай 1 карпа": "Catch 1 carp", "Поймай 1 щуку": "Catch 1 pike", "Поймай 1 судака": "Catch 1 zander", "Сделай 3 точных заброса (в зелёную зону)": "Make 3 perfect casts (in the green zone)", "Сделай 5 точных забросов": "Make 5 perfect casts", "Сделай 8 точных забросов": "Make 8 perfect casts", "Поймай рыбу весом от 1 кг": "Catch a fish of 1 kg or more", "Поймай 3 рыбы весом от 0,5 кг": "Catch 3 fish of 0.5 kg or more", "Поймай рыбу весом от 2 кг": "Catch a fish of 2 kg or more", "Заработай на рыбе 20 монет": "Earn 20 coins from fish", "Заработай на рыбе 40 монет": "Earn 40 coins from fish", "Заработай на рыбе 60 монет": "Earn 60 coins from fish", "Получи 30 опыта за рыбу": "Get 30 XP from fish", "Получи 60 опыта за рыбу": "Get 60 XP from fish", "Вытащи что-нибудь из мусора (сапог, банку или корягу)": "Pull out some junk (a boot, a can or a snag)", "Поймай 3 рыбы подряд без сходов": "Catch 3 fish in a row without losing one", "Поймай 5 рыб подряд без сходов": "Catch 5 fish in a row without losing one", "Насади любую наживку": "Put any bait on the hook", "Поймай 5 рыб на наживку": "Catch 5 fish on bait", "Высыпь любую прикормку": "Throw in any groundbait", "Поймай 3 рыбы, пока действует прикормка": "Catch 3 fish while groundbait is active", "Поймай рыбу на утренней или вечерней зорьке": "Catch a fish during the morning or evening bite", "Подсеки 3 раза быстрее чем за полсекунды": "Strike 3 times in under half a second", "Поймай 4 разных вида рыб": "Catch 4 different species", "Поймай 6 разных видов рыб": "Catch 6 different species", "Купи что-нибудь в магазине за монеты": "Buy something in the shop with coins", "Поймай рыбу трёх разных редкостей": "Catch fish of three different rarities", "Сделай 200 забросов": "Make 200 casts", "Поймай 100 рыб": "Catch 100 fish", "Поймай 150 рыб": "Catch 150 fish", "Поймай 20 необычных рыб": "Catch 20 uncommon fish", "Поймай 8 редких рыб": "Catch 8 rare fish", "Поймай эпическую рыбу (сом или зеркальный карп)": "Catch an epic fish (catfish or mirror carp)", "Заработай на рыбе 500 монет": "Earn 500 coins from fish", "Заработай на рыбе 1000 монет": "Earn 1,000 coins from fish", "Получи 800 опыта за рыбу": "Get 800 XP from fish", "Сделай 50 точных забросов": "Make 50 perfect casts", "Поймай все 5 видов обычных рыб": "Catch all 5 common species", "Поймай 10 разных видов рыб": "Catch 10 different species", "Выполни 10 ежедневных заданий": "Complete 10 daily quests", "Поймай 5 рыб весом от 3 кг": "Catch 5 fish of 3 kg or more", "Заходи в игру 5 разных дней": "Play on 5 different days", "Задание выполнено:": "Quest complete:", "водится:": "lives in:", "д": "d", "Ежедневные": "Daily", "Недельные": "Weekly", "Новые задания через": "New quests in", "✓ Получено": "✓ Claimed", "Забрать": "Claim", "· Награда:": "· Reward:", "Награда получена:": "Reward received:", "Улов": "Catch", "Первая поклёвка": "First Bite", "Поймай первую рыбу": "Catch your first fish", "Рыбак-любитель": "Hobby Angler", "Поймай 50 рыб": "Catch 50 fish", "Бывалый рыбак": "Seasoned Angler", "Поймай 250 рыб": "Catch 250 fish", "Мастер улова": "Catch Master", "Поймай 1000 рыб": "Catch 1,000 fish", "Легенда водоёмов": "Legend of the Waters", "Поймай 5000 рыб": "Catch 5,000 fish", "Рыбный магнат": "Fish Tycoon", "Поймай 10 000 рыб": "Catch 10,000 fish", "Повелитель клёва": "Lord of the Bite", "Поймай 25 000 рыб": "Catch 25,000 fish", "Забросы": "Casts", "Первые шаги": "First Steps", "Сделай 100 забросов": "Make 100 casts", "Неутомимый": "Tireless", "Сделай 1000 забросов": "Make 1,000 casts", "Железная рука": "Iron Arm", "Сделай 5000 забросов": "Make 5,000 casts", "Вечный двигатель": "Perpetual Motion", "Сделай 10 000 забросов": "Make 10,000 casts", "Рука-катапульта": "Catapult Arm", "Сделай 25 000 забросов": "Make 25,000 casts", "Точность": "Accuracy", "Меткий глаз": "Sharp Eye", "Сделай 25 точных забросов": "Make 25 perfect casts", "Снайпер": "Sniper", "Сделай 250 точных забросов": "Make 250 perfect casts", "Ювелир": "Jeweller", "Сделай 1000 точных забросов": "Make 1,000 perfect casts", "В яблочко": "Bullseye", "Сделай 5000 точных забросов": "Make 5,000 perfect casts", "Подсечка": "Strike", "Быстрая рука": "Quick Hand", "Подсеки 50 раз быстрее чем за полсекунды": "Strike 50 times in under half a second", "Молния": "Lightning", "Подсеки 500 раз быстрее чем за полсекунды": "Strike 500 times in under half a second", "Редкости": "Rarities", "Удача улыбнулась": "Lucky Break", "Поймай первую редкую рыбу": "Catch your first rare fish", "Охотник за редкостями": "Rarity Hunter", "Поймай 50 редких рыб или ценнее": "Catch 50 rare or better fish", "Коллекционер редкостей": "Rarity Collector", "Поймай 250 редких рыб или ценнее": "Catch 250 rare or better fish", "Эпические": "Epic", "Эпический улов": "Epic Catch", "Поймай первую эпическую рыбу": "Catch your first epic fish", "Эпическая десятка": "Epic Ten", "Поймай 10 эпических рыб": "Catch 10 epic fish", "Эпос": "Epic Saga", "Поймай 25 эпических рыб": "Catch 25 epic fish", "Сказитель": "Storyteller", "Поймай 50 эпических рыб": "Catch 50 epic fish", "Эпическая сотня": "Epic Hundred", "Поймай 100 эпических рыб": "Catch 100 epic fish", "Былинный рыбак": "Angler of Legend", "Поймай 250 эпических рыб": "Catch 250 epic fish", "Эпический трофей": "Epic Trophy", "Поймай эпическую рыбу трофейного веса": "Catch a trophy-weight epic fish", "Трофейный эпос": "Trophy Saga", "Поймай 10 эпических рыб трофейного веса": "Catch 10 trophy-weight epic fish", "Легендарные": "Legendary", "Легенда на крючке": "Legend on the Hook", "Поймай первую легендарную рыбу": "Catch your first legendary fish", "Пять легенд": "Five Legends", "Поймай 5 легендарных рыб": "Catch 5 legendary fish", "Живая легенда": "Living Legend", "Поймай 10 легендарных рыб": "Catch 10 legendary fish", "Ловец легенд": "Legend Catcher", "Поймай 25 легендарных рыб": "Catch 25 legendary fish", "Сказочник": "Fairytale Teller", "Поймай 50 легендарных рыб": "Catch 50 legendary fish", "Сотня легенд": "Hundred Legends", "Поймай 100 легендарных рыб": "Catch 100 legendary fish", "Легендарный трофей": "Legendary Trophy", "Поймай легендарную рыбу трофейного веса": "Catch a trophy-weight legendary fish", "Зал легенд": "Hall of Legends", "Поймай 10 легендарных рыб трофейного веса": "Catch 10 trophy-weight legendary fish", "Вес": "Weight", "Крупняк": "Big One", "Пудовый": "Heavyweight", "Поймай рыбу весом от 5 кг": "Catch a fish of 5 kg or more", "Тяжеловес": "Heavy Hitter", "Поймай рыбу весом от 10 кг": "Catch a fish of 10 kg or more", "Монстр глубин": "Deep Monster", "Поймай рыбу весом от 25 кг": "Catch a fish of 25 kg or more", "Чудище": "Beast", "Поймай рыбу весом от 35 кг": "Catch a fish of 35 kg or more", "Рекордсмен": "Record Breaker", "Побей свой рекорд веса 25 раз (по любому виду)": "Beat your weight record 25 times (any species)", "Монеты": "Coins", "Первая сотня": "First Hundred", "Заработай на рыбе 100 монет": "Earn 100 coins from fish", "Копилка": "Piggy Bank", "Богач": "Rich Angler", "Заработай на рыбе 10 000 монет": "Earn 10,000 coins from fish", "Купец": "Merchant", "Заработай на рыбе 50 000 монет": "Earn 50,000 coins from fish", "Рыбный олигарх": "Fish Tycoon Supreme", "Заработай на рыбе 100 000 монет": "Earn 100,000 coins from fish", "Покупатель": "Shopper", "Купи что-нибудь за монеты 10 раз": "Buy something with coins 10 times", "Серии": "Streaks", "Без осечек": "No Misses", "Поймай 10 рыб подряд без сходов": "Catch 10 fish in a row without losing one", "Железная хватка": "Iron Grip", "Поймай 25 рыб подряд без сходов": "Catch 25 fish in a row without losing one", "Мёртвая хватка": "Death Grip", "Поймай 50 рыб подряд без сходов": "Catch 50 fish in a row without losing one", "Ни одной не ушло": "None Got Away", "Поймай 100 рыб подряд без сходов": "Catch 100 fish in a row without losing one", "Набираю опыт": "Gaining Experience", "Достигни 5 уровня": "Reach level 5", "Опытный рыбак": "Experienced Angler", "Достигни 10 уровня": "Reach level 10", "Знаток снастей": "Tackle Expert", "Достигни 15 уровня": "Reach level 15", "Мастер рыбалки": "Fishing Master", "Достигни 20 уровня": "Reach level 20", "Четверть сотни": "Quarter Hundred", "Достигни 25 уровня": "Reach level 25", "Гроза водоёмов": "Terror of the Waters", "Достигни 30 уровня": "Reach level 30", "Рыбацкая душа": "Angler's Soul", "Достигни 35 уровня": "Reach level 35", "Бывалый удильщик": "Veteran Angler", "Достигни 40 уровня": "Reach level 40", "Старый лис": "Old Fox", "Достигни 45 уровня": "Reach level 45", "Рыбацкий гуру": "Fishing Guru", "Достигни 50 уровня": "Reach level 50", "Хранитель клёва": "Keeper of the Bite", "Достигни 55 уровня": "Reach level 55", "Повелитель удочки": "Master of the Rod", "Достигни 60 уровня": "Reach level 60", "Мудрец у воды": "Sage by the Water", "Достигни 65 уровня": "Reach level 65", "Почётный рыбак": "Honoured Angler", "Достигни 70 уровня": "Reach level 70", "Седой рыбак": "Grey-Haired Angler", "Достигни 75 уровня": "Reach level 75", "Рыбацкий патриарх": "Fishing Patriarch", "Достигни 80 уровня": "Reach level 80", "Всевидящий поплавок": "All-Seeing Float", "Достигни 85 уровня": "Reach level 85", "Великий удильщик": "Grand Angler", "Достигни 90 уровня": "Reach level 90", "Почти сотня": "Almost a Hundred", "Достигни 95 уровня": "Reach level 95", "Сотый уровень": "Level One Hundred", "Достигни 100 уровня": "Reach level 100", "Задания": "Quests", "Исполнительный": "Diligent", "Выполни 10 заданий": "Complete 10 quests", "Трудоголик": "Workaholic", "Выполни 100 заданий": "Complete 100 quests", "Безотказный": "Always Ready", "Выполни 250 заданий": "Complete 250 quests", "Мастер на все руки": "Jack of All Trades", "Выполни 500 заданий": "Complete 500 quests", "Недельный марафон": "Weekly Marathon", "Выполни 10 недельных заданий": "Complete 10 weekly quests", "Снаряжение": "Gear", "Наживляю сам": "Baiting Myself", "Насади наживку 10 раз": "Put bait on 10 times", "На живца": "On Live Bait", "Поймай 100 рыб на наживку": "Catch 100 fish on bait", "Прикормщик": "Feeder", "Высыпь прикормку 10 раз": "Throw in groundbait 10 times", "Кормилец": "Provider", "Высыпь прикормку 50 раз": "Throw in groundbait 50 times", "Разное": "Misc", "Чистильщик": "Cleaner", "Вытащи 10 штук мусора": "Pull out 10 pieces of junk", "Санитар водоёмов": "Water Warden", "Вытащи 50 штук мусора": "Pull out 50 pieces of junk", "Гроза свалок": "Scourge of Dumps", "Вытащи 100 штук мусора": "Pull out 100 pieces of junk", "Ранняя пташка": "Early Bird", "Поймай 25 рыб на зорьке": "Catch 25 fish during a bite window", "Зоревой рыбак": "Dawn Angler", "Поймай 100 рыб на зорьке": "Catch 100 fish during a bite window", "Певец зари": "Dawn Singer", "Поймай 500 рыб на зорьке": "Catch 500 fish during a bite window", "Завсегдатай": "Regular", "Заходи в игру 7 дней": "Play for 7 days", "Старожил": "Old-Timer", "Заходи в игру 30 дней": "Play for 30 days", "Свой человек": "One of Us", "Заходи в игру 100 дней": "Play for 100 days", "Целый год у воды": "A Whole Year by the Water", "Заходи в игру 365 дней": "Play for 365 days", "Карасятник": "Crucian Fan", "Плотвичник": "Roach Hunter", "Окунятник": "Perch Hunter", "Ершовая уха": "Ruffe Soup", "Серебряный дождь": "Silver Rain", "Золотой запас": "Gold Reserve", "Линёвая заводь": "Tench Backwater", "Лещовый день": "Bream Day", "Карповод": "Carp Keeper", "Щучья гроза": "Pike Terror", "Судачий клык": "Zander Fang", "Сомятник": "Catfish Hunter", "Зеркальная коллекция": "Mirror Collection", "Царская охота": "Royal Hunt", "Три желания": "Three Wishes", "Пескарная отмель": "Gudgeon Shallows", "Ельцовый перекат": "Dace Riffle", "Густерянка": "Silver Bream Run", "Красные плавники": "Red Fins", "Лобастый": "Big Head", "Язёвый омут": "Ide Pool", "Сабля": "Sabre", "Бой жереха": "Asp Strike", "Дикий карп": "Wild Carp", "Царская рыба": "Royal Fish", "Древний исполин": "Ancient Giant", "Серебряная легенда": "Silver Legend", "Стайка гольянов": "Minnow School", "Под камнем": "Under the Stone", "Северная сельдь": "Northern Herring", "Знамя хариуса": "Grayling's Banner", "Сиговая тропа": "Whitefish Trail", "Ручьевой охотник": "Brook Hunter", "Холодные воды": "Cold Waters", "Пятнистый ленок": "Spotted Lenok", "Морская гостья": "Guest from the Sea", "Таёжный великан": "Taiga Giant", "Лунный свет": "Moonlight", "Хозяин найден": "The Lord Found", "карасей серебряных": "silver crucians", "плотвы": "roach", "окуней": "perch", "ершей": "ruffe", "уклеек": "bleak", "карасей золотых": "golden crucians", "линей": "tench", "лещей": "bream", "карпов": "carp", "щук": "pike", "судаков": "zander", "сомов": "catfish", "зеркальных карпов": "mirror carp", "царь-щуки": "King Pikes", "золотые рыбки": "Goldfish", "пескарей": "gudgeon", "ельцов": "dace", "густер": "silver bream", "краснопёрок": "rudd", "голавлей": "chub", "язей": "ide", "чехоней": "sabre carp", "жерехов": "asp", "сазанов": "wild carp", "стерлядей": "sterlet", "старых осетра": "Old Sturgeons", "серебряных язя": "Silver Ides", "гольянов": "minnows", "бычков-подкаменщиков": "bullheads", "ряпушек": "vendace", "хариусов": "grayling", "сигов": "whitefish", "ручьевых форелей": "brook trout", "гольцов": "char", "ленков": "lenok", "кумж": "sea trout", "тайменей": "taimen", "лунные форели": "Moon Trout", "хозяина глубин": "Lords of the Deep", "царь-щук": "King Pikes", "золотых рыбок": "Goldfish", "Коллекция": "Collection", "Первые знакомства": "First Acquaintances", "Поймай 5 разных видов рыб здесь": "Catch 5 different species here", "Знаток водоёма": "Spot Expert", "Поймай 10 разных видов рыб здесь": "Catch 10 different species here", "Полная коллекция": "Full Collection", "Поймай все": "Catch all", "видов рыб здесь": "species here", "Трофеи": "Trophies", "Первый трофей": "First Trophy", "Закрой первый трофей здесь": "Get your first trophy here", "Трофейщик": "Trophy Hunter", "Закрой 5 трофеев здесь": "Get 5 trophies here", "Стена трофеев": "Trophy Wall", "Закрой 10 трофеев здесь": "Get 10 trophies here", "Зал славы": "Hall of Fame", "Закрой все": "Get all", "трофеев здесь": "trophies here", "Улов здесь": "Catches here", "Прикормил место": "Baited Spot", "Поймай здесь 100 рыб": "Catch 100 fish here", "Местный": "Local", "Поймай здесь 500 рыб": "Catch 500 fish here", "Хозяин водоёма": "Master of the Spot", "Поймай здесь 2000 рыб": "Catch 2,000 fish here", "Навёл порядок": "Tidied Up", "Вытащи здесь 25 штук мусора": "Pull out 25 pieces of junk here", "Виды рыб": "Species", "Поймай": "Catch", "Мастер": "Master of the", "пруда": "Pond", "речушки": "Creek", "озера": "Lake", "водоёма": "Spot", "Получи все остальные достижения этого водоёма": "Get all the other achievements of this spot", "Достижение: «": "Achievement: «", "» — забери награду": "» — claim your reward", "Общие": "General", "Получено": "Unlocked", "из": "of", "жемчуга": "pearls", "Энергия закончилась": "Out of energy", "· или пополни в магазине": "· or refill in the shop", "Рано подсёк — рыба испугалась": "Struck too early — the fish got scared", "жемчуга (тест)": "pearls (test)", "Рекорд:": "Record:", "· поймано": "· caught", "Трофей:": "Trophy:", ": собрано": ": collected", "· Трофеев": "· Trophies", "Привет,": "Hi,", "Привет, рыбак!": "Hi, angler!", "Клёв": "Klev", "водоём": "spot", "Уровень 2!": "Level 2!", "Отлично!": "Great!", "Достижения": "Achievements", "Водоёмы": "Fishing spots", "Новые водоёмы открываются с уровнем. На каждом своя рыба, свои достижения и свой мусор.": "New spots unlock as you level up. Each has its own fish, achievements and junk.", "Звук": "Sound", "Прикормка ускоряет поклёвку и подманивает свои виды. Действует одна; другую можно высыпать — прежняя встанет на паузу и не сгорит.": "Groundbait speeds up bites and attracts certain species. One works at a time; throwing in another pauses the first without losing it.", "Купить прикормку": "Buy groundbait", "На наживку клюёт только та рыба, что её берёт в жизни: на живца — хищники, на кукурузу — карповые. Мусор на наживку почти не цепляется (0,5%). На червя клюёт любая рыба.": "Only fish that take a bait in real life bite on it: predators on live bait, carp-family fish on sweetcorn. Junk almost never gets hooked on bait (0.5%). Any fish bites on a worm.", "Купить наживку": "Buy bait", "Магазин": "Shop", "Рюкзак": "Bag", "НОВАЯ!": "NEW!", "0,8 кг": "0.8 kg", "+10 монет": "+10 coins", "Забросить ещё": "Cast again", "Зорька": "Bite time", "Водоём": "Spot", "Закрыть": "Close", "Настройки": "Settings", "Вибрация": "Vibration", "Отдача при поклёвке, подсечке и улове": "Feedback on bites, strikes and catches", "Язык": "Language", "Вкл": "On", "Выкл": "Off", "Ушла": "The", "рыба…": "fish got away…", "каждый день в 0:00": "every day at 0:00", "в понедельник в 0:00": "on Monday at 0:00", "Считается только улов на этом водоёме.": "Only catches at this spot count.", "Считается всё, на любом водоёме.": "Everything counts, at any spot.", "собрано": "collected", "Живец": "Live Bait", "Опарыш": "Maggots", "Хлебная": "Bread", "Хлебный мякиш": "Bread", "Мотыль": "Bloodworm", "Кукуруза": "Sweetcorn", "Кузнечик": "Grasshopper", "Выползок": "Nightcrawler", "Мушка": "Fly", "Каша с анисом": "Anise Porridge", "Мотыль с глиной": "Bloodworm & Clay", "Карповая": "Carp Mix", "Дедова фирменная": "Grandpa's Special", "Крепкая": "Strong", "Острый": "Sharp"};
+const I18N_RX = [
+  [/^ещё (.+)$/, '$1 left'],
+  [/^(\d+) дней подряд!$/, '$1 days in a row!'],
+];
+let LANG = 'ru', _i18nRe = null;
+function i18nRe() {
+  if (_i18nRe) return _i18nRe;
+  const keys = Object.keys(I18N_EN).sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  return (_i18nRe = new RegExp(keys.join('|'), 'g'));
 }
-function rodTip() {
-  const r = rod.a * Math.PI / 180, dx = ROD_TIP[0] - ROD_PIV[0], dy = ROD_TIP[1] - ROD_PIV[1];
-  return [ROD_PIV[0] + dx * Math.cos(r) - dy * Math.sin(r), ROD_PIV[1] + dx * Math.sin(r) + dy * Math.cos(r)];
+function trText(t) {
+  if (!/[А-Яа-яЁё]/.test(t)) return /\d,\d/.test(t) ? t.replace(/(\d),(\d)/g, '$1.$2') : t;   // 1500,00 → 1500.00
+  const lead = t.match(/^\s*/)[0], tail = t.match(/\s*$/)[0], core = t.trim();
+  if (I18N_EN[core] !== undefined) return lead + I18N_EN[core] + tail;
+  let r = core;
+  for (const [rx, to] of I18N_RX) r = r.replace(rx, to);
+  // кусок слова не трогаем: если ключ начинается/кончается буквой, рядом не должно быть другой буквы
+  const L = /[А-Яа-яЁё]/;
+  r = r.replace(i18nRe(), (k, off, str) => (L.test(k[0]) && L.test(str[off - 1] || '')) || (L.test(k[k.length - 1]) && L.test(str[off + k.length] || '')) ? k : I18N_EN[k]);
+  r = r.replace(/(\d),(\d)/g, '$1.$2').replace(/  +/g, ' ');
+  return lead + r + tail;
+}
+function trNode(n) {
+  if (n.nodeType === 3) {
+    const p = n.parentNode; if (!p || p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE' || (p.closest && p.closest('[translate=no]'))) return;
+    if (LANG === 'en') { if (n.data !== n._tr) { const ru = n.data; const en = trText(ru); if (en !== ru) { n._ru = ru; n._tr = en; n.data = en; } } }
+    else if (n._ru !== undefined && n.data === n._tr) { n.data = n._ru; n._ru = undefined; n._tr = undefined; }
+    return;
+  }
+  if (n.nodeType === 1) { const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let t; while ((t = w.nextNode())) trNode(t); }
+}
+const i18nObs = new MutationObserver(list => {
+  for (const m of list) {
+    if (m.type === 'characterData') trNode(m.target);
+    else m.addedNodes.forEach(trNode);
+  }
+});
+function setLang(l, byUser) {
+  LANG = l === 'en' ? 'en' : 'ru';
+  if (byUser) { save.lang = LANG; persist(); }
+  document.documentElement.lang = LANG;
+  document.title = LANG === 'en' ? 'Klev' : 'Клёв';
+  trNode(document.body);
+  if (LANG === 'en') i18nObs.observe(document.body, { subtree: true, childList: true, characterData: true }); else i18nObs.disconnect();
+  try { refreshTop(); refreshProgress(); refreshBaitBtn(); refreshGbBtn(); refreshLocBtn(); } catch (e) {}
+}
+function initLang() {
+  if (save.lang) return setLang(save.lang);
+  let code = '';
+  try { code = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) || navigator.language || ''; } catch (e) {}
+  setLang(/^(ru|uk|be|kk)/i.test(code) || !code ? 'ru' : 'en');
+}
+
+/* ================= Звук =================
+   Короткие звуки синтезируются прямо в игре (файлов нет). Фон пруда и речушки и музыка — файлы в папке sounds,
+   фон ночного озера — синтез (сверчки и ветер). Всё включается после первого касания экрана (так требует Telegram).
+   Настройки «Звуки», «Фон природы», «Музыка» хранятся в сохранении. */
+const SND_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#FFE6B0" stroke="#3A2510" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 9c1.3 1.6 1.3 4.4 0 6M18.5 6.5c2.8 3 2.8 8 0 11" fill="none" stroke="#FFE6B0" stroke-width="2" stroke-linecap="round"/></svg>', SND_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#9AA8C2" stroke="#3A2510" stroke-width="1.8" stroke-linejoin="round"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="#E8483C" stroke-width="2.2" stroke-linecap="round"/></svg>';
+const snd = { ctx: null, sfx: null, amb: null, mus: null, noise: null, unlocked: false, files: {}, ambNow: '', lake: null, hum: null, reelT: 0 };
+function sndOpt() { if (!save.snd) save.snd = { sfx: true, amb: true, mus: true }; return save.snd; }
+function sndInit() {
+  if (snd.ctx) return snd.ctx;
+  const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+  const c = snd.ctx = new C();
+  const bus = v => { const g = c.createGain(); g.gain.value = v; g.connect(c.destination); return g; };
+  snd.sfx = bus(0.8); snd.amb = bus(0.55); snd.mus = bus(0.35);
+  snd.noise = c.createBuffer(1, c.sampleRate * 2, c.sampleRate);
+  const d = snd.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  sndApply();
+  return c;
+}
+function sndApply() {
+  if (!snd.ctx) return;
+  const o = sndOpt(), t = snd.ctx.currentTime;
+  snd.sfx.gain.setTargetAtTime(o.sfx ? 0.8 : 0, t, 0.05);
+  snd.amb.gain.setTargetAtTime(o.amb ? 0.55 : 0, t, 0.3);
+  snd.mus.gain.setTargetAtTime(o.mus ? 0.35 : 0, t, 0.3);
+  if (o.mus) playFile('music', snd.mus); else pauseFile('music');
+  sndAmbient();
+}
+function sndUnlock() {
+  if (snd.unlocked) return; snd.unlocked = true;
+  const c = sndInit(); if (!c) return;
+  if (c.state === 'suspended') c.resume();
+  sndApply();
+}
+document.addEventListener('pointerdown', sndUnlock, true);
+document.addEventListener('visibilitychange', () => {
+  if (!snd.ctx) return;
+  if (document.hidden) { snd.ctx.suspend(); Object.values(snd.files).forEach(a => a.pause()); }
+  else if (snd.unlocked) { snd.ctx.resume(); sndApply(); }
+});
+// файлы: через Web Audio, чтобы громкость работала и на iPhone
+function playFile(name, bus) {
+  if (!snd.ctx || document.hidden) return;
+  let a = snd.files[name];
+  if (!a) {
+    a = snd.files[name] = new Audio('sounds/' + name + '.mp3'); a.loop = true; a.preload = 'auto'; a.crossOrigin = 'anonymous';
+    try { snd.ctx.createMediaElementSource(a).connect(bus); } catch (e) { a.volume = bus === snd.mus ? 0.35 : 0.55; }
+  }
+  if (a.paused) a.play().catch(() => {});
+}
+function pauseFile(name) { const a = snd.files[name]; if (a && !a.paused) a.pause(); }
+// фон природы: пруд и речушка — файлы, озеро — синтез
+function sndAmbient() {
+  if (!snd.ctx) return;
+  const want = sndOpt().amb ? CUR_LOC : '';
+  if (want === snd.ambNow) return;
+  pauseFile('pond'); pauseFile('river'); lakeStop();
+  snd.ambNow = want;
+  if (want === 'pond' || want === 'river') playFile(want, snd.amb);
+  else if (want === 'lake') lakeStart();
+}
+function lakeStart() {
+  const c = snd.ctx, out = c.createGain(); out.gain.value = 1; out.connect(snd.amb);
+  const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+  s.buffer = snd.noise; s.loop = true; f.type = 'lowpass'; f.frequency.value = 300; f.Q.value = 0.7; g.gain.value = 0.06;
+  s.connect(f).connect(g).connect(out); s.start();
+  const t1 = setInterval(() => f.frequency.setTargetAtTime(200 + Math.random() * 350, c.currentTime, 0.8), 2000);
+  const t2 = setInterval(() => { const t = c.currentTime, fr = 4200 + Math.random() * 300; for (let i = 0; i < 4; i++) sTone(t + i * 0.045, { f0: fr, d: 0.025, vol: 0.02, out }); }, 600);
+  snd.lake = { out, s, timers: [t1, t2] };
+}
+function lakeStop() { const L = snd.lake; if (!L) return; L.timers.forEach(clearInterval); try { L.s.stop(); } catch (e) {} L.out.disconnect(); snd.lake = null; }
+// кирпичики синтеза
+function sEnv(g, t, a, d, peak) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
+function sTone(t, { type = 'sine', f0 = 440, f1 = null, a = 0.005, d = 0.2, vol = 0.3, out = null, glide = null }) {
+  const c = snd.ctx, o = c.createOscillator(), g = c.createGain(); o.type = type;
+  o.frequency.setValueAtTime(f0, t); if (f1) o.frequency.exponentialRampToValueAtTime(f1, t + (glide || a + d));
+  sEnv(g, t, a, d, vol); o.connect(g).connect(out || snd.sfx); o.start(t); o.stop(t + a + d + 0.05);
+}
+function sNoise(t, { dur = 0.3, type = 'bandpass', f0 = 1000, f1 = null, Q = 1, a = 0.01, vol = 0.3 }) {
+  const c = snd.ctx, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+  s.buffer = snd.noise; s.loop = true; f.type = type; f.Q.value = Q;
+  f.frequency.setValueAtTime(f0, t); if (f1) f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  sEnv(g, t, a, dur, vol); s.connect(f).connect(g).connect(snd.sfx); s.start(t, Math.random()); s.stop(t + a + dur + 0.05);
+}
+const sBell = (t, f, vol = 0.18, d = 0.9) => { sTone(t, { f0: f, d, vol }); sTone(t, { f0: f * 2.76, d: d * 0.5, vol: vol * 0.35 }); sTone(t, { f0: f * 5.4, d: d * 0.25, vol: vol * 0.15 }); };
+const sPluck = (t, f, vol = 0.25, d = 1.2) => { sTone(t, { type: 'triangle', f0: f, a: 0.003, d, vol }); sTone(t, { f0: f * 2, a: 0.002, d: d * 0.4, vol: vol * 0.3 }); };
+const sDrops = (t, n, vol = 0.06) => { for (let i = 0; i < n; i++) { const f = 900 + Math.random() * 1800; sTone(t + 0.05 + Math.random() * 0.45, { f0: f, f1: f * 1.6, d: 0.05, vol }); } };
+const sN = n => 440 * Math.pow(2, (n - 69) / 12);
+// выбранные версии со страницы прослушивания
+const SFX = {
+  cast:   t => { sNoise(t, { dur: 0.28, f0: 400, f1: 1800, Q: 1, a: 0.1, vol: 0.2 }); sTone(t + 0.75, { f0: 700, f1: 1500, d: 0.06, vol: 0.18 }); sTone(t + 0.82, { f0: 900, f1: 1700, d: 0.05, vol: 0.07 }); sNoise(t + 0.75, { dur: 0.25, type: 'lowpass', f0: 1200, f1: 250, vol: 0.06 }); },
+  nibble: t => { sTone(t, { f0: 1400, f1: 2400, d: 0.04, vol: 0.1 }); sNoise(t, { dur: 0.05, f0: 2500, Q: 6, vol: 0.05 }); },
+  bite:   t => { sTone(t, { f0: 200, f1: 500, d: 0.08, vol: 0.35 }); sTone(t + 0.12, { f0: 240, f1: 620, d: 0.1, vol: 0.4 }); },
+  hook:   t => { sNoise(t, { dur: 0.12, type: 'lowpass', f0: 1600, f1: 350, a: 0.01, vol: 0.4 }); sNoise(t + 0.06, { dur: 0.1, f0: 500, Q: 2, vol: 0.18 }); },
+  reelTick: t => sTone(t, { type: 'triangle', f0: 1900 + Math.floor(Math.random() * 3) * 120, a: 0.001, d: 0.012, vol: 0.05 }),
+  caught: t => { sNoise(t, { dur: 0.25, f0: 400, f1: 2500, Q: 0.8, a: 0.2, vol: 0.18 }); sNoise(t + 0.42, { dur: 0.4, type: 'lowpass', f0: 2600, f1: 300, a: 0.005, vol: 0.4 }); sDrops(t + 0.45, 8, 0.06); },
+  escape: t => { sTone(t, { type: 'triangle', f0: sN(67), f1: sN(64), d: 0.25, vol: 0.18, glide: 0.25 }); sTone(t + 0.28, { type: 'triangle', f0: sN(63), f1: sN(58), d: 0.45, vol: 0.18, glide: 0.45 }); },
+  junk:   t => { sNoise(t, { dur: 0.25, f0: 500, f1: 180, Q: 4, vol: 0.35 }); sTone(t + 0.05, { f0: 120, f1: 70, d: 0.18, vol: 0.3 }); },
+  coins:  t => { const clink = (tt, v) => [1, 2.41, 4.12, 6.9].forEach((m, i) => sTone(tt, { f0: 2100 * m, a: 0.001, d: 0.18 / (1 + i), vol: v / (1 + i * 1.5) })); clink(t, 0.12); clink(t + 0.13, 0.08); clink(t + 0.21, 0.05); clink(t + 0.26, 0.03); },
+  rare:   t => [79, 84, 88].forEach((n, i) => sBell(t + i * 0.11, sN(n), 0.12, 0.7)),
+  epic:   t => { [72, 76, 79, 84, 88].forEach((n, i) => sPluck(t + i * 0.08, sN(n), 0.18, 0.9)); [84, 88, 91].forEach(n => sBell(t + 0.45, sN(n), 0.07, 1.2)); },
+  legendary: t => { [[60, 64, 67], [65, 69, 72], [67, 71, 74], [72, 76, 79, 84]].forEach((ch, i) => ch.forEach(n => sPluck(t + i * 0.32, sN(n), 0.13, i === 3 ? 1.6 : 0.5))); sBell(t + 0.96, sN(96), 0.08, 1.5); },
+  levelup: t => [60, 64, 67, 72, 76, 79, 84].forEach((n, i) => sPluck(t + i * 0.06, sN(n), 0.16, 0.7)),
+  achievement: t => { sBell(t, sN(79), 0.14, 1.0); sBell(t + 0.18, sN(86), 0.12, 1.2); },
+  click:  t => { sNoise(t, { dur: 0.004, type: 'highpass', f0: 4000, a: 0.001, vol: 0.12 }); sTone(t, { f0: 2000, a: 0.001, d: 0.012, vol: 0.04 }); },
+  open:   t => sTone(t, { f0: 280, f1: 560, d: 0.08, vol: 0.18 }),
+  close:  t => sTone(t, { f0: 520, f1: 260, d: 0.08, vol: 0.16 }),
+  gb:     t => { for (let i = 0; i < 26; i++) sNoise(t + Math.random() * 0.6, { dur: 0.015, f0: 2500 + Math.random() * 2500, Q: 4, vol: 0.12 }); for (let i = 0; i < 4; i++) sTone(t + 0.5 + i * 0.07, { f0: 400 + i * 60, f1: 800, d: 0.05, vol: 0.08 }); },
+  dawn:   t => { sBell(t, sN(76), 0.14, 1.2); sBell(t + 0.3, sN(83), 0.12, 1.5); },
+};
+function sfx(name, delay = 0) {
+  if (!snd.ctx || !snd.unlocked || !sndOpt().sfx || snd.ctx.state !== 'running') return;
+  try { SFX[name](snd.ctx.currentTime + 0.01 + delay); } catch (e) {}
+}
+// гул катушки на вываживании
+function reelHum(on) {
+  if (!snd.ctx || !sndOpt().sfx) return;
+  if (on && !snd.hum) { const c = snd.ctx, o = c.createOscillator(), g = c.createGain(); o.frequency.value = 55; g.gain.value = 0; g.gain.setTargetAtTime(0.05, c.currentTime, 0.1); o.connect(g).connect(snd.sfx); o.start(); snd.hum = { o, g }; }
+  if (!on && snd.hum) { const h = snd.hum; snd.hum = null; h.g.gain.setTargetAtTime(0, snd.ctx.currentTime, 0.08); setTimeout(() => { try { h.o.stop(); } catch (e) {} }, 400); }
+}
+function openSnd() {
+  const o = sndOpt(), vib = save.vibro !== false;
+  const rows = [['sfx', 'Звуки', 'Заброс, поклёвка, улов, монеты, кнопки', o.sfx], ['amb', 'Фон природы', 'Птицы и лягушки, журчание, ночные сверчки', o.amb], ['mus', 'Музыка', 'Спокойная гитара', o.mus], ['vib', 'Вибрация', 'Отдача при поклёвке, подсечке и улове', vib]];
+  $('sndList').innerHTML = '<div class="sec">Звук</div>' + rows.map(([k, n, d, on]) => `<div class="row${on ? ' act' : ''}"><div class="tx"><b>${n}</b><span>${d}</span></div><button class="buy tgl ${on ? 'go' : 'off'}" data-snd="${k}">${on ? 'Вкл' : 'Выкл'}</button></div>`).join('')
+    + '<div class="sec">Язык</div><div class="two-btn langs">' + [['ru', 'Русский'], ['en', 'English']].map(([k, n]) => `<button class="main${LANG === k ? '' : ' ghost'}" data-lang="${k}" translate="no">${n}</button>`).join('') + '</div>';
+  $('sndModal').classList.add('show');
+}
+
+/* ================= Удочка: гнётся дугой и пружинит =================
+   Удочка рисуется заново каждый кадр: комель неподвижен, а сама удочка изгибается дугой к рыбе.
+   Держишь — гнётся сильнее, рыба рвётся в сторону — кончик уходит туда, рывок рыбы — удочка дёргается.
+   Положение и длина считаются от видимой части сцены, поэтому удочка видна целиком на любом экране (и на ПК). */
+const rod = { a: 0, v: 0, raf: 0, last: 0, look: { fill: '#D9B86A', node: '#8A6A2A', wrap: '#2B5DA8', cork: null } };
+function wrapRod() {
+  // старую нарисованную в сцене удочку прячем, берём с неё цвета
+  const bg = $('sceneBg'); if (!bg) return;
+  let g = bg.querySelector('#rodG');
+  if (!g) {
+    const first = [...bg.children].find(el => el.tagName === 'path' && (el.getAttribute('d') || '').startsWith('M426.7,557.8'));
+    if (!first) return;
+    g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.id = 'rodG';
+    bg.insertBefore(g, first);
+    let el = first; while (el) { const nx = el.nextSibling; g.appendChild(el); el = nx; }
+  }
+  g.style.display = 'none';
+  const body = g.querySelector('path'), node = g.querySelector('line[stroke-width="2.2"]'), wrap = g.querySelector('path[stroke="#3A0A06"]'), cork = g.querySelector('path[stroke="#5A3A1A"]');
+  rod.look = { fill: body ? body.getAttribute('fill') : '#D9B86A', node: node ? node.getAttribute('stroke') : '#8A6A2A', wrap: wrap ? wrap.getAttribute('fill') : '#2B5DA8', cork: cork ? cork.getAttribute('fill') : null };
+  drawRod();
+}
+// комель и кончик удочки в прямом положении — по видимой части сцены
+function rodBase() {
+  const v = visRange(), H = v.bottom - v.top, W = v.right - v.left;
+  const butt = [Math.min(418, v.right + 18), Math.min(560, v.bottom - H * 0.04)];
+  const tip = [v.left + W * 0.75, Math.max(90, v.top + H * 0.128)];
+  return { butt, tip };
+}
+let _rodGeo = null;
+function rodGeo() {
+  const { butt, tip } = rodBase();
+  const dx = tip[0] - butt[0], dy = tip[1] - butt[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+  const th = rod.a * 4 * Math.PI / 180;                        // угол изгиба: rod.a от пружины, ×4 — сам изгиб
+  const k = 1 - 0.1 * Math.min(1, Math.abs(rod.a * 4) / 30);    // согнутая удочка чуть «короче» по прямой
+  const ex = butt[0] + (dx * Math.cos(th) - dy * Math.sin(th)) * k, ey = butt[1] + (dx * Math.sin(th) + dy * Math.cos(th)) * k;
+  const cx = butt[0] + ux * L * 0.55, cy = butt[1] + uy * L * 0.55; // комель держит направление — середина и кончик гнутся
+  return { butt, L, c: [cx, cy], e: [ex, ey] };
+}
+function rodTip() { const g = _rodGeo || rodGeo(); return g.e; }
+function drawRod() {
+  const host = $('rodDyn'); if (!host) return;
+  const G = _rodGeo = rodGeo(), [x0, y0] = G.butt, [cx, cy] = G.c, [x2, y2] = G.e;
+  const sc = Math.max(0.65, Math.min(1, G.L / 485)), w0 = 9 * sc, w1 = 1.6;
+  const P = t => { const u = 1 - t; return [u * u * x0 + 2 * u * t * cx + t * t * x2, u * u * y0 + 2 * u * t * cy + t * t * y2]; };
+  const N = t => { const dx = 2 * (1 - t) * (cx - x0) + 2 * t * (x2 - cx), dy = 2 * (1 - t) * (cy - y0) + 2 * t * (y2 - cy), l = Math.hypot(dx, dy) || 1; return [-dy / l, dx / l]; };
+  const at = (t, off) => { const p = P(t), n = N(t); return [p[0] + n[0] * off, p[1] + n[1] * off]; };
+  const wd = t => w0 + (w1 - w0) * t, f = q => q[0].toFixed(1) + ',' + q[1].toFixed(1);
+  const side = (from, to, sgn, extra = 0, steps = 22) => { const o = []; for (let i = 0; i <= steps; i++) { const t = from + (to - from) * i / steps; o.push(f(at(t, sgn * (wd(t) + extra)))); } return o; };
+  const band = (a, b, extra, fill, stroke, sw) => `<path d="M${side(a, b, 1, extra, 6).join(' L')} L${side(a, b, -1, extra, 6).reverse().join(' L')} Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  const L = rod.look;
+  let o = `<path d="M${side(0, 1, 1).join(' L')} L${side(0, 1, -1).reverse().join(' L')} Z" fill="${L.fill}" stroke="#6B4E1E" stroke-width="1.5" stroke-linejoin="round"/>`;
+  const hl = []; for (let i = 1; i <= 20; i++) { const t = 0.02 + 0.96 * i / 20; hl.push(f(at(t, wd(t) * 0.35))); }
+  o += `<polyline points="${hl.join(' ')}" fill="none" stroke="#FFF3C8" stroke-width="2" opacity="0.6"/>`;
+  for (const t of [0.30, 0.50, 0.68, 0.84]) { const a = at(t, wd(t) + 0.8), b = at(t, -wd(t) - 0.8); o += `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${L.node}" stroke-width="2.2" stroke-linecap="round"/>`; }
+  if (L.cork) o += band(0, 0.16, 1.5, L.cork, '#5A3A1A', 1.5);
+  o += band(L.cork ? 0.16 : 0.02, L.cork ? 0.215 : 0.12, 0.9, L.wrap, '#3A0A06', 0.8);
+  o += band(0.47, 0.49, 0.8, L.wrap, '#3A0A06', 0.6);
+  const tp = P(0.995); o += `<circle cx="${tp[0].toFixed(1)}" cy="${tp[1].toFixed(1)}" r="2.2" fill="none" stroke="#555" stroke-width="1.2"/>`;
+  host.innerHTML = o;
 }
 function rodTarget(t) {
   if (state === 'reel' && reel) {
@@ -806,11 +1135,10 @@ function rodTick(t) {
   const target = rodTarget(t);
   rod.v += ((target - rod.a) * 60 - rod.v * 9) * dt;            // пружина с затуханием
   rod.a += rod.v * dt;
-  const g = $('rodG');
-  if (g) g.setAttribute('transform', `rotate(${rod.a.toFixed(3)} ${ROD_PIV[0]} ${ROD_PIV[1]})`);
   if (state !== 'reel' && state !== 'bite' && Math.abs(rod.a) < 0.02 && Math.abs(rod.v) < 0.05) {
-    rod.a = 0; rod.v = 0; if (g) g.removeAttribute('transform'); rod.raf = 0; rod.last = 0; setLine(state !== 'idle' && state !== 'result'); return;
+    rod.a = 0; rod.v = 0; drawRod(); rod.raf = 0; rod.last = 0; setLine(state !== 'idle' && state !== 'result'); return;
   }
+  drawRod();
   if (state !== 'reel') setLine(state === 'bite' || state === 'waiting');
   rod.raf = requestAnimationFrame(rodTick);
 }
@@ -824,6 +1152,7 @@ function setLine(show) {
   // верх антенны поплавка; при поклёвке и вываживании поплавок притоплен — леска уходит ниже
   const sink = state === 'reel' ? 16 : state === 'bite' ? 24 : 0;
   const by = bobVY - (19.2 + 32 * bobK - 2 - sink * bobK) / m.s;
+  if (!rod.raf) _rodGeo = null;
   const [tx, ty] = rodTip();
   p.setAttribute('d', `M${tx.toFixed(1)} ${ty.toFixed(1)} Q${((tx + bx) / 2).toFixed(1)} ${(Math.max(by, ty) - 10).toFixed(1)} ${bx} ${by}`);
 }
@@ -963,7 +1292,7 @@ function releasePower() {
   ripple.style.top = bobY + '%';
   ripple.style.left = bobX + '%';
   bobber.className = 'show';
-  haptic('light');
+  haptic('light'); sfx('cast');
   later(() => {
     ripple.classList.remove('go'); void ripple.offsetWidth; ripple.classList.add('go');
     splash(6, 1);
@@ -982,9 +1311,9 @@ function startWaiting(msg) {
   action.classList.add('wait');
   const wait = waitTime();
   // ложные поклёвки
-  const nibbles = wait > 1600 ? Math.floor(Math.random() * 3) : 0;
+  const nibbles = wait > 1600 ? Math.floor(Math.random() * (1 + Math.min(5, wait / 2500))) : 0;
   for (let i = 0; i < nibbles; i++) {
-    later(() => { if (state === 'waiting') { bobber.className = 'show nibble'; haptic('light'); spawnRipple(60, 900); splash(2, 0.5); later(() => { if (state === 'waiting') bobber.className = 'show bob'; }, 750); } },
+    later(() => { if (state === 'waiting') { bobber.className = 'show nibble'; haptic('light'); sfx('nibble'); spawnRipple(60, 900); splash(2, 0.5); later(() => { if (state === 'waiting') bobber.className = 'show bob'; }, 750); } },
           600 + Math.random() * (wait - 1200));
   }
   later(startBite, wait);
@@ -1035,6 +1364,7 @@ let biteT0 = 0;
 function startBite() {
   state = 'bite';
   biteT0 = performance.now();
+  sfx('bite');
   ensureRod(); rodKick(8);
   // заброс засчитывается, когда рыба клюнула; если подсёк рано (до поклёвки) — не считается
   save.casts = (save.casts || 0) + 1; qEvent('cast');
@@ -1062,7 +1392,7 @@ function startReel() {
   if (performance.now() - biteT0 < 500) qEvent('fasthook');
   state = 'reel';
   bigtext.classList.remove('show');
-  haptic('medium');
+  haptic('medium'); sfx('hook'); reelHum(true); snd.reelT = 0;
   const R = RARITY[current.r];
   reel = {
     zoneW: R.zone, zoneX: 0.5 - R.zone / 2, zoneV: 0,
@@ -1107,6 +1437,8 @@ function reelTick(t) {
   if (reel.zoneX > 1 - reel.zoneW) { reel.zoneX = 1 - reel.zoneW; reel.zoneV = Math.min(0, reel.zoneV) * 0.3; }
 
   const inside = reel.fishX >= reel.zoneX && reel.fishX <= reel.zoneX + reel.zoneW;
+  // треск катушки: чаще, когда держишь кнопку
+  snd.reelT -= dt; if (snd.reelT <= 0) { sfx('reelTick'); snd.reelT = holding ? 0.045 : 0.09; }
   reel.progress += (inside ? 0.32 : -0.16 * (save.gear && gearOn('line') ? 0.8 : 1)) * dt;
 
   if (!reelTrackW) reelTrackW = $('reelMeter').clientWidth || 300;
@@ -1160,7 +1492,7 @@ function coinsFor(f, w) {
 
 /* --- 5. Результат --- */
 function escaped(msg) {
-  state = 'result';
+  state = 'result'; reelHum(false); sfx('escape');
   qEvent('escape');
   haptic('error');
   const R = RARITY[current ? current.r : 'common'];
@@ -1169,9 +1501,10 @@ function escaped(msg) {
 }
 
 function caught() {
-  state = 'result';
+  state = 'result'; reelHum(false);
   haptic('success');
   const f = current;
+  if (f.r === 'junk') sfx('junk'); else { sfx('caught'); if (f.r === 'rare' || f.r === 'epic' || f.r === 'legendary') sfx(f.r, 0.6); sfx('coins', f.r === 'common' || f.r === 'uncommon' ? 0.6 : 1.6); }
   const R = RARITY[f.r];
   // вес: чаще ближе к минимуму, иногда трофей
   const w = rollWeight(f);
@@ -1233,9 +1566,8 @@ function rarityChance(f) { const n = FISH.filter(x => x.r === f.r).length; retur
 const BITE_TIMES = [ { name: 'Утренняя зорька', from: 6, to: 8, mult: 2 }, { name: 'Вечерняя зорька', from: 18, to: 20, mult: 2 } ];
 const LEVEL_REWARDS = {
   5:  { items: { motyl: 3 }, text: 'Наживка «Мотыль» ×30' },   // 3 пачки по 10 = 30 забросов
-  8:  { text: 'Можно открыть Речушку' },
-  13: { text: 'Можно открыть Горное озеро' },
-  15: { text: 'Поплавок «Гусиное перо» (скоро)' },
+  10: { text: 'Можно открыть Речушку' },
+  15: { text: 'Можно открыть Горное озеро · Поплавок «Гусиное перо» (скоро)' },
   25: { items: { gb_ded: 1 }, text: 'Прикормка «Дедова фирменная»' },
   30: { text: 'Удочка «Тёмный бамбук» (скоро)' },
 };
@@ -1244,11 +1576,11 @@ const PRED = ['okun','shchuka','sudak','som','tsar_shchuka','golavl','zherekh','
 // Червь — стартовая наживка: бесплатный, бесконечный, на него клюёт любая рыба.
 const BAIT_LIKE = 3;
 const ITEMS = [
-  { id: 'gb_bread', icon: '<i class="e e-gb_bread"></i>', name: 'Прикормка «Хлебная»',          cat: 'Прикормки', cur: 'coin',  price: 40, type: 'gb', minutes: 15, wait: [1000, 2500], like: ['plotva','ukleyka','krasnoperka','elets','karas_serebr','karas_zolot','golyan','ryapushka'], likeM: 1.3, desc: '15 минут: поклёвка через 1–2,5 с вместо 1,8–5,3 с. Плотва, уклейка, красноперка, елец, караси, гольян, ряпушка клюют чаще своих «соседей» по редкости' },
-  { id: 'gb_kasha', icon: '<i class="e e-gb_kasha"></i>', name: 'Прикормка «Каша с анисом»',    cat: 'Прикормки', cur: 'coin',  price: 80, type: 'gb', minutes: 30, wait: [800, 2000],  like: ['leshch','gustera','karas_serebr','karas_zolot','lin','yaz','sig'], likeM: 1.3, desc: '30 минут: поклёвка через 0,8–2 с. Лещ, густера, караси, линь, язь, сиг клюют чаще' },
-  { id: 'gb_motyl', icon: '<i class="e e-gb_motyl"></i>', name: 'Прикормка «Мотыль с глиной»',  cat: 'Прикормки', cur: 'pearl', price: 30, type: 'gb', minutes: 30, wait: [800, 2000],  like: ['okun','ersh','peskar','bychok','kharius','sig','sterlyad'], likeM: 1.4, predLater: 1.15, desc: '30 минут: поклёвка через 0,8–2 с. Окунь, ёрш, пескарь, бычок, хариус, сиг, стерлядь клюют чаще, а через 5 минут за мелочью подходит хищник' },
-  { id: 'gb_carp',  icon: '<i class="e e-gb_carp"></i>', name: 'Прикормка «Карповая»',         cat: 'Прикормки', cur: 'pearl', price: 45, type: 'gb', minutes: 45, wait: [600, 1800],  like: ['karp','karp_zerk','sazan','leshch','lin','karas_serebr','karas_zolot'], likeM: 1.5, desc: '45 минут: поклёвка через 0,6–1,8 с. Карп, зеркальный карп, сазан, лещ, линь, караси клюют чаще' },
-  { id: 'gb_ded',   icon: '<i class="e e-gb_ded"></i>', name: 'Прикормка «Дедова фирменная»', cat: 'Прикормки', cur: 'pearl', price: 90, type: 'gb', minutes: 60, wait: [500, 1500],  boost: { rare: 1.2, epic: 1.2, legendary: 1.2 }, desc: '60 минут: поклёвка через 0,5–1,5 с, редкие виды и выше +20% к шансу клёва' },
+  { id: 'gb_bread', icon: '<i class="e e-gb_bread"></i>', name: 'Прикормка «Хлебная»',          cat: 'Прикормки', cur: 'coin',  price: 40, type: 'gb', minutes: 15, wait: [1800, 7000], like: ['plotva','ukleyka','krasnoperka','elets','karas_serebr','karas_zolot','golyan','ryapushka'], likeM: 1.3, desc: '15 минут: поклёвка через 1,8–7 с вместо 2–15 с. Плотва, уклейка, красноперка, елец, караси, гольян, ряпушка клюют чаще своих «соседей» по редкости' },
+  { id: 'gb_kasha', icon: '<i class="e e-gb_kasha"></i>', name: 'Прикормка «Каша с анисом»',    cat: 'Прикормки', cur: 'coin',  price: 80, type: 'gb', minutes: 30, wait: [1800, 7000],  like: ['leshch','gustera','karas_serebr','karas_zolot','lin','yaz','sig'], likeM: 1.3, desc: '30 минут: поклёвка через 1,8–7 с. Лещ, густера, караси, линь, язь, сиг клюют чаще' },
+  { id: 'gb_motyl', icon: '<i class="e e-gb_motyl"></i>', name: 'Прикормка «Мотыль с глиной»',  cat: 'Прикормки', cur: 'pearl', price: 30, type: 'gb', minutes: 30, wait: [1800, 7000],  like: ['okun','ersh','peskar','bychok','kharius','sig','sterlyad'], likeM: 1.4, predLater: 1.15, desc: '30 минут: поклёвка через 1,8–7 с. Окунь, ёрш, пескарь, бычок, хариус, сиг, стерлядь клюют чаще, а через 5 минут за мелочью подходит хищник' },
+  { id: 'gb_carp',  icon: '<i class="e e-gb_carp"></i>', name: 'Прикормка «Карповая»',         cat: 'Прикормки', cur: 'pearl', price: 45, type: 'gb', minutes: 45, wait: [1800, 7000],  like: ['karp','karp_zerk','sazan','leshch','lin','karas_serebr','karas_zolot'], likeM: 1.5, desc: '45 минут: поклёвка через 1,8–7 с. Карп, зеркальный карп, сазан, лещ, линь, караси клюют чаще' },
+  { id: 'gb_ded',   icon: '<i class="e e-gb_ded"></i>', name: 'Прикормка «Дедова фирменная»', cat: 'Прикормки', cur: 'pearl', price: 90, type: 'gb', minutes: 60, wait: [1500, 5000],  boost: { rare: 1.2, epic: 1.2, legendary: 1.2 }, desc: '60 минут: поклёвка через 1,5–5 с, редкие виды и выше +20% к шансу клёва' },
   { id: 'hleb',      icon: '<i class="e e-hleb"></i>', name: 'Наживка «Хлебный мякиш»', cat: 'Наживки', cur: 'coin', price: 5,   type: 'bait', like: ['karas_serebr', 'plotva', 'ukleyka', 'karas_zolot', 'leshch', 'karp', 'karp_zerk', 'zolotaya', 'elets', 'gustera', 'krasnoperka', 'golavl', 'yaz', 'sazan', 'golyan'], desc: '10 забросов. Клюёт только мирная рыба, что берёт хлеб: караси, плотва, уклейка, лещ, карп, сазан, Золотая рыбка' },
   { id: 'oparysh',   icon: '<i class="e e-oparysh"></i>', name: 'Наживка «Опарыш»',        cat: 'Наживки', cur: 'coin', price: 10,  type: 'bait', like: ['karas_serebr', 'plotva', 'ukleyka', 'karas_zolot', 'lin', 'leshch', 'elets', 'gustera', 'krasnoperka', 'yaz', 'chekhon', 'ryapushka', 'kharius', 'sig'], desc: '10 забросов. Клюёт только белая рыба: плотва, уклейка, караси, лещ, линь, язь, хариус, сиг' },
   { id: 'motyl',     icon: '<i class="e e-motyl"></i>', name: 'Наживка «Мотыль»',        cat: 'Наживки', cur: 'coin', price: 12,  type: 'bait', like: ['karas_serebr', 'plotva', 'okun', 'ersh', 'ukleyka', 'karas_zolot', 'lin', 'leshch', 'zolotaya', 'peskar', 'elets', 'gustera', 'sterlyad', 'golyan', 'bychok', 'ryapushka', 'sig'], desc: '10 забросов. Клюют мелочь и донная рыба: окунь, ёрш, пескарь, бычок, караси, плотва, стерлядь' },
@@ -1320,6 +1652,8 @@ function refreshDawn() {
   const key = kind + on + label;
   if (btn._k === key) return; btn._k = key;
   if (btn._kind !== kind) { $('dawnIco').innerHTML = DAWN_SVG[kind]; btn._kind = kind; }
+  if (on && btn._was === false) sfx('dawn');
+  btn._was = on;
   btn.classList.toggle('on', on); btn.classList.toggle('off', !on);
   $('dawnLbl').textContent = label;
 }
@@ -1378,7 +1712,9 @@ function addXp(n) {
     save.coins = Math.round((save.coins + coins) * 100) / 100;
     const r = LEVEL_REWARDS[save.level];
     if (r && r.items) for (const id in r.items) save.inv[id] = (save.inv[id] || 0) + r.items[id];
-    pendingLevels.push({ level: save.level, energy: add, coins, text: r ? r.text : '' });
+    const nf = FRAMES.find(x => x[2] === save.level && x[0] !== 'none');
+    const tx = [r ? r.text : '', nf ? 'Новая рамка профиля: ' + nf[1] : ''].filter(Boolean).join(' · ');
+    pendingLevels.push({ level: save.level, energy: add, coins, text: tx });
   }
 }
 // Иконки для праздничного окна (свои, в старом мультяшном стиле)
@@ -1431,7 +1767,7 @@ function nextCele() {
   m.classList.remove('show', 'closing'); void m.offsetWidth;
   m.classList.add('show');
   confetti();
-  haptic('success');
+  haptic('success'); sfx(/^Уровень /.test(it.title) ? 'levelup' : 'achievement');
 }
 function closeCele() {
   const m = $('levelModal');
@@ -1495,6 +1831,7 @@ function refreshProgress() {
   updateEnergy();
   const need = needXp(save.level);
   $('lvl').textContent = save.level;
+  if (typeof refreshAva === 'function') refreshAva();
   $('xpFill').style.width = Math.min(100, save.xp / need * 100) + '%';
   $('xpText').textContent = save.xp + '/' + need;
   const max = maxEnergy(save.level);
@@ -1542,6 +1879,7 @@ function buy(id) {
   const it = ITEM[id];
   if (it.type === 'energy' && !energyBuysLeft()) { toast('Энергию можно купить ' + ENERGY_BUYS + ' раза в сутки — приходи завтра'); return; }
   if (!canPay(it)) { toast(it.cur === 'coin' ? 'Не хватает монет' : 'Не хватает жемчуга'); haptic('error'); return; }
+  sfx('coins');
   if (it.cur === 'coin') { save.coins = Math.round((save.coins - it.price) * 100) / 100; qEvent('buycoin'); } else save.pearls -= it.price;
   if (it.type === 'gear') { save.gear[id] = true; toast(it.name + ' — теперь твоя'); }
   else if (it.type === 'energy') { energyBuysLeft(); save.energyBuy.n++; updateEnergy(); const add = maxEnergy(save.level); save.energy += add; toast('<i class="e e-energy"></i> +' + add + ' энергии'); }
@@ -1606,6 +1944,7 @@ function pauseGb() {
   save.gb = null;
 }
 function useGb(id) {
+  sfx('gb');
   if (!save.gbLeft) save.gbLeft = {};
   const it = ITEM[id], cur = gbActive();
   if (cur && cur.id === id) {                       // продлить действующую
@@ -1682,6 +2021,7 @@ function setLoc(id, silent) {
   const b = baitActive(); let off = '';
   if (b && !baitWorksHere(b.id)) { save.bait = null; off = ' · ' + b.name.replace('Наживка ', '') + ' здесь не работает — на крючке червь'; }
   if ($('baitBtn')) refreshBaitBtn();
+  sndAmbient();
   if (!silent) { persist(); refreshTop(); toast(L.icon + ' ' + L.name + off); haptic('light'); }
 }
 function refreshLocBtn() {
@@ -1765,10 +2105,12 @@ function consumeBait() {
   if (save.baitLeft[b.id] <= 0) { save.baitLeft[b.id] = 0; if (save.inv[b.id]) { save.inv[b.id]--; save.baitLeft[b.id] = b.casts || 10; } else { save.bait = null; toast(b.name + ' закончилась'); } }
   return b;
 }
+// без прикормки поклёвка через 2–15 с; прикормки сокращают ожидание в той же пропорции, что и раньше
+const BITE_WAIT = [2000, 15000];
 function waitTime() {
   const gb = gbActive();
   if (gb) return gb.wait[0] + Math.random() * (gb.wait[1] - gb.wait[0]);
-  return 1800 + Math.random() * 3500;
+  return BITE_WAIT[0] + Math.random() * (BITE_WAIT[1] - BITE_WAIT[0]);
 }
 // опыт за улов; возвращает строки для карточки
 function catchXp(f, isNew, firstTrophy) {
@@ -2263,6 +2605,175 @@ $('gbClose').addEventListener('click', () => $('gbModal').classList.remove('show
 $('gbShop').addEventListener('click', () => { $('gbModal').classList.remove('show'); openShop('Прикормки'); });
 $('gbList').addEventListener('click', (e) => { const g = e.target.closest('[data-gb]'), o = e.target.closest('[data-gboff]'); if (g) useGb(g.dataset.gb); else if (o) gbOff(); });
 $('dawnBtn').addEventListener('click', (e) => { e.stopPropagation(); dawnInfo(); haptic('light'); });
+$('setBtn').addEventListener('click', (e) => { e.stopPropagation(); openSnd(); });
+$('sndClose').addEventListener('click', () => $('sndModal').classList.remove('show'));
+/* ================= Профиль: аватар, рамка по уровню, паспорт рыбака =================
+   Аватар: фото из Telegram (если Telegram его отдаёт), один из 5 персонажей или своё фото.
+   Своё фото ужимается до 128×128 и хранится отдельно от сохранения: в localStorage и в облаке Telegram
+   (записи klev_avm + klev_av0…), чтобы не раздувать основное сохранение. Рамка ставится сама по уровню. */
+const AVATARS = [["ded", "Дед Михалыч", "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='120' height='120'%3E%3Cdefs%3E%3CclipPath id='cd'%3E%3Ccircle cx='60' cy='60' r='56'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx='60' cy='60' r='56' fill='%23BFE3F5'/%3E%3Cg clip-path='url%28%23cd%29'%3E%3Crect x='0' y='78' width='120' height='50' fill='%234F8A3A'/%3E%3Cpath d='M22 126c2-22 18-32 38-32s36 10 38 32z' fill='%236E8B5A' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M48 94l12 10 12-10' fill='%23E8DCC0' stroke='%233A2510' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cellipse cx='60' cy='64' rx='25' ry='27' fill='%23F2C6A0' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M36 70c2 22 12 32 24 32s22-10 24-32c-6 6-14 8-24 8s-18-2-24-8z' fill='%23EEF1F4' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M48 79c4-3 8-3 12 0 4-3 8-3 12 0' fill='%23EEF1F4' stroke='%233A2510' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M53 86q7 4 14 0' fill='none' stroke='%233A2510' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='49' cy='63' r='7.5' fill='%23DDF2FF' stroke='%233A2510' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='71' cy='63' r='7.5' fill='%23DDF2FF' stroke='%233A2510' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M56.5 63h7' stroke='%233A2510' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='49' cy='63' r='2.6' fill='%233A2510'/%3E%3Ccircle cx='71' cy='63' r='2.6' fill='%233A2510'/%3E%3Ccircle cx='50.2' cy='61.8' r='1.1' fill='%23fff'/%3E%3Ccircle cx='72.2' cy='61.8' r='1.1' fill='%23fff'/%3E%3Cpath d='M42 54q7-4 13 0M65 54q7-4 13 0' fill='none' stroke='%23EEF1F4' stroke-width='3.2' stroke-linecap='round'/%3E%3Cellipse cx='60' cy='72' rx='4.5' ry='3.5' fill='%23E59C7A' stroke='%233A2510' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M26 44c0-4 14-8 34-8s34 4 34 8-14 7-34 7-34-3-34-7z' fill='%23E8D49A' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M40 41c0-12 9-20 20-20s20 8 20 20' fill='%23E8D49A' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M41 37h38' stroke='%23B5513A' stroke-width='5'/%3E%3C/g%3E%3Ccircle cx='60' cy='60' r='56' fill='none' stroke='%233A2510' stroke-width='3'/%3E%3C/svg%3E"], ["anya", "Рыбачка Аня", "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='120' height='120'%3E%3Cdefs%3E%3CclipPath id='ca'%3E%3Ccircle cx='60' cy='60' r='56'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx='60' cy='60' r='56' fill='%23FFE3C2'/%3E%3Cg clip-path='url%28%23ca%29'%3E%3Crect x='0' y='78' width='120' height='50' fill='%233E8FC8'/%3E%3Cpath d='M24 126c2-20 16-30 36-30s34 10 36 30z' fill='%23E8483C' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M50 96l10 9 10-9' fill='%23fff' stroke='%233A2510' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M80 60c10 6 12 20 8 34-2 6 2 9 4 10' fill='none' stroke='%233A2510' stroke-width='12' stroke-linecap='round'/%3E%3Cpath d='M80 60c10 6 12 20 8 34-2 6 2 9 4 10' fill='none' stroke='%23C9762E' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='92' cy='104' r='4' fill='%232F7BD9' stroke='%233A2510' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cellipse cx='60' cy='66' rx='24' ry='26' fill='%23F7D2B0' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M36 60c0-16 10-24 24-24s24 8 24 24c-8-6-16-9-24-9s-16 3-24 9z' fill='%23C9762E' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='66' r='3.4' fill='%233A2510'/%3E%3Ccircle cx='70' cy='66' r='3.4' fill='%233A2510'/%3E%3Ccircle cx='51.2' cy='64.8' r='1.1' fill='%23fff'/%3E%3Ccircle cx='71.2' cy='64.8' r='1.1' fill='%23fff'/%3E%3Cpath d='M45 58q5-3 9 0M66 58q5-3 9 0' fill='none' stroke='%233A2510' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='45' cy='74' r='1.1' fill='%23C9762E'/%3E%3Ccircle cx='49' cy='76' r='1.1' fill='%23C9762E'/%3E%3Ccircle cx='44' cy='78' r='1.1' fill='%23C9762E'/%3E%3Ccircle cx='75' cy='74' r='1.1' fill='%23C9762E'/%3E%3Ccircle cx='71' cy='76' r='1.1' fill='%23C9762E'/%3E%3Ccircle cx='76' cy='78' r='1.1' fill='%23C9762E'/%3E%3Cpath d='M52 80q8 7 16 0' fill='%23fff' stroke='%233A2510' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='74' r='4' fill='%23FF9AA2' opacity='.5'/%3E%3Ccircle cx='76' cy='74' r='4' fill='%23FF9AA2' opacity='.5'/%3E%3Cpath d='M28 46c0-3 14-7 32-7s32 4 32 7-14 6-32 6-32-3-32-6z' fill='%23FFF2B8' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M40 43c0-11 8-19 20-19s20 8 20 19' fill='%23FFF2B8' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='74' cy='38' r='4' fill='%23E8483C' stroke='%233A2510' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/g%3E%3Ccircle cx='60' cy='60' r='56' fill='none' stroke='%233A2510' stroke-width='3'/%3E%3C/svg%3E"], ["petka", "Петька", "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='120' height='120'%3E%3Cdefs%3E%3CclipPath id='cp'%3E%3Ccircle cx='60' cy='60' r='56'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx='60' cy='60' r='56' fill='%23D6F0C8'/%3E%3Cg clip-path='url%28%23cp%29'%3E%3Crect x='0' y='78' width='120' height='50' fill='%232F6FA8'/%3E%3Cpath d='M26 126c2-20 16-30 34-30s32 10 34 30z' fill='%233E8FC8' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M60 98v28' stroke='%23fff' stroke-width='3'/%3E%3Cellipse cx='35' cy='68' rx='5' ry='7' fill='%23F2C6A0' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cellipse cx='85' cy='68' rx='5' ry='7' fill='%23F2C6A0' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cellipse cx='60' cy='68' rx='24' ry='26' fill='%23F2C6A0' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M37 58c0-18 10-26 23-26s23 8 23 26c-6-4-14-6-23-6s-17 2-23 6z' fill='%23E8483C' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M58 40c-14-2-26 2-32 8 8 2 20 0 30-2' fill='%23C2322A' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='60' cy='33' r='3' fill='%23C2322A' stroke='%233A2510' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M44 52c4 2 8 2 10 0M66 52c3 2 7 2 10 0' fill='none' stroke='%238A5A26' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='66' r='3.4' fill='%233A2510'/%3E%3Ccircle cx='70' cy='66' r='3.4' fill='%233A2510'/%3E%3Ccircle cx='51.2' cy='64.8' r='1.1' fill='%23fff'/%3E%3Ccircle cx='71.2' cy='64.8' r='1.1' fill='%23fff'/%3E%3Ccircle cx='46' cy='74' r='1.2' fill='%23C9762E'/%3E%3Ccircle cx='50' cy='76' r='1.2' fill='%23C9762E'/%3E%3Ccircle cx='45' cy='78' r='1.2' fill='%23C9762E'/%3E%3Ccircle cx='74' cy='74' r='1.2' fill='%23C9762E'/%3E%3Ccircle cx='70' cy='76' r='1.2' fill='%23C9762E'/%3E%3Ccircle cx='75' cy='78' r='1.2' fill='%23C9762E'/%3E%3Ccircle cx='60' cy='71' r='1.2' fill='%23C9762E'/%3E%3Cpath d='M48 80q12 12 24 0z' fill='%238E2F2A' stroke='%233A2510' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Crect x='56' y='80' width='4' height='4' fill='%23fff'/%3E%3Crect x='62' y='80' width='4' height='4' fill='%23fff'/%3E%3C/g%3E%3Ccircle cx='60' cy='60' r='56' fill='none' stroke='%233A2510' stroke-width='3'/%3E%3C/svg%3E"], ["borodach", "Бородач", "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='120' height='120'%3E%3Cdefs%3E%3CclipPath id='cb'%3E%3Ccircle cx='60' cy='60' r='56'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx='60' cy='60' r='56' fill='%23DDE7F5'/%3E%3Cg clip-path='url%28%23cb%29'%3E%3Crect x='0' y='78' width='120' height='50' fill='%237A8EA8'/%3E%3Cpath d='M22 126c2-22 18-32 38-32s36 10 38 32z' fill='%233A5A8A' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cellipse cx='60' cy='66' rx='25' ry='27' fill='%23E9B98E' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M35 66c0 26 12 40 25 40s25-14 25-40c-6 8-14 12-25 12s-19-4-25-12z' fill='%237A4A26' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M50 80q10-6 20 0' fill='none' stroke='%235A3418' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M54 86q6 3 12 0' fill='none' stroke='%233A2510' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='63' r='3' fill='%233A2510'/%3E%3Ccircle cx='70' cy='63' r='3' fill='%233A2510'/%3E%3Ccircle cx='51.2' cy='61.8' r='1.1' fill='%23fff'/%3E%3Ccircle cx='71.2' cy='61.8' r='1.1' fill='%23fff'/%3E%3Cpath d='M44 55q6-4 11 0M65 55q6-4 11 0' fill='none' stroke='%235A3418' stroke-width='4' stroke-linecap='round'/%3E%3Cellipse cx='60' cy='71' rx='5' ry='4' fill='%23D98A6A' stroke='%233A2510' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M30 56c0-20 13-30 30-30s30 10 30 30z' fill='%236B4A2E' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M32 50c8-4 18-6 28-6s20 2 28 6v8c-8-3-18-5-28-5s-20 2-28 5z' fill='%23C9A27A' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M30 56c-4 6-4 20 2 28 4-2 6-12 5-26z' fill='%23C9A27A' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M90 56c4 6 4 20-2 28-4-2-6-12-5-26z' fill='%23C9A27A' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='60' cy='38' r='4' fill='%23E8483C' stroke='%233A2510' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/g%3E%3Ccircle cx='60' cy='60' r='56' fill='none' stroke='%233A2510' stroke-width='3'/%3E%3C/svg%3E"], ["kot", "Кот Рыбак", "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='120' height='120'%3E%3Cdefs%3E%3CclipPath id='ck'%3E%3Ccircle cx='60' cy='60' r='56'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx='60' cy='60' r='56' fill='%23FFE9B0'/%3E%3Cg clip-path='url%28%23ck%29'%3E%3Crect x='0' y='78' width='120' height='50' fill='%233E8FC8'/%3E%3Cpath d='M26 126c2-20 16-30 34-30s32 10 34 30z' fill='%236FBF3C' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M48 100c4 4 8 5 12 5s8-1 12-5' fill='none' stroke='%233A2510' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M37 52l-4-22 18 12zM83 52l4-22-18 12z' fill='%23F2A23A' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M38 46l-2-10 8 6zM82 46l2-10-8 6z' fill='%23FFB8B8'/%3E%3Cellipse cx='60' cy='68' rx='27' ry='25' fill='%23F2A23A' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M46 50l4 8M60 46v9M74 50l-4 8' stroke='%23C97A1C' stroke-width='3' stroke-linecap='round'/%3E%3Cellipse cx='60' cy='80' rx='14' ry='10' fill='%23FFF3DC' stroke='%233A2510' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Ccircle cx='49' cy='66' r='4' fill='%233A2510'/%3E%3Ccircle cx='71' cy='66' r='4' fill='%233A2510'/%3E%3Ccircle cx='50.2' cy='64.8' r='1.1' fill='%23fff'/%3E%3Ccircle cx='72.2' cy='64.8' r='1.1' fill='%23fff'/%3E%3Cpath d='M56 74l4 4 4-4z' fill='%23E86A7A' stroke='%233A2510' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M60 78v3M60 81q-4 4-8 1M60 81q4 4 8 1' fill='none' stroke='%233A2510' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M34 74l-12-2M34 79l-12 3M86 74l12-2M86 79l12 3' stroke='%233A2510' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M30 44c0-3 14-6 30-6s30 3 30 6-14 6-30 6-30-3-30-6z' fill='%233F8A4A' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M42 41c0-10 8-16 18-16s18 6 18 16' fill='%233F8A4A' stroke='%233A2510' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M43 37h34' stroke='%23F2B51C' stroke-width='4'/%3E%3Cpath d='M74 32l8-10' stroke='%233A2510' stroke-width='2'/%3E%3Cpath d='M80 20c3 1 4 4 2 6-3-1-4-4-2-6z' fill='%23E8483C' stroke='%233A2510' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/g%3E%3Ccircle cx='60' cy='60' r='56' fill='none' stroke='%233A2510' stroke-width='3'/%3E%3C/svg%3E"]];
+const FRAMES = [['none', 'Без рамки', 1, '#9AA3B5'], ['bronze', 'Бронза', 5, '#C98547'], ['silver', 'Серебро', 11, '#C9D2DE'], ['gold', 'Золото', 25, '#F2B51C'], ['legend', 'Легенда', 45, '#B07AF0']];
+const RANKS = [[1, 'Новичок'], [5, 'Любитель'], [11, 'Бывалый'], [25, 'Мастер'], [45, 'Легенда']];
+const AVA_KEY = 'klev_ava', AVA_META = 'klev_avm', AVA_PART = 4000;
+let avaUp = '';                                          // своё фото (data:image/jpeg…)
+function frameOf(lvl) { let f = FRAMES[0]; for (const x of FRAMES) if (lvl >= x[2]) f = x; return f; }
+function rankOf(lvl) { let r = RANKS[0][1]; for (const [l, n] of RANKS) if (lvl >= l) r = n; return r; }
+function tgUser() { try { return (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || null; } catch (e) { return null; } }
+function tgPhoto() { const u = tgUser(); return u && u.photo_url ? u.photo_url : ''; }
+function playerName() { const u = tgUser(); return (u && (u.first_name || u.username)) || (LANG === 'en' ? 'Angler' : 'Рыбак'); }
+function escHtml(t) { return String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function avaSrc(id) {
+  id = id || save.ava || (tgPhoto() ? 'tg' : 'ded');
+  if (id === 'tg') return tgPhoto() || AVATARS[0][2];
+  if (id === 'up') return avaUp || AVATARS[0][2];
+  const a = AVATARS.find(x => x[0] === id); return (a || AVATARS[0])[2];
+}
+function avaHtml(id, frame) { return `<div class="ava fr-${frame || frameOf(save.level || 1)[0]}"><img src="${escHtml(avaSrc(id))}" alt="" draggable="false"></div>`; }
+function refreshAva() {
+  const t = $('topAva'); if (!t) return;
+  const f = frameOf(save.level || 1)[0];
+  t.className = 'ava fr-' + f;
+  const src = avaSrc(); const img = t.querySelector('img');
+  if (img) { if (img.getAttribute('src') !== src) img.src = src; } else t.innerHTML = `<img src="${escHtml(src)}" alt="" draggable="false">`;
+  if ($('profModal').classList.contains('show')) openProfile();
+}
+function numSp(n) { return String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+// название рыбы в круглой печати: по словам и через дефис на строки, шрифт по самой длинной строке
+function stampName(n) {
+  const parts = n.toUpperCase().replace(/-/g, '- ').split(' ').filter(Boolean), L = Math.max(...parts.map(x => x.length));
+  return `<b translate="no" style="font-size:${Math.min(10.5, 56 / (L * 0.76)).toFixed(1)}px">${parts.map(escHtml).join('<br>')}</b>`;
+}
+function openProfile() {
+  const st = save.st || {}, lvl = save.level || 1, fr = frameOf(lvl), nx = FRAMES.find(x => x[2] > lvl);
+  let best = null; for (const f of ALL_FISH) { const c = save.caught[f.id]; if (c && c.best && (!best || c.best > best.w)) best = { f, w: c.best }; }
+  const species = ALL_FISH.filter(f => save.caught[f.id]).length;
+  const LC = { pond: ['ПРУД', '#2F7BD9', -8], river: ['РЕЧУШКА', '#3F8A3D', 5], lake: ['ОЗЕРО', '#8A4FC8', -3] };
+  const stamps = LOCS.map(L => {
+    const c = LC[L.id] || [L.name, '#3A2510', 0], open = save.locs && save.locs[L.id];
+    if (!open) return `<div class="lst off"><span>${c[0]}</span><span><i class="e e-lock"></i> ${L.lvl} ур.</span></div>`;
+    const n = L.fish.filter(f => save.caught[f.id]).length;
+    return `<div class="lst" style="border-color:${c[1]};color:${c[1]};transform:rotate(${c[2]}deg)"><span>${c[0]}</span><span>${n}/${L.fish.length}</span></div>`;
+  }).join('');
+  const row = (a, b) => `<div class="dr"><span>${a}</span><i></i><b>${b}</b></div>`;
+  const u = tgUser(), id = u && u.id ? numSp(u.id) : '—', name = escHtml(playerName());
+  $('profBody').innerHTML = `
+    <div class="phead">
+      <button class="pphoto" id="profPhoto" aria-label="Сменить фото">${avaHtml(null, fr[0])}<span class="pedit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></svg></span></button>
+      <div class="pf"><span>Имя</span><b translate="no">${name}</b><span>Звание</span><b>${rankOf(lvl)} · ${lvl} ур.</b><span>Дней на рыбалке</span><b>${st.days || 1}</b></div>
+    </div>
+    ${best ? `<div class="pstamp"><span>РЕКОРД</span>${stampName(LANG === 'en' ? trText(best.f.name) : best.f.name)}<span>${fmtTrophy(best.w)}</span></div>` : ''}
+    <div class="pframe"><i class="fr" style="border-color:${fr[3]}"></i>Рамка: ${fr[1]}${nx ? ` · следующая: ${nx[1]}, ${nx[2]} ур.` : ''}</div>
+    <div class="psec">Отметки о водоёмах</div>
+    <div class="pstamps">${stamps}</div>
+    <div class="pstats">${row('Поймано рыб', numSp(st.fish || 0))}${row('Забросов', numSp(save.casts || 0))}${row('Видов рыб', species + '/' + ALL_FISH.length)}${row('Точных забросов', numSp(st.perfect || 0))}${row('Лучшая серия', st.streak || 0)}${row('Заработано монет', numSp(st.earned || 0))}${row('Выловлено мусора', numSp(st.junk || 0))}</div>
+    <div class="pfoot"><span>№ ${id}</span><span class="psign" translate="no">${name}</span></div>`;
+  $('profPhoto').onclick = openAvaPicker;
+  $('profModal').classList.add('show');
+}
+function openAvaPicker() {
+  const cur = save.ava || (tgPhoto() ? 'tg' : 'ded'), lvl = save.level || 1, fr = frameOf(lvl);
+  const opts = (tgPhoto() ? [['tg', 'Фото из Telegram']] : []).concat(AVATARS.map(a => [a[0], a[1]]));
+  $('avaGrid').innerHTML = opts.map(([k, n]) => `<button class="avopt${k === cur ? ' on' : ''}" data-ava="${k}">${avaHtml(k, fr[0])}<span${k === 'tg' ? '' : ''}>${n}</span></button>`).join('')
+    + `<button class="avopt${cur === 'up' ? ' on' : ''}" data-ava="up">${avaUp ? avaHtml('up', fr[0]) : '<div class="up"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 22V7M10 13l6-6 6 6M8 26h16" fill="none" stroke="#7FC4F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'}<span>Загрузить своё</span></button>`;
+  $('avaFrames').innerHTML = FRAMES.slice(1).map(f => `<div class="frc${f[0] === fr[0] ? ' on' : ''}${lvl < f[2] ? ' lock' : ''}"><i style="border-color:${f[3]}"></i>${f[1]}<small>${f[2]} ур.</small></div>`).join('');
+  $('avaModal').classList.add('show');
+}
+function setAva(id) {
+  save.ava = id; persist(); refreshAva();
+  $('avaModal').classList.remove('show');
+  toast('Аватар обновлён'); haptic('light');
+}
+// своё фото: центр картинки, 128×128, JPEG
+function avaFromFile(file) {
+  if (!file) return;
+  const url = URL.createObjectURL(file), img = new Image();
+  img.onload = () => {
+    try {
+      const c = document.createElement('canvas'); c.width = c.height = 128;
+      const s = Math.min(img.naturalWidth, img.naturalHeight), x = (img.naturalWidth - s) / 2, y = (img.naturalHeight - s) / 2;
+      const g = c.getContext('2d'); g.fillStyle = '#E4EEF5'; g.fillRect(0, 0, 128, 128);
+      g.drawImage(img, x, y, s, s, 0, 0, 128, 128);
+      let data = c.toDataURL('image/jpeg', 0.82);
+      if (data.length > 16000) data = c.toDataURL('image/jpeg', 0.6);
+      URL.revokeObjectURL(url);
+      avaUp = data; save.avaT = Math.round(gameNow());
+      try { localStorage.setItem(AVA_KEY, JSON.stringify({ t: save.avaT, d: data })); } catch (e) {}
+      avaCloudWrite();
+      setAva('up');
+    } catch (e) { toast('Фото не загрузилось'); }
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); toast('Фото не загрузилось'); };
+  img.src = url;
+}
+function avaCloudWrite() {
+  if (!cloudOn() || !avaUp) return;
+  const d = avaUp, parts = []; for (let i = 0; i < d.length; i += AVA_PART) parts.push(d.slice(i, i + AVA_PART));
+  let i = 0;
+  const next = () => {
+    if (i < parts.length) { const k = 'klev_av' + i, v = parts[i]; i++; try { tg.CloudStorage.setItem(k, v, (err) => err ? 0 : next()); } catch (e) {} return; }
+    try { tg.CloudStorage.setItem(AVA_META, JSON.stringify({ n: parts.length, len: d.length, t: save.avaT })); } catch (e) {}
+  };
+  next();
+}
+// при запуске: своё фото с телефона, а если его нет или оно старее — из облака
+function avaLoad() {
+  try { const o = JSON.parse(localStorage.getItem(AVA_KEY) || 'null'); if (o && o.d) { avaUp = o.d; if (!save.avaT) save.avaT = o.t; } } catch (e) {}
+  let localT = 0; try { localT = (JSON.parse(localStorage.getItem(AVA_KEY) || 'null') || {}).t || 0; } catch (e) {}
+  if (save.ava !== 'up' || !cloudOn() || (avaUp && localT >= (save.avaT || 0))) return;
+  try {
+    tg.CloudStorage.getItem(AVA_META, (err, v) => {
+      let m = null; try { m = JSON.parse(v || 'null'); } catch (e) {}
+      if (err || !m || !m.n) return;
+      const keys = []; for (let i = 0; i < m.n; i++) keys.push('klev_av' + i);
+      tg.CloudStorage.getItems(keys, (e2, parts) => {
+        if (e2 || !parts) return;
+        const d = keys.map(k => parts[k] || '').join('');
+        if (d.length !== m.len || !d.startsWith('data:image/')) return;
+        avaUp = d; try { localStorage.setItem(AVA_KEY, JSON.stringify({ t: m.t, d })); } catch (e) {}
+        refreshAva();
+      });
+    });
+  } catch (e) {}
+}
+$('profBtn').addEventListener('click', openProfile);
+$('profBtn').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProfile(); } });
+$('profClose').addEventListener('click', () => $('profModal').classList.remove('show'));
+$('profAva').addEventListener('click', openAvaPicker);
+// поделиться: сообщение со ссылкой на бота через стандартное окно «Переслать» Telegram
+const BOT_LINK = 'https://t.me/Klev_fishing_tg_bot';
+function shareProfile() {
+  const st = save.st || {}, lvl = save.level || 1, en = LANG === 'en';
+  let best = null; for (const f of ALL_FISH) { const c = save.caught[f.id]; if (c && c.best && (!best || c.best > best.w)) best = { f, w: c.best }; }
+  const nm = best ? (en ? trText(best.f.name) : best.f.name) : '', kg = best ? (en ? String(Math.round(best.w * 100) / 100) + ' kg' : fmtTrophy(best.w)) : '';
+  const text = en
+    ? `My angler's passport in Klev: ${trText(rankOf(lvl))}, level ${lvl} · ${st.fish || 0} fish caught` + (best ? ` · record: ${nm.toLowerCase()} ${kg}` : '') + '. Come fishing with me! 🎣'
+    : `Мой паспорт рыбака в «Клёв»: ${rankOf(lvl)}, ${lvl} ур. · поймано рыб: ${st.fish || 0}` + (best ? ` · рекорд: ${nm.toLowerCase()} ${kg}` : '') + '. Залетай порыбачить! 🎣';
+  const url = 'https://t.me/share/url?url=' + encodeURIComponent(BOT_LINK) + '&text=' + encodeURIComponent(text);
+  haptic('light');
+  try { if (tg && tg.openTelegramLink) return tg.openTelegramLink(url); } catch (e) {}
+  if (navigator.share) { navigator.share({ text, url: BOT_LINK }).catch(() => {}); return; }
+  window.open(url, '_blank');
+}
+$('profShare').addEventListener('click', shareProfile);
+$('avaClose').addEventListener('click', () => $('avaModal').classList.remove('show'));
+$('avaGrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-ava]'); if (!b) return;
+  const k = b.dataset.ava;
+  if (k === 'up') { $('avaFile').value = ''; $('avaFile').click(); return; }
+  setAva(k);
+});
+$('avaFile').addEventListener('change', e => avaFromFile(e.target.files && e.target.files[0]));
+
+$('sndList').addEventListener('click', (e) => {
+  const l = e.target.closest('[data-lang]'); if (l) { setLang(l.dataset.lang, true); openSnd(); return; }
+  const b = e.target.closest('[data-snd]'); if (!b) return;
+  if (b.dataset.snd === 'vib') save.vibro = save.vibro === false; else { const o = sndOpt(); o[b.dataset.snd] = !o[b.dataset.snd]; sndUnlock(); sndApply(); }
+  persist(); openSnd();
+});
+// щелчок на каждой кнопке (кроме главной — у неё свои звуки)
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && b.id !== 'action') sfx('click'); }, true);
+// звук открытия и закрытия окон
+document.querySelectorAll('.modal').forEach(m => { let was = m.classList.contains('show'); new MutationObserver(() => { const now = m.classList.contains('show'); if (now !== was) { was = now; if (m.id !== 'levelModal') sfx(now ? 'open' : 'close'); } }).observe(m, { attributes: true, attributeFilter: ['class'] }); });
 $('locBtn').addEventListener('click', (e) => { e.stopPropagation(); openLocPicker(); });
 $('locClose').addEventListener('click', () => $('locModal').classList.remove('show'));
 $('locList').addEventListener('click', (e) => { const g = e.target.closest('[data-loc]'), u = e.target.closest('[data-unlock]'); if (g) goLoc(g.dataset.loc); else if (u) unlockLoc(u.dataset.unlock); });
@@ -2352,8 +2863,8 @@ load(() => syncTime().then(() => {
   toIdle(user && user.first_name ? 'Привет, ' + user.first_name + '!' : 'Привет, рыбак!');
 }));
 // сцена меняет размер (панель снизу растёт при вываживании) — пересчитываем позицию поплавка
-try { new ResizeObserver(() => { _sceneMap = null; placeBobber(bobVX, bobVY); if (state === 'waiting' || state === 'bite' || state === 'reel') setLine(true); }).observe($('scene')); } catch (e) {}
-window.addEventListener('resize', () => { _sceneMap = null; placeBobber(bobVX, bobVY); if (state === 'waiting' || state === 'bite' || state === 'reel') setLine(true); });
+try { new ResizeObserver(() => { _sceneMap = null; drawRod(); placeBobber(bobVX, bobVY); if (state === 'waiting' || state === 'bite' || state === 'reel') setLine(true); }).observe($('scene')); } catch (e) {}
+window.addEventListener('resize', () => { _sceneMap = null; drawRod(); placeBobber(bobVX, bobVY); if (state === 'waiting' || state === 'bite' || state === 'reel') setLine(true); });
 </script>
 </body>
 </html>
