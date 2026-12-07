@@ -127,6 +127,10 @@
 
     .pearl.big { width: 30px; height: 30px; }
     .sp { flex: 1; }
+    #pearlBtn { position: relative; }
+    .x2 { position: absolute; top: -9px; right: -10px; padding: 1px 5px; border-radius: 8px; background: #FF5A3C; color: #FFF;
+      font-size: 10px; font-weight: 800; line-height: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.35); animation: x2pulse 1.6s ease-in-out infinite; pointer-events: none; }
+    @keyframes x2pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
     .plus { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 9px; background: #3FA34D; color: #FFF; font-size: 14px; line-height: 1; }
     #fxBar { position: absolute; left: 8px; top: 8px; right: 8px; display: flex; flex-wrap: wrap; gap: 6px; z-index: 1; pointer-events: none; }
     .fx { background: rgba(255,255,255,0.88); border-radius: 12px; padding: 3px 9px; font-size: 12px; font-weight: 700; color: #3A4A55; }
@@ -861,7 +865,7 @@ function load(done) {
     done();
     if (cloudOn() && cloud.dirty) cloudWrite();
     if (srv.dirty) srvWrite();
-    checkPurchases();
+    checkPurchases(); if (srv.on) srvShopLoad();
   };
   if (!cloudOn()) return finish(null);
   setTimeout(() => finish(null), 6000);                   // облако молчит — играем с копией телефона
@@ -956,7 +960,15 @@ function srvShopLoad() {
   shopSrv.loading = true;
   return srvFetch('/api/shop').then(({ status, j }) => {
     if (status === 200 && j && Array.isArray(j.items)) { shopSrv.data = j; shopSrv.at = Date.now(); shopSrv.failed = false; } else shopSrv.failed = true;
-  }).catch(() => { shopSrv.failed = true; }).finally(() => { shopSrv.loading = false; });
+  }).catch(() => { shopSrv.failed = true; }).finally(() => { shopSrv.loading = false; refreshX2(); });
+}
+// значок «×2» на кнопке жемчуга, пока игрок ничего не покупал
+function refreshX2() {
+  const b = $('pearlBtn'); if (!b) return;
+  const d = shopSrv.data, show = !!(srv.on && d && d.firstBuy && d.firstBuyMultiplier > 1);
+  let x = b.querySelector('.x2');
+  if (show && !x) { x = document.createElement('i'); x.className = 'x2'; b.appendChild(x); }
+  if (x) { if (show) x.textContent = '×' + d.firstBuyMultiplier; else x.remove(); }
 }
 function buyStars(id) {
   if (shopSrv.busy || !srv.on) return;
@@ -988,6 +1000,7 @@ function applyPurchases(list) {
     if (p.passDays) { save.passUntil = Math.max(gameNow(), save.passUntil || 0) + p.passDays * 86400000; save.passDay = ''; days += p.passDays; }
   }
   if (!n) return 0;
+  if (shopSrv.data) shopSrv.data.firstBuy = false; refreshX2();
   if (save.paid.length > 400) save.paid = save.paid.slice(-400);
   if (days) dailyCheck();
   persist(); refreshTop(); refreshProgress();
