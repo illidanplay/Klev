@@ -559,9 +559,10 @@
     .pass .pedit svg { width: 15px; height: 15px; }
     .pass .pf { display: flex; flex-direction: column; font-size: 12px; min-width: 0; flex: 1; padding-right: 58px; }
     .pass .pf span { color: #7A6540; margin-top: 3px; }
-    .pass .pf b { font-size: 15px; font-weight: 900; line-height: 1.15; overflow-wrap: anywhere; }
+    .pass .pf b { font-size: 15px; font-weight: 900; line-height: 1.15; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
     .pass .pstamp { position: absolute; right: 0; top: 28px; width: 72px; height: 72px; border-radius: 50%; border: 3px solid #C8402F; color: #C8402F; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 9px; font-weight: 900; line-height: 1.1; transform: rotate(14deg); opacity: 0.9; overflow: hidden; }
     .pass .pstamp b { font-size: 10.5px; }
+    .pass .phead.hasstamp .pf { padding-right: 62px; }
     .pass .pframe { margin-top: 12px; font-size: 12.5px; font-weight: 700; color: #5A4A2A; }
     .pass .pframe i.fr { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 3px solid; vertical-align: -2px; margin-right: 4px; box-sizing: border-box; }
     .pass .psec { font-size: 13px; font-weight: 900; margin: 12px 0 8px; }
@@ -1378,12 +1379,20 @@ function haptic(kind) {
   } catch (e) {}
 }
 function fmtCoins(n) { return (Math.round(n * 100) / 100).toFixed(2).replace('.', ','); }
+// в верхней строке место мало: от 10 000 — без копеек, от 100 000 — «123K», от миллиона — «1,2M»
+function fmtCoinsTop(n) {
+  n = Math.floor(n);
+  if (n < 10000) return fmtCoins(n === Math.floor(save.coins) ? save.coins : n);
+  if (n < 100000) return String(n);
+  if (n < 1e6) return (Math.floor(n / 100) / 10).toFixed(n < 1e6 ? 1 : 0).replace('.', ',').replace(/,0$/, '') + 'K';
+  return (Math.floor(n / 1e5) / 10).toFixed(1).replace('.', ',').replace(/,0$/, '') + 'M';
+}
 function fmtTrophy(w) { return String(Math.round(w * 100) / 100).replace('.', ',') + ' кг'; }
 function fmtKg(w) { return (w < 10 ? w.toFixed(2) : w.toFixed(1)).replace('.', ',') + ' кг'; }
 function plural(n, a, b, c) { n = Math.abs(n) % 100; const n1 = n % 10; if (n > 10 && n < 20) return c; if (n1 > 1 && n1 < 5) return b; if (n1 === 1) return a; return c; }
 
 function refreshTop() {
-  $('coins').textContent = fmtCoins(save.coins);
+  $('coins').textContent = fmtCoinsTop(save.coins);
   const n = FISH.filter(f => save.caught[f.id]).length;
   $('albumCount').textContent = FISH.filter(f => save.caught[f.id] && save.caught[f.id].best >= f.trophy).length + '/' + FISH.length;   // в книжке считаются закрытые трофеи
 }
@@ -3335,7 +3344,7 @@ let achTab = '';
 function openAch(tab) {
   if (tab !== undefined) achTab = tab;
   achCheck();
-  const tabs = [{ id: '', name: 'Общие' }].concat(LOCS.map(L => ({ id: L.id, name: L.name })), [{ id: 'epic', name: 'Эпические' }]);
+  const tabs = [{ id: '', name: 'Общие' }].concat(LOCS.filter(L => !L.event || locOn(L) || save.locs[L.id]).map(L => ({ id: L.id, name: L.name })), [{ id: 'epic', name: 'Эпические' }]);
   $('aTabs').style.gridTemplateColumns = `repeat(${tabs.length > 4 ? 3 : tabs.length}, 1fr)`;
   $('aTabs').innerHTML = tabs.map(t => { const n = achClaimable(t.id); return `<button class="tab${achTab === t.id ? ' on' : ''}" data-atab="${t.id}">${t.name}${n ? '<i class="tdot" aria-label="есть награда"></i>' : ''}</button>`; }).join('');
   if (achTab === 'epic') {   // вкладка-заглушка: эпические достижения появятся позже
@@ -3572,7 +3581,7 @@ function openProfile(fp) {
   const photo0 = fp ? `<div class="ava fr-${fr[0]}"><img src="${escHtml(friendAvaSrc(fp.data.ava, fp.photo) || AVATARS[0][2])}" onerror="this.onerror=null;this.src=AVATARS[0][2]" alt="" draggable="false"></div>` : avaHtml(null, fr[0]) + '<span class="pedit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></svg></span>';
   const photo = fr[0] === 'admin' ? `<div class="afire pafire">${felFire()}${photo0.replace('<span class="pedit">', '</div><span class="pedit">')}` + (photo0.includes('pedit') ? '' : '</div>') : photo0;
   $('profBody').innerHTML = `
-    <div class="phead">
+    <div class="phead${best ? ' hasstamp' : ''}">
       <button class="pphoto${fr[0] === 'admin' ? ' adm' : ''}" id="profPhoto" aria-label="${fp ? 'Фото' : 'Сменить фото'}">${photo}</button>
       <div class="pf"><span>Имя</span><b translate="no">${name}</b><span>Звание</span><b>${rankOf(lvl)} · ${lvl} ур.</b><span>Дней на рыбалке</span><b>${st.days || 1}</b></div>
     </div>
