@@ -1669,7 +1669,8 @@ function rodGeo() {
 function rodTip() { const g = _rodGeo || rodGeo(); return g.e; }
 function drawRod() {
   const host = $('rodDyn'); if (!host) return;
-  const G = _rodGeo = rodGeo(), [x0, y0] = G.butt, [cx, cy] = G.c, [x2, y2] = G.e;
+  const G = rodGeo(); if (!(G.L > 1) || !isFinite(G.e[0]) || !isFinite(G.e[1])) { _rodGeo = null; return; }
+  _rodGeo = G; const [x0, y0] = G.butt, [cx, cy] = G.c, [x2, y2] = G.e;
   const sc = Math.max(0.65, Math.min(1, G.L / 485)), w0 = 9 * sc, w1 = 1.6;
   const P = t => { const u = 1 - t; return [u * u * x0 + 2 * u * t * cx + t * t * x2, u * u * y0 + 2 * u * t * cy + t * t * y2]; };
   const N = t => { const dx = 2 * (1 - t) * (cx - x0) + 2 * t * (x2 - cx), dy = 2 * (1 - t) * (cy - y0) + 2 * t * (y2 - cy), l = Math.hypot(dx, dy) || 1; return [-dy / l, dx / l]; };
@@ -1723,6 +1724,7 @@ function setLine(show) {
   const by = bobVY - (19.2 + 32 * bobK - 2 - sink * bobK) / m.s;
   if (!rod.raf) _rodGeo = null;
   const [tx, ty] = rodTip();
+  if (!isFinite(tx) || !isFinite(ty) || !isFinite(bx) || !isFinite(by)) return;
   p.setAttribute('d', `M${tx.toFixed(1)} ${ty.toFixed(1)} Q${((tx + bx) / 2).toFixed(1)} ${(Math.max(by, ty) - 10).toFixed(1)} ${bx} ${by}`);
 }
 
@@ -3284,7 +3286,9 @@ function achInit() {
   for (const k in ST0) if (save.st[k] === undefined) save.st[k] = ST0[k];
   if (!save.lst) save.lst = {};
   for (const L of LOCS) if (!save.lst[L.id]) save.lst[L.id] = { fish: L.id === 'pond' ? save.st.fish : 0, junk: 0 };
+  achReady = true;
 }
+let achReady = false;   // до загрузки игры (старое сохранение, нет новых водоёмов) достижения не проверяем
 function achVal(a) {
   const st = save.st;
   if (a.v.startsWith('tr:')) { const F = LOCS.find(x => x.id === a.loc).fish.find(x => x.id === a.v.slice(3)), c = locCaught(a.loc)[F.id]; return c && c.best >= F.trophy ? 1 : 0; }
@@ -3296,7 +3300,7 @@ function achVal(a) {
     if (k === 'epicAll') return L.fish.filter(f => f.r === 'epic' && C[f.id]).length;
     if (k === 'legAll') return L.fish.filter(f => f.r === 'legendary' && C[f.id]).length;
     if (k === 'all') return ACH.filter(x => x.loc === a.loc && x.id !== a.id && save.ach.done[x.id]).length;
-    return save.lst[a.loc][k] || 0;
+    return (save.lst[a.loc] || {})[k] || 0;
   }
   if (a.v === 'casts') return save.casts || 0;
   if (a.v === 'level') return save.level;
@@ -3327,7 +3331,7 @@ function achStat(type, ctx) {
   else if (type === 'days') { const d = dayKey(); if (st.lastDay !== d) { st.lastDay = d; st.days++; } }
 }
 function achCheck() {
-  if (!save.ach || !save.st) return;
+  if (!achReady || !save.ach || !save.st) return;
   let got = false;
   for (let pass = 0; pass < 2; pass++)   // второй проход — для «Мастера водоёма»
     for (const a of ACH) if (!save.ach.done[a.id] && achVal(a) >= a.n) { save.ach.done[a.id] = 1; got = true; toast('<i class="e e-trophy"></i> Достижение: «' + a.name + '» — забери награду'); }
