@@ -1319,7 +1319,7 @@ function checkPurchases() {
 function applyPurchases(list) {
   if (!Array.isArray(list) || !list.length) return 0;
   if (!Array.isArray(save.paid)) save.paid = [];
-  let pearls = 0, coins = 0, days = 0, n = 0, gift = false, promo = false, real = false, spq = false, refq = false, tq = false, fee = false, note = '';
+  let pearls = 0, coins = 0, days = 0, n = 0, energy = 0, got = [], gift = false, promo = false, real = false, spq = false, refq = false, tq = false, fee = false, note = '';
   for (const p of list) {
     if (!p || typeof p.id !== 'string' || save.paid.includes(p.id)) continue;
     save.paid.push(p.id); n++;
@@ -1328,6 +1328,13 @@ function applyPurchases(list) {
     save.pearls = Math.max(0, (save.pearls || 0) + (p.pearls || 0)); pearls += p.pearls || 0;
     save.coins = Math.max(0, (save.coins || 0) + (p.coins || 0)); coins += p.coins || 0;
     if (p.passDays) { save.passUntil = Math.max(gameNow(), save.passUntil || 0) + p.passDays * 86400000; save.passDay = ''; days += p.passDays; }
+    const it = p.items && typeof p.items === 'object' ? p.items : null;      // от администрации: энергия, наживки, снасти
+    if (it) {
+      const e = Math.max(0, Math.min(1000, Math.round(+it.energy || 0)));
+      if (e) { updateEnergy(); save.energy += e; energy += e; }
+      if (it.inv && typeof it.inv === 'object') for (const id in it.inv) { const k = Math.max(0, Math.min(500, Math.round(+it.inv[id] || 0))); if (k && ITEM[id]) { save.inv[id] = (save.inv[id] || 0) + k; got.push(ITEM[id].icon + ' ' + escHtml(ITEM[id].name) + ' ×' + k); } }
+      if (Array.isArray(it.gear)) for (const id of it.gear) if (ITEM[id] && ITEM[id].type === 'gear') { save.gear[id] = true; got.push(ITEM[id].icon + ' ' + escHtml(ITEM[id].name)); }
+    }
   }
   if (!n) return 0;
   if (real && shopSrv.data) shopSrv.data.firstBuy = false; refreshX2();      // подарки и промокоды не отменяют «первая покупка ×2»
@@ -1342,6 +1349,9 @@ function applyPurchases(list) {
   if (pearls) lines.push('<span class="pearl"></span> ' + sign(pearls) + ' жемчуга');
   if (coins) lines.push('<i class="e e-coin"></i> ' + sign(coins) + ' монет');
   if (days) lines.push('<i class="e e-ticket"></i> Рыбацкий билет: +' + days + ' дней');
+  if (energy) lines.push('<i class="e e-energy"></i> +' + energy + ' энергии');
+  lines.push(...got);
+  if (got.length) refreshBagIfOpen();
   if (note && (gift || tq)) lines.push(escHtml(note));
   celebrate({ icon: cupSvg(), title: real ? 'Покупка получена' : gift ? 'Сообщение от администрации' : spq ? 'Особое задание выполнено' : refq ? 'Награда за приглашение' : tq ? 'Турнир' : 'Промокод активирован', lines });
   if ($('shopModal').classList.contains('show')) openShop();
@@ -2251,7 +2261,7 @@ const ITEMS = [
   { id: 'hook',     icon: '<i class="e e-hook"></i>', name: 'Крючок «Острый»',     cat: 'Снасти', cur: 'coin', price: 40, type: 'gear', desc: 'Пока надет: на подсечку на 0,3 с больше. Может сломаться. Не действует в турнирах' },
   { id: 'obed',     icon: '<i class="e e-obed"></i>', name: 'Обед',             cat: 'Энергия', cur: 'pearl', price: 30,  type: 'food', energy: 30, lim: 'p', desc: '+30 энергии' },
   { id: 'obed_c',   icon: '<i class="e e-obed"></i>', name: 'Обед',             cat: 'Энергия', cur: 'coin',  price: 300, type: 'food', energy: 30, lim: 'c', give: 'obed', desc: '+30 энергии' },
-  { id: 'perekus',  icon: '<i class="e e-perekus"></i>', name: 'Перекус',        cat: 'Энергия', cur: 'coin',  price: 0,   type: 'food', energy: 15, nosale: true, desc: '+15 энергии' },   // не продаётся: 2 за еженедельное задание, съесть можно самому
+  { id: 'perekus',  icon: '<i class="e e-perekus"></i>', name: 'Перекус',        cat: 'Энергия', cur: 'coin',  price: 0,   type: 'food', energy: 15, nosale: true, hide: true, desc: '+15 энергии' },   // не продаётся: 2 за еженедельное задание, съесть можно самому
   { id: 'perekus_gift', icon: '<i class="e e-perekus"></i>', name: 'Перекус от друга', cat: 'Энергия', cur: 'coin', price: 0, type: 'food', energy: 15, nosale: true, hide: true, desc: '+15 энергии' },   // подарок друга: можно съесть или передарить
   { id: 'pass7',    icon: '<i class="e e-ticket"></i>', name: 'Рыбацкий билет, 7 дней',  cat: 'Билет', cur: 'pearl', price: 100,  type: 'pass', days: 7,  desc: '7 дней: каждый день +30 энергии, по пачке хлеба, опарыша и мотыля и 1 прикормка «Хлебная» в рюкзак, монеты и опыт за улов ×1,25. Продлевает текущий билет' },
   { id: 'pass14',   icon: '<i class="e e-ticket"></i>', name: 'Рыбацкий билет, 14 дней', cat: 'Билет', cur: 'pearl', price: 180,  type: 'pass', days: 14, desc: '14 дней: каждый день +30 энергии, по пачке хлеба, опарыша и мотыля и 1 прикормка «Хлебная» в рюкзак, монеты и опыт за улов ×1,25. Продлевает текущий билет' },
@@ -4471,7 +4481,6 @@ function tourRenderCreate() {
       <label id="tfSplitL">Делёж фонда<select id="tfSplit">${opt([['all', 'Победитель всё'], ['top3', 'Топ-3: 75/20/5'], ['top5', 'Топ-5: 40/25/15/12/8']], 'top3')}</select></label></div>
     <div class="two"><label id="tfMaxL">Мест<input id="tfMax" type="number" min="${R.minPlayers}" max="${R.maxPlayers}" value="20"></label>
       <label>Доступ<select id="tfAccess">${opt([['open', 'Открытый'], ['code', 'По коду']])}</select></label></div>
-    <label>Вклад в призовой фонд, монет (по желанию)<input id="tfAdd" type="number" min="0" value="0"></label>
     <label class="chk"><input type="checkbox" id="tfPlay" checked> Участвую сам</label>
     <div class="tnote" id="tfSum"></div>
     </div><div class="tactions"><button class="tbtn" data-tdo="1">Создать</button><button class="tbtn gh" data-tback="1">Назад</button></div>`;
@@ -4490,19 +4499,19 @@ function tourRenderCreate() {
     if (!$('tfStart').value) $('tfStart').value = R.startIn.find(m => m > 0);
     $('tfSplitL').style.display = duel ? 'none' : ''; $('tfMaxL').style.display = duel ? 'none' : '';
     $('tfAccess').disabled = duel; if (duel) $('tfAccess').value = 'code';
-    const fee = +$('tfFee').value, add = Math.max(0, Math.round(+$('tfAdd').value || 0)), play = $('tfPlay').checked;
+    const fee = +$('tfFee').value, add = 0, play = $('tfPlay').checked;
     const total = R.createCost + add + (play ? fee : 0);
     $('tfSum').innerHTML = `С тебя: <b>${numSp(total)} <i class="e e-coin"></i></b> — создание ${R.createCost}${add ? ' + вклад ' + add : ''}${play && fee ? ' + твой взнос ' + fee : ''}. `
       + (dur <= R.shortMax ? 'В короткий турнир вступают только до старта. ' : 'Вступать можно до самого конца. ')
       + (fee ? `Игра берёт 5% взносов. Меньше ${duel ? 2 : R.minPlayers} участников — взносы вернутся. ` : '')
-      + 'Отменить можно только до старта, взносы и вклад вернутся.';
+      + 'Отменить можно только до старта, взносы вернутся.';
   };
   $('tForm').addEventListener('input', sync); $('tForm').addEventListener('change', sync); sync();
 }
 function tourCreate() {
   const b = { title: $('tfTitle').value, type: $('tfType').value, loc: $('tfLoc').value, fish: $('tfFish').value, target: +$('tfTarget').value, casts: +$('tfCasts').value,
     duration: +$('tfDur').value, startIn: +$('tfStart').value, fee: +$('tfFee').value, split: $('tfSplit').value, max: +$('tfMax').value,
-    access: $('tfAccess').value, add: Math.max(0, Math.round(+$('tfAdd').value || 0)), play: $('tfPlay').checked, duel: $('tfDuel').checked };
+    access: $('tfAccess').value, add: 0, play: $('tfPlay').checked, duel: $('tfDuel').checked };
   if (b.title.trim().length < 3) return toast(tourErr('no_title'));
   tourFetch('/api/tour/create', b).then(j => { toast('<i class="e e-trophy"></i> Турнир создан!'); checkPurchases(); tourPoll(); openTours({ page: 'table', id: j.id }); })
     .catch(e => toast(tourErr(e.message)));
