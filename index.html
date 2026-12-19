@@ -1100,6 +1100,8 @@ for (const D of DYN_LOCS) {
 }
 function locWait(L) { return !!(L && L.dyn && L.opensAt > gameNow()); }      // водоём ещё не открылся по дате
 const ALL_FISH = LOCS.flatMap(L => L.fish);
+// виды для счётчика «видов X/Y»: без водоёмов, которые ещё закрыты таймером (их рыба пока секрет)
+function shownFish() { return LOCS.filter(L => !L.dyn || !locWait(L)).flatMap(L => L.fish); }
 // водоём доступен: обычный — всегда; событие — только в свои даты (админу — заранее, для проверки)
 function evPhase(L) { const t = gameNow(); return t < L.event.from ? 'soon' : t < L.event.to ? 'on' : 'over'; }
 function locOn(L) { if (L && L.dyn) return !locWait(L) || meAdmin(); if (!L || !L.event) return !!L; const p = evPhase(L); return p === 'on' || (p === 'soon' && meAdmin()); }
@@ -1507,6 +1509,7 @@ const I18N_RX = [
   [/: ближе к (\d+(?:[.,]\d+)?) кг, чем на (\d+(?:[.,]\d+)?) кг/, ': within $2 kg of $1 kg'],
   [/(\d+) мс(?![а-я])/g, '$1 ms'],
   [/^ещё (.+)$/, '$1 left'],
+  [/^Здесь чаще клюют: (.+)$/, (m, x) => 'Bites more often here: ' + x.split(', ').map(n => I18N_EN[n] || n).join(', ')],
   [/^(\d+) дней подряд!$/, '$1 days in a row!'],
   [/^Дарить перекус можно с (\d+) уровня$/, 'You can gift snacks from level $1'],
   [/^Дарить можно с (\d+) уровня$/, 'Gifting unlocks at level $1'],
@@ -2050,6 +2053,8 @@ function startWaiting(msg) {
 const BAIT_JUNK = 0.005;   // с наживкой мусор почти не цепляется
 // какие виды этого водоёма берут наживку (для червя — все)
 function baitFish(bait) { return bait && bait.like ? FISH.filter(f => bait.like.includes(f.id)) : FISH; }
+// для водоёмов из админки описание наживки не знает их рыбу — пишем отдельной строкой, кто здесь клюёт чаще
+function hereLine(it) { if (!curLoc().dyn || !it || !Array.isArray(it.like)) return ''; const fs = FISH.filter(f => it.like.includes(f.id)); return fs.length ? `<span class="st">Здесь чаще клюют: ${fs.map(f => f.name).join(', ')}</span>` : ''; }
 function baitWorksHere(id) { return id === 'worm' || baitFish(ITEM[id]).length > 0; }
 function pickFish() {
   if (TEST_ONLY_LEGENDARY) { const L = FISH.filter(f => f.r === 'legendary'); return L[Math.floor(Math.random() * L.length)]; }
@@ -2806,7 +2811,7 @@ function openBaitPicker() {
     const st = it.id === 'worm' ? 'Бесконечно' : (total ? 'Хватит на ' + total + ' ' + plural(total, 'заброс', 'заброса', 'забросов') : '');
     const here = baitWorksHere(it.id);
     const bt = on ? '<button class="buy" disabled>На крючке ✓</button>' : !here ? '<button class="buy" disabled>Здесь не клюёт</button>' : `<button class="buy go" data-pick="${it.id}">Насадить</button>`;
-    return `<div class="row${on ? ' act' : ''}${here ? '' : ' lock'}"><div class="ic">${it.icon}</div><div class="tx"><b>${it.name.replace('Наживка ', '').replace(/[«»]/g, '')}</b><span>${it.desc}</span>${st ? `<span class="st">${st}</span>` : ''}</div>${bt}</div>`;
+    return `<div class="row${on ? ' act' : ''}${here ? '' : ' lock'}"><div class="ic">${it.icon}</div><div class="tx"><b>${it.name.replace('Наживка ', '').replace(/[«»]/g, '')}</b><span>${it.desc}</span>${hereLine(it)}${st ? `<span class="st">${st}</span>` : ''}</div>${bt}</div>`;
   }).join('') + (rows.length === 1 ? '<div class="empty">Другой наживки пока нет — купи в магазине <i class="e e-cart"></i></div>' : '');
   $('baitModal').classList.add('show');
 }
@@ -2939,7 +2944,7 @@ function openGbPicker() {
     if (on) { st = 'Действует ещё ' + fmtTime(save.gb.until - gameNow()) + (n ? ' · в рюкзаке ' + n : ''); bt = (n ? `<button class="buy go" data-gb="${it.id}">+${it.minutes} мин</button>` : '') + `<button class="buy off" data-gboff="1">Снять</button>`; }
     else if (paused) { st = 'На паузе, осталось ' + fmtTime(paused) + (n ? ' · в рюкзаке ' + n : ''); bt = `<button class="buy go" data-gb="${it.id}">Высыпать</button>`; }
     else bt = `<button class="buy go" data-gb="${it.id}">Высыпать</button>`;
-    return `<div class="row${on ? ' act' : ''}"><div class="ic">${it.icon}</div><div class="tx"><b>${it.name.replace('Прикормка ', '').replace(/[«»]/g, '')}</b><span>${it.desc}</span>${st ? `<span class="st">${st}</span>` : ''}</div><div class="btns">${bt}</div></div>`;
+    return `<div class="row${on ? ' act' : ''}"><div class="ic">${it.icon}</div><div class="tx"><b>${it.name.replace('Прикормка ', '').replace(/[«»]/g, '')}</b><span>${it.desc}</span>${hereLine(it)}${st ? `<span class="st">${st}</span>` : ''}</div><div class="btns">${bt}</div></div>`;
   }).join('') || '<div class="empty">Прикормки пока нет — купи в магазине <i class="e e-cart"></i></div>';
   $('gbModal').classList.add('show');
 }
@@ -3798,7 +3803,7 @@ function openProfile(fp) {
     ${medalsSection(fp)}
     <div class="psec">Отметки о водоёмах</div>
     <div class="pstamps">${stamps}</div>
-    <div class="pstats">${row('Поймано рыб', numSp(st.fish || 0))}${row('Забросов', numSp(S.casts || 0))}${row('Видов рыб', species + '/' + ALL_FISH.length)}${row('Точных забросов', numSp(st.perfect || 0))}${row('Лучшая серия', st.streak || 0)}${row('Заработано монет', numSp(st.earned || 0))}${row('Выловлено мусора', numSp(st.junk || 0))}${refsRow(fp)}</div>
+    <div class="pstats">${row('Поймано рыб', numSp(st.fish || 0))}${row('Забросов', numSp(S.casts || 0))}${row('Видов рыб', species + '/' + shownFish().length)}${row('Точных забросов', numSp(st.perfect || 0))}${row('Лучшая серия', st.streak || 0)}${row('Заработано монет', numSp(st.earned || 0))}${row('Выловлено мусора', numSp(st.junk || 0))}${refsRow(fp)}</div>
     <div class="pfoot"><span>№ ${id}</span><span class="psign" translate="no">${name}</span></div>`;
   $('profPhoto').onclick = fp ? null : openAvaPicker;
   $('profAva').style.display = $('profShare').style.display = fp ? 'none' : '';
@@ -4004,7 +4009,7 @@ async function drawBrag(d) {
   c.setLineDash([12, 8]); c.strokeStyle = '#C9A96B'; c.lineWidth = 3; c.beginPath(); c.moveTo(px + 30, py + 742); c.lineTo(px + pw - 30, py + 742); c.stroke(); c.setLineDash([]);
   const st = save.st || {}, species = ALL_FISH.filter(x => save.caught[x.id]).length;
   const tro = ALL_FISH.filter(x => x.trophy && save.caught[x.id] && save.caught[x.id].best >= x.trophy).length;
-  const cols = [[numSp(st.fish || 0), 'рыб поймано'], [String(tro), 'трофеев'], [species + '/' + ALL_FISH.length, 'видов']];
+  const cols = [[numSp(st.fish || 0), 'рыб поймано'], [String(tro), 'трофеев'], [species + '/' + shownFish().length, 'видов']];
   cols.forEach((col, i) => { const x = px + pw * (i * 2 + 1) / 6;
     c.fillStyle = '#3B2A14'; c.font = '800 36px -apple-system, "Segoe UI", Roboto, Arial, sans-serif'; c.fillText(col[0], x, py + 796);
     c.fillStyle = '#7A6040'; c.font = '500 22px -apple-system, "Segoe UI", Roboto, Arial, sans-serif'; c.fillText(bragTx(col[1]), x, py + 828); });
@@ -4621,7 +4626,7 @@ function tourRenderCreate() {
     const fishOk = ['heaviest', 'count', 'total', 'closest', 'trophy', 'top3', 'smallest'].includes(type);
     $('tfHint').textContent = TOUR_HINT[type];
     $('tfFishL').style.display = fishOk ? '' : 'none';
-    const pool = loc === 'any' ? ALL_FISH : (LOCS.find(L => L.id === loc) || LOCS[0]).fish;
+    const pool = loc === 'any' ? [...new Map(LOCS.filter(L => !L.dyn || !locWait(L)).flatMap(L => L.fish).map(f => [f.id, f])).values()] : (LOCS.find(L => L.id === loc) || LOCS[0]).fish;   // без закрытых по таймеру водоёмов и без повторов
     const cur = $('tfFish').value;
     $('tfFish').innerHTML = '<option value="">Любая</option>' + pool.filter(f => type !== 'trophy' || f.trophy).map(f => `<option value="${f.id}"${f.id === cur ? ' selected' : ''}>${f.name}</option>`).join('');
     $('tfTargetL').style.display = type === 'closest' ? '' : 'none';
