@@ -1263,6 +1263,26 @@ function srvFetch(path, body, timeoutMs = 8000) {
     .then(r => r.json().catch(() => ({})).then(j => ({ status: r.status, j })))
     .finally(() => clearTimeout(t));
 }
+// Журнал улова: каждая поимка, сход и пропуск поклёвки уходят на сервер пачками (для админки и проверки).
+const catchQ = [];
+let catchTimer = 0;
+function catchLog(kind, f, w) {
+  if (!SRV_ON || !f) return;
+  const gb = gbActive();
+  catchQ.push({ t: Date.now(), k: kind, loc: CUR_LOC, f: f.id, w: Math.round((w || 0) * 1000) / 1000, b: lastBaitId, gb: gb ? gb.id : '', p: perfect ? 1 : 0 });
+  if (catchQ.length > 200) catchQ.splice(0, catchQ.length - 200);
+  if (catchQ.length >= 15) catchFlush(); else if (!catchTimer) catchTimer = setTimeout(catchFlush, 20000);
+}
+function catchFlush(beacon) {
+  clearTimeout(catchTimer); catchTimer = 0;
+  if (!srv.on || !catchQ.length) return;
+  const items = catchQ.splice(0, 50), now = Date.now();
+  const body = { items: items.map(x => Object.assign({}, x, { ago: Math.max(0, now - x.t), t: undefined })) };
+  if (beacon) { try { fetch('/api/catch-log', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + srv.token }, body: JSON.stringify(body) }); } catch (e) {} return; }
+  srvFetch('/api/catch-log', body).then(({ status }) => { if (status >= 500 || status === 429) catchQ.unshift(...items); if (catchQ.length) catchTimer = setTimeout(catchFlush, 20000); })
+    .catch(() => { catchQ.unshift(...items); catchTimer = setTimeout(catchFlush, 60000); });
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') catchFlush(true); });
 function srvGuard(g) { if (g) srv.guard = { cooldownUntil: g.cooldownUntil || 0, challenge: g.challenge || null }; }
 // Вход. Возвращает серверную копию сохранения (или null), никогда не ломает запуск игры.
 function srvAuth() {
@@ -2064,7 +2084,7 @@ function pickFish() {
   if (TEST_ONLY_LEGENDARY) { const L = FISH.filter(f => f.r === 'legendary'); return L[Math.floor(Math.random() * L.length)]; }
   let bait = consumeBait();
   if (bait && !baitFish(bait).length) bait = null;          // на этом водоёме на неё никто не клюёт — как на червя
-  lastCastBait = !!bait;
+  lastCastBait = !!bait; lastBaitId = bait ? bait.id : 'worm';
   castHeavy = false;
   if (Math.random() < (bait ? baitJunk() : JUNK_CHANCE)) return JUNK_LIST[Math.floor(Math.random() * JUNK_LIST.length)];
   // Редкость выпадает одинаково для любой наживки (как на червя) — наживка не может сделать улов «весь легендарный».
@@ -2236,6 +2256,7 @@ function coinsFor(f, w) {
 
 /* --- 5. Результат --- */
 function escaped(msg) {
+  if (current && (state === 'reel' || state === 'bite')) catchLog(state === 'reel' ? 'escape' : 'miss', current, 0);
   if (state === 'reel') gearWear();
   state = 'result'; reelHum(false); sfx('escape');
   qEvent('escape');
@@ -2272,6 +2293,7 @@ function caught() {
   const isNew = isFish && !prev;
   const isRecord = isFish && prev && w > prev.best;
   if (isFish) save.caught[f.id] = { count: (prev ? prev.count : 0) + 1, best: Math.max(w, prev ? prev.best : 0) };
+  catchLog(isFish ? 'catch' : 'junk', f, w);
   save.coins = Math.round((save.coins + reward) * 100) / 100;
   if (f.r === 'rare' || f.r === 'epic' || f.r === 'legendary') save.sinceRare = 0; else save.sinceRare++;
   persist();
@@ -2966,7 +2988,7 @@ function pickBait(id) {
 }
 
 /* --- влияние на рыбалку --- */
-let castHeavy = false, lastCastBait = false;
+let castHeavy = false, lastCastBait = false, lastBaitId = 'worm';
 function consumeBait() {
   const b = baitActive();
   if (!b) return null;
