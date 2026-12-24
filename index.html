@@ -1751,10 +1751,9 @@ function openSnd() {
 }
 
 /* ================= Удочки и поплавки: облик и бонусы =================
-   Рукоять с катушкой — картинка (rods/hand_<id>.webp), хлыст с кольцами рисуется и гнётся при вываживании.
+   Удочка целиком — картинка (rods/full_<id>.webp), верх гнётся при вываживании.
    Бонусы удочек не действуют в турнирах (как леска и крючок). Поплавки — только внешний вид. */
 const FLOATS = {"classic": "<svg viewBox=\"0 0 34 64\" width=\"34\" height=\"64\"><defs> <linearGradient id=\"fg1\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#FF5A47\"/><stop offset=\".55\" stop-color=\"#E8261C\"/><stop offset=\"1\" stop-color=\"#A3140C\"/></linearGradient> <linearGradient id=\"fw1\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#FFFFFF\"/><stop offset=\".6\" stop-color=\"#ECEFF3\"/><stop offset=\"1\" stop-color=\"#B9C2CC\"/></linearGradient> <clipPath id=\"fc1\"><path d=\"M6 38C6 26 11 19 17 19S28 26 28 38C28 49 22 57 17 61 12 57 6 49 6 38Z\"/></clipPath></defs> <rect x=\"15.2\" y=\"1\" width=\"3.6\" height=\"20\" rx=\"1.8\" fill=\"#FFD23C\" stroke=\"#7A1A10\" stroke-width=\"1.2\"/><rect x=\"15.2\" y=\"1\" width=\"3.6\" height=\"7\" rx=\"1.8\" fill=\"#E8261C\" stroke=\"#7A1A10\" stroke-width=\"1.2\"/> <path d=\"M6 38C6 26 11 19 17 19S28 26 28 38C28 49 22 57 17 61 12 57 6 49 6 38Z\" fill=\"url(#fw1)\"/> <path d=\"M6 38C6 26 11 19 17 19S28 26 28 38Z\" fill=\"url(#fg1)\"/> <g clip-path=\"url(#fc1)\"><rect x=\"0\" y=\"45\" width=\"34\" height=\"20\" fill=\"#2F6E9E\" opacity=\".55\"/></g> <path d=\"M6 38C6 26 11 19 17 19S28 26 28 38C28 49 22 57 17 61 12 57 6 49 6 38Z\" fill=\"none\" stroke=\"#6E150D\" stroke-width=\"1.5\"/> <path d=\"M6 38H28\" stroke=\"#6E150D\" stroke-width=\"1.2\"/> <path d=\"M10.5 34c0-5 2-9 5-11\" stroke=\"#fff\" stroke-width=\"2.4\" fill=\"none\" opacity=\".75\" stroke-linecap=\"round\"/></svg>", "pero": "<svg viewBox=\"0 0 34 64\" width=\"34\" height=\"64\"><defs> <linearGradient id=\"pq\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#FBF6EA\"/><stop offset=\".35\" stop-color=\"#F1E8D2\"/><stop offset=\".75\" stop-color=\"#CDBE9C\"/><stop offset=\"1\" stop-color=\"#9C8C6A\"/></linearGradient> <linearGradient id=\"pr\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#FF7A3D\"/><stop offset=\".5\" stop-color=\"#FF4A12\"/><stop offset=\"1\" stop-color=\"#B82E05\"/></linearGradient> <clipPath id=\"pc\"><path d=\"M17 2.5C18.6 5 19.6 9 20 14 20.5 22 20.6 32 20.3 42 20 49 19 55 17 59.5 15 55 14 49 13.7 42 13.4 32 13.5 22 14 14 14.4 9 15.4 5 17 2.5Z\"/></clipPath></defs> <path d=\"M17 59v3.2\" stroke=\"#6E747C\" stroke-width=\"1.1\"/><ellipse cx=\"17\" cy=\"62.4\" rx=\"1.5\" ry=\"1.2\" fill=\"none\" stroke=\"#6E747C\" stroke-width=\"1\"/> <path d=\"M17 2.5C18.6 5 19.6 9 20 14 20.5 22 20.6 32 20.3 42 20 49 19 55 17 59.5 15 55 14 49 13.7 42 13.4 32 13.5 22 14 14 14.4 9 15.4 5 17 2.5Z\" fill=\"url(#pq)\"/> <g clip-path=\"url(#pc)\"> <rect x=\"0\" y=\"0\" width=\"34\" height=\"15\" fill=\"url(#pr)\"/><rect x=\"0\" y=\"15\" width=\"34\" height=\"2.2\" fill=\"#1C1C1C\"/><rect x=\"0\" y=\"9\" width=\"34\" height=\"1\" fill=\"#FFD9C8\" opacity=\".55\"/> <path d=\"M16.4 19V56\" stroke=\"#B9A57C\" stroke-width=\".7\" opacity=\".7\"/><path d=\"M18 21V54\" stroke=\"#fff\" stroke-width=\".5\" opacity=\".5\"/> <g stroke=\"#A8946A\" stroke-width=\".45\" opacity=\".45\"><path d=\"M14 24h6M14 30h6.4M14 36h6.5M14 42h6.4M14.3 48h5.6\"/></g> <rect x=\"0\" y=\"45\" width=\"34\" height=\"20\" fill=\"#2F6E9E\" opacity=\".5\"/></g> <path d=\"M17 2.5C18.6 5 19.6 9 20 14 20.5 22 20.6 32 20.3 42 20 49 19 55 17 59.5 15 55 14 49 13.7 42 13.4 32 13.5 22 14 14 14.4 9 15.4 5 17 2.5Z\" fill=\"none\" stroke=\"#5A4A2A\" stroke-width=\"1.1\"/> <path d=\"M15.2 8c-.5 4-.6 9-.5 14M15 26c-.1 8 0 14 .2 18\" stroke=\"#fff\" stroke-width=\"1.1\" fill=\"none\" opacity=\".85\" stroke-linecap=\"round\"/></svg>", "cork": "<svg viewBox=\"0 0 34 64\" width=\"34\" height=\"64\"><defs> <radialGradient id=\"fg3\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#E9C48A\"/><stop offset=\".6\" stop-color=\"#C8955A\"/><stop offset=\"1\" stop-color=\"#8E5F2E\"/></radialGradient> <clipPath id=\"fc3\"><circle cx=\"17\" cy=\"42\" r=\"11\"/></clipPath></defs> <path d=\"M17 1V58\" stroke=\"#6B4A22\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><path d=\"M17 1V58\" stroke=\"#B88A4E\" stroke-width=\"1.6\" stroke-linecap=\"round\"/> <rect x=\"14.8\" y=\"1\" width=\"4.4\" height=\"9\" rx=\"2.2\" fill=\"#FFD23C\" stroke=\"#5A3A1A\" stroke-width=\"1.1\"/> <circle cx=\"17\" cy=\"42\" r=\"11\" fill=\"url(#fg3)\"/> <path d=\"M6 40.5A11 11 0 0 1 28 40.5Z\" fill=\"#E8261C\" opacity=\".92\"/><path d=\"M6.2 40.5H27.8\" stroke=\"#5A2A10\" stroke-width=\"1\"/> <g fill=\"#7A4E22\" opacity=\".55\"><circle cx=\"12\" cy=\"46\" r=\".9\"/><circle cx=\"20\" cy=\"49\" r=\".8\"/><circle cx=\"23\" cy=\"44\" r=\".7\"/><circle cx=\"15\" cy=\"51\" r=\".7\"/><circle cx=\"10\" cy=\"43\" r=\".6\"/></g> <g clip-path=\"url(#fc3)\"><rect x=\"0\" y=\"45\" width=\"34\" height=\"20\" fill=\"#2F6E9E\" opacity=\".5\"/></g> <circle cx=\"17\" cy=\"42\" r=\"11\" fill=\"none\" stroke=\"#5A3A1A\" stroke-width=\"1.5\"/> <path d=\"M10 37c1-3 3.5-5 6.5-5.5\" stroke=\"#fff\" stroke-width=\"2.2\" fill=\"none\" opacity=\".6\" stroke-linecap=\"round\"/></svg>", "sport": "<svg viewBox=\"0 0 34 64\" width=\"34\" height=\"64\"><defs> <linearGradient id=\"fg5\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#FFB34A\"/><stop offset=\".55\" stop-color=\"#FF8A00\"/><stop offset=\"1\" stop-color=\"#B85A00\"/></linearGradient> <linearGradient id=\"fk5\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#4A4F58\"/><stop offset=\".6\" stop-color=\"#23262C\"/><stop offset=\"1\" stop-color=\"#0B0C0F\"/></linearGradient> <clipPath id=\"fc5\"><path d=\"M17 17C21 21 23 31 22.5 41 22 51 19.5 57 17 62 14.5 57 12 51 11.5 41 11 31 13 21 17 17Z\"/></clipPath></defs> <rect x=\"15.6\" y=\"0.5\" width=\"2.8\" height=\"18\" rx=\"1.4\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1\"/> <g fill=\"#FF8A00\"><rect x=\"15.6\" y=\"0.5\" width=\"2.8\" height=\"4\" rx=\"1.4\"/><rect x=\"15.6\" y=\"8\" width=\"2.8\" height=\"3.4\"/></g><g fill=\"#1A1A1A\"><rect x=\"15.6\" y=\"4.5\" width=\"2.8\" height=\"3.5\"/><rect x=\"15.6\" y=\"11.4\" width=\"2.8\" height=\"3\"/></g> <path d=\"M17 17C21 21 23 31 22.5 41 22 51 19.5 57 17 62 14.5 57 12 51 11.5 41 11 31 13 21 17 17Z\" fill=\"url(#fk5)\"/> <path d=\"M17 17C21 21 23 31 22.8 37H11.2C11 31 13 21 17 17Z\" fill=\"url(#fg5)\"/> <path d=\"M11.3 37H22.7\" stroke=\"#fff\" stroke-width=\"1.4\"/> <g clip-path=\"url(#fc5)\"><rect x=\"0\" y=\"45\" width=\"34\" height=\"20\" fill=\"#2F6E9E\" opacity=\".5\"/></g> <path d=\"M17 17C21 21 23 31 22.5 41 22 51 19.5 57 17 62 14.5 57 12 51 11.5 41 11 31 13 21 17 17Z\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.4\"/> <path d=\"M13.8 33c0-4 .9-8 2.6-11\" stroke=\"#fff\" stroke-width=\"1.8\" fill=\"none\" opacity=\".7\" stroke-linecap=\"round\"/></svg>", "glow": "<svg viewBox=\"0 0 34 64\" width=\"34\" height=\"64\" style=\"overflow:visible\"><defs> <linearGradient id=\"fg4\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#3B4B66\"/><stop offset=\".55\" stop-color=\"#1E2A40\"/><stop offset=\"1\" stop-color=\"#0E1524\"/></linearGradient> <radialGradient id=\"gl4\"><stop offset=\"0\" stop-color=\"#B8FF5A\" stop-opacity=\".95\"/><stop offset=\".4\" stop-color=\"#7CFF3A\" stop-opacity=\".45\"/><stop offset=\"1\" stop-color=\"#7CFF3A\" stop-opacity=\"0\"/></radialGradient> <clipPath id=\"fc4\"><path d=\"M9 34C9 26 13 21 17 21S25 26 25 34C25 46 21 55 17 61 13 55 9 46 9 34Z\"/></clipPath></defs> <circle class=\"glowHalo\" cx=\"17\" cy=\"10\" r=\"13\" fill=\"url(#gl4)\"/> <rect x=\"14.6\" y=\"1\" width=\"4.8\" height=\"21\" rx=\"2.4\" fill=\"#D6FF7A\" stroke=\"#2D5A10\" stroke-width=\"1\"/><rect x=\"16\" y=\"2.5\" width=\"1.6\" height=\"17\" rx=\".8\" fill=\"#fff\" opacity=\".85\"/> <path d=\"M9 34C9 26 13 21 17 21S25 26 25 34C25 46 21 55 17 61 13 55 9 46 9 34Z\" fill=\"url(#fg4)\"/> <path d=\"M9.4 31H24.6\" stroke=\"#7CFF3A\" stroke-width=\"1.6\" opacity=\".9\"/> <g clip-path=\"url(#fc4)\"><rect x=\"0\" y=\"45\" width=\"34\" height=\"20\" fill=\"#2F6E9E\" opacity=\".45\"/></g> <path d=\"M9 34C9 26 13 21 17 21S25 26 25 34C25 46 21 55 17 61 13 55 9 46 9 34Z\" fill=\"none\" stroke=\"#070B14\" stroke-width=\"1.5\"/> <path d=\"M12.3 32c0-3.6 1.3-6.6 3.4-8\" stroke=\"#9FB2D6\" stroke-width=\"1.8\" fill=\"none\" opacity=\".7\" stroke-linecap=\"round\"/> <style>.glowHalo{animation:glowp 1.4s ease-in-out infinite;transform-origin:17px 10px}@keyframes glowp{50%{opacity:.55;transform:scale(.8)}}</style></svg>", "gold": "<svg viewBox=\"0 0 34 64\" width=\"34\" height=\"64\" style=\"overflow:visible\"><defs> <linearGradient id=\"fg6\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#FFF1A8\"/><stop offset=\".35\" stop-color=\"#FFD23C\"/><stop offset=\".7\" stop-color=\"#D99A0A\"/><stop offset=\"1\" stop-color=\"#8A5A00\"/></linearGradient> <clipPath id=\"fc6\"><path d=\"M6 38C6 26 11 19 17 19S28 26 28 38C28 49 22 57 17 61 12 57 6 49 6 38Z\"/></clipPath></defs> <rect x=\"15.2\" y=\"1\" width=\"3.6\" height=\"20\" rx=\"1.8\" fill=\"url(#fg6)\" stroke=\"#6A4200\" stroke-width=\"1.1\"/> <path d=\"M17 -2l1.6 3.4 3.6.4-2.7 2.4.8 3.6L17 6l-3.3 1.8.8-3.6-2.7-2.4 3.6-.4Z\" fill=\"#FFF6C8\" stroke=\"#8A5A00\" stroke-width=\".8\"/> <path d=\"M6 38C6 26 11 19 17 19S28 26 28 38C28 49 22 57 17 61 12 57 6 49 6 38Z\" fill=\"url(#fg6)\"/> <path d=\"M6.4 35H27.6M6.6 41H27.4\" stroke=\"#8A5A00\" stroke-width=\"1\" opacity=\".7\"/> <path d=\"M17 24.5l1.3 2.7 3 .4-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.4Z\" fill=\"#FFF6C8\" stroke=\"#8A5A00\" stroke-width=\".6\"/> <g clip-path=\"url(#fc6)\"><rect x=\"0\" y=\"45\" width=\"34\" height=\"20\" fill=\"#2F6E9E\" opacity=\".5\"/></g> <path d=\"M6 38C6 26 11 19 17 19S28 26 28 38C28 49 22 57 17 61 12 57 6 49 6 38Z\" fill=\"none\" stroke=\"#6A4200\" stroke-width=\"1.5\"/> <path d=\"M10.5 34c0-5 2-9 5-11\" stroke=\"#fff\" stroke-width=\"2.4\" fill=\"none\" opacity=\".85\" stroke-linecap=\"round\"/> <circle class=\"spark\" cx=\"25\" cy=\"26\" r=\"1.4\" fill=\"#fff\"/><style>.spark{animation:sp 2s ease-in-out infinite}@keyframes sp{0%,70%,100%{opacity:0}80%{opacity:1}}</style></svg>"};
-const ROD_IMG = {"novice": {"off": [538, 537], "butt": [915, 890], "top": [655, 545], "w": 45, "size": [410, 388]}, "river": {"off": [416, 478], "butt": [935, 915], "top": [562, 500], "w": 34, "size": [545, 468]}, "water": {"off": [507, 543], "butt": [925, 905], "top": [618, 556], "w": 32, "size": [437, 404]}, "neptun": {"off": [437, 492], "butt": [942, 925], "top": [598, 498], "w": 51, "size": [524, 469]}, "rune": {"off": [430, 482], "butt": [942, 918], "top": [590, 490], "w": 46, "size": [533, 481]}, "gold": {"off": [436, 518], "butt": [955, 905], "top": [608, 545], "w": 50, "size": [539, 443]}};
 const RODS = {
   novice: { name: 'Удочка новичка', a: '#F0CC86', b: '#A8743A', edge: '#4A2E12', hl: '#FFF1CC', nodes: true, wrap: '#C9A46A', wrapE: '#5A3A14', ring: 'wire', ringC: '#8A8F96', tip: '#7A5228', fx: {} },
   river: { name: 'Речная классика', a: '#5D7590', b: '#1E2A38', edge: '#0A0F16', hl: '#C8D8EA', wrap: '#1E2A38', wrapE: '#000', band: '#D9A21E', ring: 'metal', ringC: '#E2E8EE', tip: '#C8D8EA', fx: { esc: 0.15, hook: 0.15 } },
@@ -1825,7 +1824,7 @@ function wrapRod() {
 // комель и кончик удочки в прямом положении — по видимой части сцены
 function rodBase() {
   const v = visRange(), H = v.bottom - v.top, W = v.right - v.left;
-  const butt = [Math.min(418, v.right + 18), Math.min(560, v.bottom - H * 0.04)];
+  const butt = [Math.min(380, v.right - 52), Math.min(560, v.bottom - H * 0.03)];
   const tip = [v.left + W * 0.75, Math.max(90, v.top + H * 0.128)];
   return { butt, tip };
 }
@@ -1833,63 +1832,84 @@ let _rodGeo = null;
 function rodGeo() {
   const { butt, tip } = rodBase();
   const dx = tip[0] - butt[0], dy = tip[1] - butt[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
-  const th = rod.a * 4 * Math.PI / 180;                        // угол изгиба: rod.a от пружины, ×4 — сам изгиб
-  const k = 1 - 0.1 * Math.min(1, Math.abs(rod.a * 4) / 30);    // согнутая удочка чуть «короче» по прямой
-  const ex = butt[0] + (dx * Math.cos(th) - dy * Math.sin(th)) * k, ey = butt[1] + (dx * Math.sin(th) + dy * Math.cos(th)) * k;
-  const cx = butt[0] + ux * L * 0.55, cy = butt[1] + uy * L * 0.55; // комель держит направление — середина и кончик гнутся
-  return { butt, L, c: [cx, cy], e: [ex, ey] };
+  const phi = rod.a * 1.4 * Math.PI / 180;                      // качается вся удочка вместе с рукоятью
+  const th = rod.a * 2.8 * Math.PI / 180;                       // а хлыст сверху ещё и гнётся
+  const d = [ux * Math.cos(phi) - uy * Math.sin(phi), ux * Math.sin(phi) + uy * Math.cos(phi)];
+  const Lh = 0.4 * L, LB = L - Lh, S = [butt[0] + d[0] * Lh, butt[1] + d[1] * Lh];
+  const k = 1 - 0.1 * Math.min(1, Math.abs(rod.a * 2.8) / 20);
+  const e = [S[0] + (d[0] * Math.cos(th) - d[1] * Math.sin(th)) * LB * k, S[1] + (d[0] * Math.sin(th) + d[1] * Math.cos(th)) * LB * k];
+  return { butt, L, Lh, d, S, c: [S[0] + d[0] * LB * 0.5, S[1] + d[1] * LB * 0.5], e };
 }
 function rodTip() { const g = _rodGeo || rodGeo(); return g.e; }
+const ROD_FULL = {"novice": {"size": [821, 819], "cl": [[776.0, 777.0], [651.0, 612.0], [571.0, 492.0], [471.0, 372.0], [371.0, 277.0], [281.0, 192.0], [191.0, 124.0], [111.0, 72.0], [11.0, 12.0]], "bend": [471.0, 372.0], "guides": [[333.0, 316.0], [171.0, 152.0]], "tip": [11.0, 11.0], "spool": [523.0, 560.0], "line": "#EADBB8", "off": [129, 108]}, "river": {"size": [882, 858], "cl": [[829.0, 820.0], [719.0, 670.0], [639.0, 590.0], [559.0, 470.0], [479.0, 380.0], [389.0, 290.0], [299.0, 210.0], [209.0, 130.0], [119.0, 70.0], [19.0, 18.0]], "bend": [479.0, 380.0], "guides": [[297.0, 286.0], [153.0, 138.0]], "tip": [18.0, 27.0], "spool": [467.0, 496.0], "line": "#C4ECE6", "off": [81, 90]}, "water": {"size": [836, 867], "cl": [[800.0, 833.0], [690.0, 668.0], [570.0, 528.0], [500.0, 458.0], [420.0, 358.0], [340.0, 278.0], [270.0, 198.0], [170.0, 118.0], [90.0, 58.0], [15.0, 18.0]], "bend": [490.0, 448.0], "guides": [[317.0, 321.0], [156.0, 145.0]], "tip": [14.0, 21.0], "spool": [596.0, 538.0], "line": "#5FE0D6", "off": [110, 82]}, "neptun": {"size": [911, 909], "cl": [[893.0, 886.0], [828.0, 826.0], [708.0, 666.0], [598.0, 526.0], [528.0, 426.0], [448.0, 356.0], [368.0, 276.0], [278.0, 206.0], [198.0, 146.0], [113.0, 96.0], [28.0, 34.0]], "bend": [528.0, 426.0], "guides": [[368.0, 370.0], [231.0, 213.0]], "tip": [76.0, 88.0], "spool": [518.0, 568.0], "line": "#8FEAFF", "off": [52, 54]}, "rune": {"size": [912, 911], "cl": [[887.0, 881.0], [827.0, 826.0], [707.0, 666.0], [597.0, 526.0], [527.0, 426.0], [447.0, 356.0], [367.0, 276.0], [277.0, 206.0], [197.0, 146.0], [107.0, 86.0], [32.0, 38.0]], "bend": [527.0, 426.0], "guides": [[355.0, 365.0], [212.0, 208.0]], "tip": [65.0, 94.0], "spool": [512.0, 558.0], "line": "#8FEAFF", "off": [53, 54]}, "gold": {"size": [894, 878], "cl": [[857.0, 835.0], [777.0, 745.0], [677.0, 605.0], [557.0, 475.0], [477.0, 385.0], [397.0, 305.0], [337.0, 245.0], [237.0, 155.0], [177.0, 115.0], [77.0, 45.0], [9.0, 10.0]], "bend": [497.0, 405.0], "guides": [[335.0, 325.0], [175.0, 162.0]], "tip": [21.0, 42.0], "spool": [629.0, 515.0], "line": "#E8C677", "off": [83, 85]}};
+// Удочка целиком — картинка Маргариты. Хлыст выше «bend» режем на полоски поперёк и поворачиваем каждую чуть больше предыдущей — так нарисованная удочка гнётся.
+const ROD_N = 9;
+function rodFullPrep(F) {
+  if (F._j) return F;
+  const cl = F.cl, seg = [], acc = [0];
+  for (let i = 1; i < cl.length; i++) acc.push(acc[i - 1] + Math.hypot(cl[i][0] - cl[i - 1][0], cl[i][1] - cl[i - 1][1]));
+  const at = s => { s = Math.max(0, Math.min(acc[acc.length - 1], s)); let i = 1; while (i < acc.length - 1 && acc[i] < s) i++; const k = (s - acc[i - 1]) / ((acc[i] - acc[i - 1]) || 1), a = cl[i - 1], b = cl[i]; const t = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(t[0], t[1]) || 1; return { p: [a[0] + t[0] * k, a[1] + t[1] * k], t: [t[0] / l, t[1] / l] }; };
+  const proj = q => { let best = 0, bd = 1e9; for (let s = 0; s <= acc[acc.length - 1]; s += 2) { const r = at(s), d = Math.hypot(r.p[0] - q[0], r.p[1] - q[1]); if (d < bd) { bd = d; best = s; } } return best; };
+  const s0 = proj(F.bend), s1 = acc[acc.length - 1];
+  F._j = []; for (let k = 0; k < ROD_N; k++) F._j.push(at(s0 + (s1 - s0) * k / ROD_N));
+  F._js = F._j.map((_, k) => s0 + (s1 - s0) * k / ROD_N);
+  const strip = q => { const s = proj(q); let m = 0; for (let k = 0; k < ROD_N; k++) if (s >= F._js[k]) m = k + 1; return m; };
+  F._gs = F.guides.map(strip); F._ts = strip(F.tip);
+  return F;
+}
+function rodFullBuild(host, id, F) {
+  const W = 170, f = q => q[0].toFixed(1) + ',' + q[1].toFixed(1), J = F._j;
+  const P = (o, t, n, a, b) => [o[0] + t[0] * a + n[0] * b, o[1] + t[1] * a + n[1] * b];
+  let defs = '';
+  for (let k = 0; k <= ROD_N; k++) {
+    let poly;
+    if (k === 0) { const j = J[0], t = j.t, n = [-t[1], t[0]]; poly = [P(j.p, t, n, 0, 2000), P(j.p, t, n, 0, -2000), P(j.p, t, n, -3000, -2000), P(j.p, t, n, -3000, 2000)]; }
+    else {
+      const a = J[k - 1], ta = a.t, na = [-ta[1], ta[0]];
+      if (k < ROD_N) { const b = J[k], tb = b.t, nb = [-tb[1], tb[0]]; poly = [P(a.p, ta, na, -1.5, W), P(a.p, ta, na, -1.5, -W), P(b.p, tb, nb, 0, -W), P(b.p, tb, nb, 0, W)]; }
+      else poly = [P(a.p, ta, na, -1.5, W), P(a.p, ta, na, -1.5, -W), P(a.p, ta, na, 600, -W), P(a.p, ta, na, 600, W)];
+    }
+    defs += `<clipPath id="rc_${id}_${k}" clipPathUnits="userSpaceOnUse"><polygon points="${poly.map(f).join(' ')}"/></clipPath>`;
+  }
+  const img = k => `<image href="rods/full_${id}.webp" width="${F.size[0]}" height="${F.size[1]}" clip-path="url(#rc_${id}_${k})"/>`;
+  let body = '', close = '';
+  for (let k = 1; k <= ROD_N; k++) { body += `<g>${img(k)}`; close += '</g>'; }
+  host.innerHTML = `<defs>${defs}</defs><g>${img(0)}${body}${close}</g>`;
+  const base = host.children[1], gs = []; let g = base;
+  for (let k = 1; k <= ROD_N; k++) { g = g.querySelector(':scope > g'); gs.push(g); }
+  host._rid = id; host._el = { base, gs };
+}
 function drawRod() {
   const host = $('rodDyn'); if (!host) return;
   const G0 = rodGeo(); if (!(G0.L > 1) || !isFinite(G0.e[0]) || !isFinite(G0.e[1])) { _rodGeo = null; return; }
   _rodGeo = G0;
-  const id = rodId(), R = RODS[id], M = ROD_IMG[id];
-  if (host._rid !== id || !host._el) {
-    host.innerHTML = `<g></g><g><image href="rods/hand_${id}.webp" x="${M.off[0]}" y="${M.off[1]}" width="${M.size[0]}" height="${M.size[1]}"/></g><g></g>`;
-    host._rid = id; host._el = [...host.children];
+  const id = rodId(), F = rodFullPrep(ROD_FULL[id] || ROD_FULL.novice);
+  if (host._rid !== id || !host._el || !host._el.gs) rodFullBuild(host, id, F);
+  const { base, gs } = host._el, J = F._j;
+  // рукоять: комель картинки → комель на экране, кончик картинки → кончик удочки (вся удочка повёрнута на phi)
+  const { tip } = rodBase(), b = G0.butt, phi = rod.a * 1.4 * Math.PI / 180;
+  const vx = tip[0] - b[0], vy = tip[1] - b[1], sx = vx * Math.cos(phi) - vy * Math.sin(phi), sy = vx * Math.sin(phi) + vy * Math.cos(phi);
+  const ib = F.cl[0], ix = F.tip[0] - ib[0], iy = F.tip[1] - ib[1];
+  const s = Math.hypot(sx, sy) / Math.hypot(ix, iy), ang = Math.atan2(sy, sx) - Math.atan2(iy, ix);
+  const tr = `translate(${b[0].toFixed(1)},${b[1].toFixed(1)}) rotate(${(ang * 180 / Math.PI).toFixed(2)}) scale(${s.toFixed(4)}) translate(${-ib[0]},${-ib[1]})`;
+  if (base._tr !== tr) { base.setAttribute('transform', tr); base._tr = tr; }
+  // изгиб: к кончику каждая полоска поворачивается сильнее
+  const th = rod.a * 2.8, tot = ROD_N * (ROD_N + 1) / 2, del = [];
+  for (let k = 1; k <= ROD_N; k++) {
+    const d = th * k / tot; del.push(d);
+    const t = `rotate(${d.toFixed(3)},${J[k - 1].p[0].toFixed(1)},${J[k - 1].p[1].toFixed(1)})`;
+    if (gs[k - 1]._tr !== t) { gs[k - 1].setAttribute('transform', t); gs[k - 1]._tr = t; }
   }
-  const [blankG, imgG, tipG] = host._el;
-  const HE = 0.4;                                                   // доля длины под рукоять (картинка)
-  const [bx, by] = G0.butt, dx0 = G0.c[0] - bx, dy0 = G0.c[1] - by, dl = Math.hypot(dx0, dy0) || 1, d = [dx0 / dl, dy0 / dl];
-  const iux = M.top[0] - M.butt[0], iuy = M.top[1] - M.butt[1], iL = Math.hypot(iux, iuy);
-  const Lh = HE * G0.L, s = Lh / iL;
-  const rot = (Math.atan2(d[1], d[0]) - Math.atan2(iuy, iux)) * 180 / Math.PI;
-  const tr = `translate(${bx.toFixed(1)},${by.toFixed(1)}) rotate(${rot.toFixed(2)}) scale(${s.toFixed(4)}) translate(${-M.butt[0]},${-M.butt[1]})`;
-  if (imgG._tr !== tr) { imgG.setAttribute('transform', tr); imgG._tr = tr; }
-  const S = [bx + d[0] * Lh, by + d[1] * Lh], E = G0.e, LE = Math.hypot(E[0] - S[0], E[1] - S[1]);
-  const C = [S[0] + d[0] * LE * 0.5, S[1] + d[1] * LE * 0.5];
-  const P = t => { const u = 1 - t; return [u * u * S[0] + 2 * u * t * C[0] + t * t * E[0], u * u * S[1] + 2 * u * t * C[1] + t * t * E[1]]; };
-  const N = t => { const dx = 2 * (1 - t) * (C[0] - S[0]) + 2 * t * (E[0] - C[0]), dy = 2 * (1 - t) * (C[1] - S[1]) + 2 * t * (E[1] - C[1]), l = Math.hypot(dx, dy) || 1; return [-dy / l, dx / l]; };
-  const at = (t, o) => { const p = P(t), n = N(t); return [p[0] + n[0] * o, p[1] + n[1] * o]; };
-  const f = q => q[0].toFixed(1) + ',' + q[1].toFixed(1);
-  const w0 = M.w * s / 2 * 0.92, w1 = Math.max(1.3, w0 * 0.22);
-  const wd = t => { let w = w0 + (w1 - w0) * t; if (R.nodes) w *= 1 + 0.06 * Math.max(0, Math.cos(t * 44)); return w; };
-  const side = (a, b, sg, ex = 0, n = 24) => { const o = []; for (let i = 0; i <= n; i++) { const t = a + (b - a) * i / n; o.push(f(at(t, sg * (wd(t) + ex)))); } return o; };
-  const band = (a, b, ex) => `M${side(a, b, 1, ex, 4).join(' L')} L${side(a, b, -1, ex, 4).reverse().join(' L')} Z`;
-  const ln = (a, b, c, w, op = 1) => `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${c}" stroke-width="${w}" opacity="${op}" stroke-linecap="round"/>`;
-  const g1 = at(0.2, -w0), g2 = at(0.2, w0);
-  let o = `<defs><linearGradient id="rodGr" gradientUnits="userSpaceOnUse" x1="${g1[0].toFixed(1)}" y1="${g1[1].toFixed(1)}" x2="${g2[0].toFixed(1)}" y2="${g2[1].toFixed(1)}"><stop offset="0" stop-color="${R.b}"/><stop offset=".55" stop-color="${R.a}"/><stop offset="1" stop-color="${R.b}"/></linearGradient>${R.glow ? '<filter id="rodGl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>' : ''}</defs>`;
-  const GU = [0.14, 0.38, 0.6, 0.8, 0.94];
-  for (const t of GU) {
-    const k = 1.1 - t * 0.55, base = at(t, -wd(t)), out = at(t, -wd(t) - 8 * k), r = (3.6 * k).toFixed(1), cx = out[0].toFixed(1), cy = out[1].toFixed(1);
-    if (R.ring === 'wire') o += `<circle cx="${cx}" cy="${cy}" r="${(r * 0.9).toFixed(1)}" fill="none" stroke="#3A3F46" stroke-width="${(2.2 * k).toFixed(1)}"/><circle cx="${cx}" cy="${cy}" r="${(r * 0.9).toFixed(1)}" fill="none" stroke="${R.ringC}" stroke-width="${k.toFixed(1)}"/>` + ln(base, at(t, -wd(t) - 5 * k), '#3A3F46', (1.8 * k).toFixed(1));
-    else { const dk = R.ring === 'gold' ? '#6A4A00' : '#1A1E24'; o += ln(base, out, dk, (3.6 * k).toFixed(1)) + ln(base, at(t, -wd(t) - 4 * k), R.ring === 'gold' ? '#FFD46A' : '#C5CED8', (1.5 * k).toFixed(1)) + `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${dk}" stroke-width="${(2.8 * k).toFixed(1)}"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${R.ringC}" stroke-width="${(1.3 * k).toFixed(1)}"/>`; }
-  }
-  if (R.glow) o += `<path d="M${side(0.02, 1, 1, 2, 12).join(' L')} L${side(0.02, 1, -1, 2, 12).reverse().join(' L')} Z" fill="${R.glow}" opacity=".35" filter="url(#rodGl)"/>`;
-  o += `<path d="M${side(0, 1, 1).join(' L')} L${side(0, 1, -1).reverse().join(' L')} Z" fill="url(#rodGr)" stroke="${R.edge}" stroke-width="1.6" stroke-linejoin="round"/>`;
-  if (R.carbon) for (let i = 0; i < 40; i++) { const t = 0.02 + i * 0.024; o += ln(at(t, wd(t) * 0.75), at(t + 0.01, -wd(t) * 0.75), '#fff', 0.5, i % 2 ? 0.06 : 0.12); }
-  if (R.pattern) for (let i = 0; i < 22; i++) { const t = 0.04 + i * 0.04; o += ln(at(t, wd(t) * 0.45 * (i % 2 ? 1 : -1)), at(t + 0.02, wd(t) * 0.45 * (i % 2 ? -1 : 1)), R.pattern, 1.1, 0.75); }
-  if (R.runes) for (let i = 0; i < 12; i++) { const t = 0.06 + i * 0.075, a = at(t, -wd(t) * 0.3), b = at(t + 0.025, -wd(t) * 0.1); o += ln(a, b, '#7FEFFF', 1.4, 0.9) + ln(a, b, '#7FEFFF', 3.4, 0.25); }
-  if (R.nodes) for (const t of [0.06, 0.2, 0.34, 0.48, 0.62, 0.76, 0.88]) o += ln(at(t, wd(t) + 0.6), at(t, -wd(t) - 0.6), R.edge, 1.8, 0.9);
-  const hl = []; for (let i = 0; i <= 14; i++) { const t = 0.01 + 0.97 * i / 14; hl.push(at(t, wd(t) * 0.4)); }
-  o += `<polyline points="${hl.map(f).join(' ')}" fill="none" stroke="${R.hl}" stroke-width="${Math.max(1.2, w0 * 0.28).toFixed(1)}" opacity=".7" stroke-linecap="round"/>`;
-  for (const t of GU) o += `<path d="${band(t - 0.016, t + 0.016, 0.7)}" fill="${R.wrap}" stroke="${R.wrapE}" stroke-width=".7"/>`;
-  if (R.band) o += `<path d="${band(0, 0.012, 0.6)}" fill="${R.band}"/>`;
-  blankG.innerHTML = o;
-  const tp = P(0.997);
-  if (R.tip === 'crystal') { const a = Math.atan2(E[1] - C[1], E[0] - C[0]) * 180 / Math.PI; tipG.innerHTML = `<g transform="translate(${tp[0].toFixed(1)},${tp[1].toFixed(1)}) rotate(${(a + 90).toFixed(0)})"><circle r="9" fill="${R.glow}" opacity=".45" filter="url(#rodGl)"/><path d="M0 -9 L4 0 L0 5 L-4 0Z" fill="#BFFBFF" stroke="#0A6A7A" stroke-width="1"/><path d="M0 -9 L1.5 0 L0 5" fill="#fff" opacity=".6"/></g>`; }
-  else tipG.innerHTML = `<circle cx="${tp[0].toFixed(1)}" cy="${tp[1].toFixed(1)}" r="2" fill="${R.tip}" stroke="#222" stroke-width=".9"/>`;
+  const ca = Math.cos(ang) * s, sa = Math.sin(ang) * s;
+  const toScene = (q, m) => {
+    let x = q[0], y = q[1];
+    for (let k = m; k >= 1; k--) { const r = del[k - 1] * Math.PI / 180, c = J[k - 1].p, dx = x - c[0], dy = y - c[1]; x = c[0] + dx * Math.cos(r) - dy * Math.sin(r); y = c[1] + dx * Math.sin(r) + dy * Math.cos(r); }
+    const dx = x - ib[0], dy = y - ib[1]; return [b[0] + dx * ca - dy * sa, b[1] + dx * sa + dy * ca];
+  };
+  G0.spool = toScene(F.spool, 0);
+  G0.rings = F.guides.map((q, i) => toScene(q, F._gs[i]));
+  G0.e = toScene(F.tip, F._ts);
+  const lp = $('linePath'); if (lp && lp._c !== id) { lp.setAttribute('stroke', F.line); lp._c = id; }
 }
 function rodTarget(t) {
   if (state === 'reel' && reel) {
@@ -1917,17 +1937,25 @@ function rodTick(t) {
 function ensureRod() { if (!rod.raf) { rod.last = 0; rod.raf = requestAnimationFrame(rodTick); } }
 function setLine(show) {
   const p = $('linePath');
-  if (!show) { p.setAttribute('d', ''); return; }
+  if (!show) {                                                   // леска всё равно идёт с катушки через кольца к кончику
+    if (!rod.raf || !_rodGeo || !_rodGeo.rings) drawRod();
+    const g = _rodGeo || rodGeo();
+    if (g.spool && g.rings && g.rings.length && isFinite(g.e[0])) { const F = q => q[0].toFixed(1) + ' ' + q[1].toFixed(1); p.setAttribute('d', `M${F(g.spool)} ` + g.rings.map(q => `L${F(q)}`).join(' ') + ` L${F(g.e)}`); }
+    else p.setAttribute('d', '');
+    return;
+  }
   // кончик удочки (300,90) → поплавок. Координаты поплавка переводим в систему viewBox.
   const m = sceneMap();
   const bx = bobVX;
   // верх антенны поплавка; при поклёвке и вываживании поплавок притоплен — леска уходит ниже
   const sink = state === 'reel' ? 16 : state === 'bite' ? 24 : 0;
   const by = bobVY - (19.2 + 32 * bobK - 2 - sink * bobK) / m.s;
-  if (!rod.raf) _rodGeo = null;
+  if (!rod.raf || !_rodGeo || !_rodGeo.rings) drawRod();
   const [tx, ty] = rodTip();
   if (!isFinite(tx) || !isFinite(ty) || !isFinite(bx) || !isFinite(by)) return;
-  p.setAttribute('d', `M${tx.toFixed(1)} ${ty.toFixed(1)} Q${((tx + bx) / 2).toFixed(1)} ${(Math.max(by, ty) - 10).toFixed(1)} ${bx} ${by}`);
+  const g = _rodGeo || rodGeo(), F = q => q[0].toFixed(1) + ' ' + q[1].toFixed(1);
+  const pre = g.spool && g.rings && g.rings.length ? `M${F(g.spool)} ` + g.rings.map(q => `L${F(q)}`).join(' ') + ` L${tx.toFixed(1)} ${ty.toFixed(1)}` : `M${tx.toFixed(1)} ${ty.toFixed(1)}`;
+  p.setAttribute('d', `${pre} Q${((tx + bx) / 2).toFixed(1)} ${(Math.max(by, ty) - 10).toFixed(1)} ${bx} ${by}`);
 }
 
 /* ================= Вода: круги и брызги ================= */
