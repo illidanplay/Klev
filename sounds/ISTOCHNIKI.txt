@@ -1,0 +1,17 @@
+Звуки игры «Клёв» (декабрь 2026). Вырезаны, смешаны и выровнены по громкости из записей:
+
+1. Freesound, записи с лицензией CC0 (через набор ESC-50, github.com/karolpiczak/ESC-50, файл LICENSE с авторами).
+   Номера: 156907, 188293, 164592, 164593, 164594, 164595, 241846, 174797 (вода); 256452, 214759 (кошка);
+   231762 (собака); 117293, 188287, 138344 (вороны); 27724 (птица); 122616 (певчий дрозд);
+   158746 (свинья); 87936 (колокол).
+   Отдельно, тоже CC0: лиса — 546948 (timsc), 865257 (SoundsLikeYukon), 431302 (Simon Spiers);
+   пингвины — 150873 (al.barbosa), 66150 (Bidone, через AntumDeluge) и iNaturalist 107789016 (stevestevens).
+   Сам набор ESC-50 как сборник — CC BY-NC, поэтому брали только записи, у которых в LICENSE стоит CC0.
+2. Moodist (github.com/remvze/moodist): лягушка, сова, кит, птицы, чайки, сверчки, волны, река, джунгли, ветер,
+   подводный гул, пузыри, колокольчики, листья. Лицензия: Pixabay Content License или CC0 (по README проекта).
+   В игре использовать можно; продавать или раздавать сами записи отдельно нельзя.
+3. CC0-Public-Domain-Sounds (github.com/lavenderdotpet): всплески и пузыри, монеты, камни, дерево и металл,
+   Kenney RPG Audio, Micro Pack Organic Wooshes, Smol Mechanisms. CC0.
+4. Meta Open Sound, Nylon Guitar (github.com/facebookincubator/Meta-open-sound). CC0.
+
+pond.mp3, river.mp3 и music.mp3 — прежние файлы игры, не менялись.
