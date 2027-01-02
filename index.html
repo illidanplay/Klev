@@ -729,7 +729,7 @@
 .tl.me{background:#1F3A35;border:2px solid #3FA34D}
 .tl .pl{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex:none;color:#9AA8C2}
 .tl .pl.p1{background:#F2B51C;color:#3A2510}.tl .pl.p2{background:#C9D2DE;color:#3A2510}.tl .pl.p3{background:#C98547;color:#3A2510}
-.tl img{width:30px;height:30px;border-radius:50%;background:#E4EEF5;flex:none;border:2px solid #5A6A8A}
+.tl .avi{width:31px;height:31px;margin:0 -1px 0 0;box-sizing:border-box;object-fit:cover;border-radius:50%;background-color:#E4EEF5;flex:none;border:2px solid #5A6A8A}.tl.me .avi{border-color:#FFD95E}
 .tl .nm{flex:1;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tl .w{font-weight:800;font-size:14px;color:#fff !important}
 .tl .pz{width:56px;text-align:right;font-size:12px;font-weight:700;color:#C8D2E6}
@@ -4264,16 +4264,25 @@ function felStart() {}
 
 function rankOf(lvl) { let r = RANKS[0][1]; for (const [l, n] of RANKS) if (lvl >= l) r = n; return r; }
 function tgUser() { try { return (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || null; } catch (e) { return null; } }
+// аватарка игрока: 1) иконка, которую он выбрал сам; 2) его фото из Telegram; 3) фото нет — иконка из нашего набора, у каждого своя.
+// Фото берём с нашего сервера (/ava/<id>): t.me в России закрыт, а ещё сервер отличает настоящее фото от квадрата с буквой,
+// который Telegram подсовывает вместо фото. Пока фото грузится, под ним видна иконка, а не пустой кружок.
+function avaDef(id) { return Math.abs(+id || 0) % AVATARS.length; }
+function avaUrl(id, photo) {
+  if (!photo || !id || !/^https:\/\/t\.me\//.test(photo)) return photo || '';
+  return '/ava/' + id + '?v=' + photo.replace(/\.\w+$/, '').slice(-10).replace(/[^\w-]/g, '');
+}
+function avaImg(src, id, attrs) { const n = avaDef(id); return `<img class="avi avi${n}" src="${escHtml(src || AVATARS[n][2])}" onerror="this.onerror=null;this.src=AVATARS[${n}][2]" alt="" ${attrs || 'draggable="false"'}>`; }
 function tgPhoto() { const u = tgUser(); return u && u.photo_url ? u.photo_url : ''; }
 function playerName() { const u = tgUser(); return (u && (u.first_name || u.username)) || (LANG === 'en' ? 'Angler' : 'Рыбак'); }
 function escHtml(t) { return String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 function avaSrc(id) {
-  id = id || save.ava || (tgPhoto() ? 'tg' : 'ded');   // по умолчанию: открытое фото из Telegram, скрытое — Дед Михалыч
-  if (id === 'tg') return tgPhoto() || AVATARS[0][2];
+  id = id || save.ava || 'tg';   // по умолчанию — фото из Telegram, а если его нет — иконка из набора
+  if (id === 'tg') { const me = (tgUser() || {}).id; return avaUrl(me, tgPhoto()) || AVATARS[avaDef(me)][2]; }
   if (id === 'up') return avaUp || AVATARS[0][2];
   const a = AVATARS.find(x => x[0] === id); return (a || AVATARS[0])[2];
 }
-function avaHtml(id, frame) { return `<div class="ava fr-${frame || frameOf(save.level || 1)[0]}"><img src="${escHtml(avaSrc(id))}" onerror="this.onerror=null;this.src=AVATARS[0][2]" alt="" draggable="false"></div>`; }
+function avaHtml(id, frame) { return `<div class="ava fr-${frame || frameOf(save.level || 1)[0]}">${avaImg(avaSrc(id), (tgUser() || {}).id)}</div>`; }
 function refreshAva() {
   const t = $('topAva'); if (!t) return;
   const f = frameOf(save.level || 1)[0];
@@ -4282,7 +4291,7 @@ function refreshAva() {
   w.classList.toggle('afire', adm);
   const ff = w.querySelector('.felfire'); if (adm && !ff) w.insertAdjacentHTML('afterbegin', felFire()); else if (!adm && ff) ff.remove();
   const src = avaSrc(); const img = t.querySelector('img');
-  if (img) { if (img.getAttribute('src') !== src) img.src = src; } else t.innerHTML = `<img src="${escHtml(src)}" onerror="this.onerror=null;this.src=AVATARS[0][2]" alt="" draggable="false">`;
+  if (img) { if (img.getAttribute('src') !== src) img.src = src; } else t.innerHTML = avaImg(src, (tgUser() || {}).id);
   if ($('profModal').classList.contains('show') && !profFriend) openProfile();
 }
 function numSp(n) { return String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
@@ -4367,7 +4376,7 @@ function openProfile(fp) {
   }).join('');
   const row = (a, b) => `<div class="dr"><span>${a}</span><i></i><b>${b}</b></div>`;
   const u = tgUser(), id = fp ? numSp(fp.id) : u && u.id ? numSp(u.id) : '—', name = escHtml(fp ? fp.name : playerName());
-  const photo0 = fp ? `<div class="ava fr-${fr[0]}"><img src="${escHtml(friendAvaSrc(fp.data.ava, fp.photo) || AVATARS[0][2])}" onerror="this.onerror=null;this.src=AVATARS[0][2]" alt="" draggable="false"></div>` : avaHtml(null, fr[0]) + '<span class="pedit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></svg></span>';
+  const photo0 = fp ? `<div class="ava fr-${fr[0]}">${avaImg(friendAvaSrc(fp.data.ava, fp.photo, fp.id), fp.id)}</div>` : avaHtml(null, fr[0]) + '<span class="pedit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></svg></span>';
   const photo = fr[0] === 'admin' ? `<div class="afire pafire">${felFire()}${photo0.replace('<span class="pedit">', '</div><span class="pedit">')}` + (photo0.includes('pedit') ? '' : '</div>') : photo0;
   $('profBody').innerHTML = `
     <div class="phead${best ? ' hasstamp' : ''}">
@@ -4388,7 +4397,7 @@ function openProfile(fp) {
   $('profModal').classList.add('show');
 }
 function openAvaPicker() {
-  const cur = save.ava || (tgPhoto() ? 'tg' : 'ded'), lvl = save.level || 1, fr = frameOf(lvl);
+  const cur = save.ava || (tgPhoto() ? 'tg' : AVATARS[avaDef((tgUser() || {}).id)][0]), lvl = save.level || 1, fr = frameOf(lvl);
   const opts = (tgPhoto() ? [['tg', 'Фото из Telegram']] : []).concat(AVATARS.map(a => [a[0], a[1]]));
   $('avaGrid').innerHTML = opts.map(([k, n]) => `<button class="avopt${k === cur ? ' on' : ''}" data-ava="${k}">${avaHtml(k, fr[0])}<span${k === 'tg' ? '' : ''}>${n}</span></button>`).join('')
     + `<button class="avopt${cur === 'up' ? ' on' : ''}" data-ava="up">${avaUp ? avaHtml('up', fr[0]) : '<div class="up"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 22V7M10 13l6-6 6 6M8 26h16" fill="none" stroke="#7FC4F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'}<span>Загрузить своё</span></button>`;
@@ -4751,10 +4760,12 @@ function frBadge() {
   const n = frs.data ? frs.data.gifts.length : 0, b = $('fBadge');
   b.textContent = n > 9 ? '9+' : n; b.style.display = n ? 'flex' : 'none';
 }
-// аватар друга: выбранный из набора; иначе его фото из Telegram, если открыто; скрыто или не загрузилось — Дед Михалыч
-function friendAvaSrc(ava, photo) {
+{ const st = document.createElement('style'); st.textContent = 'img.avi{background:#E4EEF5 center/cover no-repeat;text-indent:-999px}' + AVATARS.map((a, i) => `img.avi.avi${i}{background-image:url("${a[2]}")}`).join(''); document.head.appendChild(st); }
+// аватар друга: выбранный из набора; иначе его фото из Telegram; фото нет — иконка из набора
+function friendAvaSrc(ava, photo, id) {
+  const u = tgUser(); if (u && id && id === u.id) return avaSrc();   // себя вижу везде одинаково, со своим выбранным фото
   const a = ava && ava !== 'tg' && ava !== 'up' && AVATARS.find(x => x[0] === ava);
-  return a ? a[2] : photo || AVATARS[0][2];
+  return a ? a[2] : avaUrl(id, photo) || AVATARS[avaDef(id)][2];
 }
 const FR_COLORS = ['#2F7BD9', '#D9488A', '#3FA34D', '#8C5A2B', '#7A4FD0', '#E07A1F', '#1F9AA8'];
 function frAva(f) {
@@ -4762,8 +4773,8 @@ function frAva(f) {
   return frAva0(f);
 }
 function frAva0(f) {
-  const src = friendAvaSrc(f.ava, f.photo);
-  if (src) return `<div class="frav${f.admin ? ' adm' : f.pass ? ' pass' : ''}" data-fp="${f.id}"><img src="${escHtml(src)}" alt="" loading="lazy" onerror="this.onerror=null;this.src=AVATARS[0][2]"></div>`;
+  const src = friendAvaSrc(f.ava, f.photo, f.id);
+  if (src) return `<div class="frav${f.admin ? ' adm' : f.pass ? ' pass' : ''}" data-fp="${f.id}">${avaImg(src, f.id, 'loading="lazy"')}</div>`;
   return `<div class="frav${f.admin ? ' adm' : f.pass ? ' pass' : ''}" data-fp="${f.id}" style="background:${FR_COLORS[f.id % FR_COLORS.length]}">${escHtml((f.name || '?').trim().charAt(0).toUpperCase())}</div>`;
 }
 function frSeen(f) {
@@ -5141,7 +5152,7 @@ function tourRowHtml(t, r, me) {
   if (r.gap) return '<div class="tgap">⋯</div>';
   const pz = r.prize && (r.prize.gift || r.prize.pearls || r.prize.coins)
     ? (r.prize.gift ? tourGiftIco(r.prize.gift) : '') + (r.prize.pearls ? r.prize.pearls + ' <span class="pearl"></span>' : r.prize.coins ? r.prize.coins + ' <i class="e e-coin"></i>' : '') : '—';
-  return `<div class="tl${me && r.id === me.id ? ' me' : ''}"><span class="pl${r.place <= 3 && r.n > 0 ? ' p' + r.place : ''}">${r.place}</span><img src="${friendAvaSrc(r.ava, r.photo)}" alt="" onerror="this.src=AVATARS[0][2]"><span class="nm" translate="no">${escHtml(r.name)}${me && r.id === me.id ? ' <span translate="yes">(ты)</span>' : ''}</span><span class="w">${tourVal(t, r)}</span><span class="pz">${pz}</span></div>`;
+  return `<div class="tl${me && r.id === me.id ? ' me' : ''}"><span class="pl${r.place <= 3 && r.n > 0 ? ' p' + r.place : ''}">${r.place}</span>${avaImg(friendAvaSrc(r.ava, r.photo, r.id), r.id)}<span class="nm" translate="no">${escHtml(r.name)}${me && r.id === me.id ? ' <span translate="yes">(ты)</span>' : ''}</span><span class="w">${tourVal(t, r)}</span><span class="pz">${pz}</span></div>`;
 }
 function tourRenderResult(r) {
   const body = $('tourBody');
