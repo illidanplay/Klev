@@ -1644,6 +1644,7 @@ for (const D of DYN_LOCS) {
   try {
     const L = LOCS.find(x => x.id === D.id); if (!L) continue;
     if (D.nameEn) I18N_EN[D.name] = D.nameEn;
+    if (D.nameEn && !I18N_EN[L.short]) I18N_EN[L.short] = D.nameEn.length <= 12 ? D.nameEn : D.nameEn.split(' ').pop();   // короткое имя: кнопка водоёма, паспорт, турниры
     const fe = {}; for (const f of D.fish.concat(D.junkList || [])) if (f.nameEn) { I18N_EN[f.name] = f.nameEn; fe[f.name] = f.nameEn; }
     const top = L.fish.filter(f => ['rare', 'epic', 'legendary'].includes(f.r)).slice(0, 3).map(f => fe[f.name] || f.name).join(', ');
     I18N_EN[L.desc] = (D.descEn || top) + ' · XP ×' + D.xp;
