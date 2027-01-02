@@ -2129,6 +2129,7 @@ let lineRaf = 0;
 function lineLoop() { lineRaf = 0; if ((state === 'waiting' || state === 'bite') && bobber.classList.contains('show')) { setLine(true); lineRaf = requestAnimationFrame(lineLoop); } }
 function startLineLoop() { if (!lineRaf) lineRaf = requestAnimationFrame(lineLoop); }
 function setLine(show) {
+  if (show && !bobber.classList.contains('show')) show = false;   // поплавка не видно — леска только до кончика удочки
   const p = { setAttribute: (k, v) => { $('linePath').setAttribute(k, v); const sh = $('lineShade'); if (sh) sh.setAttribute(k, v); } };
   if (!show) {                                                   // леска всё равно идёт с катушки через кольца к кончику
     if (!rod.raf || !_rodGeo || !_rodGeo.rings) drawRod();
@@ -2263,7 +2264,7 @@ function splash(n, power) {
 let waterAcc = 0;
 setInterval(() => {
   waterAcc += 100;
-  if (state === 'waiting' && waterAcc >= 1500) { waterAcc = 0; spawnRipple(95, 1600); }
+  if (state === 'waiting' && !flyRaf && waterAcc >= 1500) { waterAcc = 0; spawnRipple(95, 1600); }
   else if (state === 'bite' && waterAcc >= 250) { waterAcc = 0; spawnRipple(135, 900); splash(4, 1); }
   else if (state === 'reel' && waterAcc >= 450) { waterAcc = 0; spawnRipple(115, 900); if (Math.random() < 0.4) splash(2, 0.8); }
   else if (state === 'idle' || state === 'power' || state === 'result') { if (waterAcc > 2000) waterAcc = 0; }
@@ -2326,6 +2327,28 @@ function startPower() {
   };
   powerRaf = requestAnimationFrame(tick);
 }
+// поплавок вылетает из кончика удочки и летит дугой в точку заброса; леска каждый кадр тянется за ним
+let flyRaf = 0;
+function flyStop() { ripple.style.visibility = ''; if (!flyRaf) return; cancelAnimationFrame(flyRaf); flyRaf = 0; placeBobber(bobVX, bobVY); void bobber.offsetWidth; bobber.style.transition = ''; }
+function flyBobber(ms) {
+  cancelAnimationFrame(flyRaf);
+  if (!_rodGeo || !_rodGeo.rings) drawRod();
+  const t0 = performance.now();
+  bobber.style.transition = 'none';
+  const step = (t) => {
+    if (state !== 'waiting') return flyStop();
+    const u = Math.max(0, Math.min(1, (t - t0) / ms)), m = sceneMap(), e = rodTip(), k = bobK * (0.7 + 0.3 * u);
+    const x0 = m.ox + e[0] * m.s, y0 = m.oy + e[1] * m.s + 17.2 + 32 * k, x1 = m.ox + bobVX * m.s, y1 = m.oy + bobVY * m.s;
+    const x = x0 + (x1 - x0) * u, y = y0 + (y1 - y0) * u * u - 46 * Math.sin(Math.PI * u) * (1 - u * 0.5);
+    bobber.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -80%) scale(${k.toFixed(3)})`;
+    setLine(true);
+    flyRaf = requestAnimationFrame(step);
+  };
+  state = 'waiting';
+  bobber.className = 'show';
+  ripple.style.visibility = 'hidden';   // круг на воде — только когда поплавок упал
+  step(t0);
+}
 function releasePower() {
   cancelAnimationFrame(powerRaf);
   $('powerMeter').classList.remove('show');
@@ -2340,9 +2363,10 @@ function releasePower() {
   ripple.style.top = bobY + '%';
   ripple.style.left = bobX + '%';
   { const w = Math.min(120, rippleRoom() / 1.6); ripple.style.width = w + 'px'; ripple.style.height = (w * 0.22) + 'px'; }
-  bobber.className = 'show';
   haptic('light'); sfx('cast');
+  flyBobber(450);
   later(() => {
+    flyStop();
     ripple.classList.remove('go'); void ripple.offsetWidth; ripple.classList.add('go');
     splash(6, 1);
     bobber.className = 'show bob';
